@@ -1,0 +1,143 @@
+body {
+    background: #f2f2f2;
+    font-family: sans-serif;
+}
+
+.container {
+    max-width: 75vw;  
+}
+
+#bag-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 40vh 15vh;
+    gap: 15px;
+    width: 100%;
+    height: 90vh;   
+}
+
+.panel {
+    background: white;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#bag-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bag-placeholder {
+    width: 120px;
+    height: 120px;
+    background: #e0e0e0;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+#item-list {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#chart-area {
+    flex: 1;
+    overflow-y: auto;
+}
+
+#tournament-controls {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.arrow-row {
+    display: flex;
+    gap: 20px;
+}
+
+.arrow-btn {
+    padding: 6px 14px;
+    font-size: 18px;
+    border: 2px solid #333;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.arrow-btn:hover {
+    background: #eee;
+}
+
+.tournament-name {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+#description-text {
+    font-size: 14px;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.item-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    background: #f0f0f0;
+    cursor: pointer;
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.item-sprite {
+    width: 30px;
+    height: 30px;
+    background: #d0d0d0;
+    border-radius: 4px;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+#item-description {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    overflow: hidden;
+}
+
+#description-text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.4;
+    max-height: 100%;     
+    overflow-y: auto;   
+    padding-right: 6px;   
+}
+
+.item-description-sprite {
+    width: 40px;
+    height: 40px;
+    background: #d0d0d0;
+    border-radius: 6px;
+    flex-shrink: 0;
+}

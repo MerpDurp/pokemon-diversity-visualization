@@ -12,11 +12,38 @@
 </head>
 <body>
 
-	<div class="container">
-		<div id="chart-area"></div>
+	<div class="container mt-4">
+		<div id="bag-layout">
 
+			<!-- Top left Bag Panel -->
+			<div id="bag-icon" class="panel">
+				    <img src="../public/bag.png" id="bag-image" alt="Bag">
+			</div>
+
+			<!-- Top right Item List -->
+			<div id="item-list" class="panel">
+				<div id="chart-area"></div>
+			</div>
+
+			<!-- Bottom left arrows + tournament name -->
+			<div id="tournament-controls" class="panel">
+				<div class="arrow-row">
+					<button id="prev-btn" class="arrow-btn">←</button>
+					<button id="next-btn" class="arrow-btn">→</button>
+				</div>
+				<div id="tournament-title" class="tournament-name"></div>
+			</div>
+
+			<!-- Bottom right item description -->
+			<div id="item-description" class="panel">
+				<div class="item-description-sprite" id="item-sprite"></div>
+				<div id="description-text">
+					Select an item to see its description.
+				</div>
+			</div>
+
+		</div>
 	</div>
-
 
 	<!-- Load JS libraries: jQuery, bootstrap, D3 -->
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
