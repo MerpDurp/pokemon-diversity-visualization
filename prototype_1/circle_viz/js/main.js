@@ -1,4 +1,4 @@
-const MIN_APPEARANCES = 10;
+const MIN_APPEARANCES = 100;
 
 Promise.all([
     // Load tournament CSV file
@@ -96,19 +96,17 @@ function aggregateData(tourneyData, pokemonData) {
 function drawchart(aggregatedPokemonData) {
     let width = 1000;
     let height = 1000;
+    let max_appearances_threshold = 10000;
 
     let filteredData = aggregatedPokemonData.filter(d => d.appearances >= MIN_APPEARANCES)
-    let sizeScale = d3.scaleLinear()
-        .domain(d3.extent(filteredData, d => d.winrate))
-        .range([10, 200]); // Pixel radius range
     const colourScale = d3.scaleSequential(d3.interpolateViridis)
-        .domain(d3.extent(filteredData, d => d.appearances).reverse());
+        .domain(d3.extent(filteredData, d => d.winrate));
 
     let packData = {
         name: "pokemon",
         children: filteredData.map(d => ({
             pokemon_name: d.pokemon_name,
-            value: sizeScale(d.winrate), // Bubble size is winrate, scaled up for visibility
+            value: d.appearances,
             winrate: d.winrate,
             appearances: d.appearances,
             wins: d.wins,
@@ -139,7 +137,7 @@ function drawchart(aggregatedPokemonData) {
 
     nodes.append("circle")
         .attr("r", d => d.r)
-        .attr("fill", d => colourScale(d.data.appearances));
+        .attr("fill", d => colourScale(d.data.winrate));
     nodes.append("text")
         .attr("text-anchor", "middle")
         .attr("dy", "0.35em")
