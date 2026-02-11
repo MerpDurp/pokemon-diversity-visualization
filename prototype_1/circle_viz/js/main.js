@@ -1,15 +1,96 @@
 const MIN_APPEARANCES = 100;
-const WIDTH = 1000;
-const HEIGHT = 1000;
+const CIRCLE_VIZ_LEGEND_WIDTH = 300;
+const CIRCLE_VIZ_LEGEND_HEIGHT = 15;
+const CIRCLE_VIZ_LEGEND_MARGIN = 150;
+const CIRCLE_VIZ_WIDTH = 1000 + CIRCLE_VIZ_LEGEND_MARGIN;
+const CIRCLE_VIZ_HEIGHT = 1000;
 
+// SVG creation once for the entire thing
 let svg = d3.select("#chart-area")
     .append("svg")
-    .attr("width", WIDTH)
-    .attr("height", HEIGHT);
+    .attr("width", CIRCLE_VIZ_WIDTH)
+    .attr("height", CIRCLE_VIZ_HEIGHT);
 
 let pack = d3.pack()
-    .size([WIDTH, HEIGHT])
+    .size([CIRCLE_VIZ_WIDTH - CIRCLE_VIZ_LEGEND_MARGIN, CIRCLE_VIZ_HEIGHT])
     .padding(5);
+
+// Section for the tooltips that appear when hovering over bubbles, logic happens later in render
+let tooltip = d3.select("body")
+    .append("div")
+    .attr("class", "tooltip")
+    .attr("class", "tooltip bs-tooltip-auto fade show")
+    .attr("role", "tooltip")
+    .style("position", "absolute")
+    .style("pointer-events", "none")
+    .style("opacity", 0);
+
+tooltip.append("div").attr("class", "tooltip-arrow");
+tooltip.append("div").attr("class", "tooltip-inner");
+
+// Section for the legend of the circle viz
+let legendGroup = svg.append("g")
+    .attr("class", "legend")
+    .attr("transform", `translate(${CIRCLE_VIZ_WIDTH - CIRCLE_VIZ_LEGEND_MARGIN + 20}, 60)`);
+
+let defs = svg.append("defs");
+
+let gradient = defs.append("linearGradient")
+    .attr("id", "winrate-gradient")
+    .attr("x1", "0%")
+    .attr("y1", "100%")
+    .attr("x2", "0%")
+    .attr("y2", "0%");
+
+gradient.selectAll("stop")
+    .data(d3.range(0, 1.01, 0.01))
+    .enter()
+    .append("stop")
+    .attr("offset", d => `${d * 100}%`)
+    .attr("stop-color", d => d3.interpolateYlOrRd(1 - d)); // 1-d if reverse in colourScale, otherwise d
+
+legendGroup.append("rect")
+    .attr("width", CIRCLE_VIZ_LEGEND_HEIGHT) // These are swapped so it is a vertical legend
+    .attr("height", CIRCLE_VIZ_LEGEND_WIDTH)
+    .style("fill", "url(#winrate-gradient)");
+
+legendGroup.append("text")
+    .attr("x", 25)
+    .attr("y", CIRCLE_VIZ_LEGEND_WIDTH)
+    .attr("text-anchor", "start")
+    .attr("dominant-baseline", "middle")
+    .style("font-size", "12px")
+    .text("Low winrate");
+
+legendGroup.append("text")
+    .attr("x", 25)
+    .attr("y", 0)
+    .attr("text-anchor", "start")
+    .attr("dominant-baseline", "middle")
+    .style("font-size", "12px")
+    .text("High winrate");
+
+// Section for the button that toggles so that it also is inside the SVG area
+let uiGroup = svg.append("g")
+    .attr("class", "chart-ui")
+    .attr("transform", "translate(20, 20)");
+
+let buttonFO = uiGroup.append("foreignObject")
+    .attr("width", 180)
+    .attr("height", 100);
+
+buttonFO.append("xhtml:div")
+    .attr("class", "d-flex")
+    .html(`
+        <button
+            id="chartFocusToggle"
+            class="btn btn-outline-danger"
+            type="button"
+        >
+            Toggle Appearance Focus
+        </button>
+    `);
+
 
 Promise.all([
     // Load tournament CSV file
@@ -128,10 +209,12 @@ function renderCircleChart(filtered_data) {
     let pack_data = {
         name: "pokemon",
         children: filtered_data.map(d => ({
+            pokemon_id: d.pokemon_id,
             pokemon_name: d.pokemon_name,
             value: d.appearances,
             winrate: d.winrate,
             appearances: d.appearances,
+            wins: d.wins,
             losses: d.losses,
             ties: d.ties
         }))
@@ -158,18 +241,26 @@ function renderCircleChart(filtered_data) {
     let nodesEnter = nodes.enter()
         .append("g")
         .attr("class", "node")
-        .attr("transform", `translate(${WIDTH / 2}, ${HEIGHT / 2})`);
+        .attr("transform", `translate(${CIRCLE_VIZ_WIDTH / 2 - CIRCLE_VIZ_LEGEND_MARGIN}, ${CIRCLE_VIZ_HEIGHT / 2})`);
 
     nodesEnter.append("circle")
         .attr("r", 0)
         .attr("fill", d => colourScale(d.data.winrate));
 
-    nodesEnter.append("text")
-        .attr("text-anchor", "middle")
-        .attr("dy", "0.35em")
-        .style("pointer-events", "none")
-        .style("font-size", "10px")
-        .text(d => d.data.pokemon_name);
+    // Add the sprites to the circle with clipPath
+    nodesEnter.append("clipPath")
+        .attr("id", d => `clip-${d.data.pokemon_id}`)
+        .append("circle")
+        .attr("r", 0);
+
+    nodesEnter.append("image")
+        .attr("href", d => `../../assets/pokemon/${d.data.pokemon_id}.png`)
+        .attr("clip-path", d => `url(#clip-${d.data.pokemon_id})`)
+        .attr("x", 0)
+        .attr("y", 0)
+        .attr("width", 0)
+        .attr("height", 0)
+        .attr("opacity", 0.9);
 
     // Updating data with merge
     let nodesMerge = nodesEnter.merge(nodes);
@@ -184,10 +275,44 @@ function renderCircleChart(filtered_data) {
         .attr("r", d => d.r)
         .attr("fill", d => colourScale(d.data.winrate));
 
-    nodesMerge.select("text")
+    nodesMerge.select("clipPath circle")
         .transition()
         .duration(1000)
-        .style("font-size", d => Math.min(12, d.r / 2));
+        .attr("r", d => d.r * 0.95);
+
+    nodesMerge.select("image")
+        .transition()
+        .duration(1000)
+        .attr("x", d => -d.r)
+        .attr("y", d => -d.r)
+        .attr("width", d => d.r * 2)
+        .attr("height", d => d.r * 2);
+
+    // Make tooltip pop up showing the names of the pokemon, can be used for moving to another viz as well
+    nodesMerge
+        .on("mouseenter", (event, d) => {
+            tooltip
+                .style("opacity", 1);
+
+            tooltip.select(".tooltip-inner")
+                .html(`
+                    <strong>${d.data.pokemon_name}</strong><br/>
+                    ID: ${d.data.pokemon_id}<br/>
+                    Appearances: ${d.data.appearances}<br/>
+                    Wins: ${d.data.wins}<br/>
+                    Losses: ${d.data.losses}<br/>
+                    Ties: ${d.data.ties}<br/>
+                    Winrate: ${(d.data.winrate * 100).toFixed(2)}%
+                `);
+        })
+        .on("mousemove", (event) => {
+            tooltip
+                .style("left", `${event.pageX + 12}px`)
+                .style("top", `${event.pageY + 12}px`);
+        })
+        .on("mouseleave", () => {
+            tooltip.style("opacity", 0);
+        });
 }
 
 
