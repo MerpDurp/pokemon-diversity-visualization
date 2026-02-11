@@ -7,7 +7,7 @@ The [`pokeapi sprites`](https://github.com/PokeAPI/sprites/tree/master) reposito
 
 
 ### Missing Images
-There are a number of pokemon that have a different ID in the pokeapi repo that in our dataset. For these pokemon, the correct files are present in the repo, just not in the default location. These files are manually copied over to the correct location, and renamed to match the pokemon ID in our dattaset. 
+There are a number of pokemon that have a different ID in the pokeapi repo that in our dataset. For these pokemon, the correct files are present in the repo, just not in the default location. These files are manually copied over to the correct location, and renamed to match the pokemon ID in our dataset. 
 
 ```
 No pokemon found for: 128002: CSC316-Final-Project/assets/sprites/sprites/pokemon/versions/generation-ix/scarlet-violet/128-paldea-blaze-breed.png
@@ -19,6 +19,9 @@ No pokemon found for: 479003: CSC316-Final-Project/assets/sprites/sprites/pokemo
 No pokemon found for: 479004: CSC316-Final-Project/assets/sprites/sprites/pokemon/versions/generation-iv/platinum/479-fan.png
 No pokemon found for: 479005: CSC316-Final-Project/assets/sprites/sprites/pokemon/versions/generation-iv/platinum/479-mow.png
 ```
+
+Animated gifs from pokemon showdown are also available in the repo, and are copied over to the `pokemon/gifs` directory within assets.
+
 
 There are also multiple items that are missing from the pokeapi repo. In this case, the items appear to be completely missing, and do not have an alternate location in the repo. These all appear to be items that have recently been introduced, and multiple websites do not have data about them yet. 
 
@@ -62,3 +65,43 @@ bash get_assets.sh
 This will clone the pokeapi sprites repo, extract the relevant images, then remove the cloned repo.
 
 The pokemmon egg image was also copied to use as a placeholder if no image is available.
+
+
+## Accessing Images in JS
+Images of pokemon or items can be added in JS with an `<image>` element, with the `href` attribute using the functions defined in `imageLoader.js`:
+
+```js
+import {
+    getLocalPokeSpriteUrl,
+    getLocalItemSpriteUrl,
+    getLocalType,
+    setupImageFallback,
+    setupImageLoadEffects,
+} from "./imageLoader.js";
+
+...
+const pokeSprites = svg.selectAll("image.pokemon-sprite")
+    .data(uniquePokemon)
+    .join("image")
+    .attr("class", "pokemon-sprite")
+    // set x, y, width, height
+    // second argument controls whether to use animated sprite or not
+    .attr("href", (d) => getLocalPokeSpriteUrl(d.pokemon_id, true));
+
+setupImageFallback(pokeSprites);
+setupImageLoadEffects(pokeSprites);
+
+// must normalize name for items and types, otherwise same pattern
+const itemSprites = svg.selectAll("image.item-sprite")
+    .data(uniquePokemon)
+    .join("image")
+    .attr("class", "item-sprite")
+    .attr("href", (d) => getLocalItemSpriteUrl(d.item));
+
+
+const typeSprites = svg.selectAll("image.type-sprite")
+    ...
+    .attr("href", (d) => getLocalType(d.teratype));
+```
+
+Image load effects adds a fade in effect, and the fallback will replace any missing image with a pokemon egg placeholder. If those functions are not run on the selected tags, no fallback/animations will be applied. 
