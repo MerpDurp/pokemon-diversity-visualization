@@ -76,7 +76,7 @@ body {
 }
 
 .tournament-name {
-    font-size: 20px;
+    font-size: 15px;
     font-weight: bold;
     text-align: center;
 }
@@ -91,6 +91,7 @@ body {
 .item-row {
     display: flex;
     align-items: center;
+    justify-content: space-between; 
     gap: 8px;
     padding: 6px;
     border-radius: 6px;
@@ -103,10 +104,17 @@ body {
     text-overflow: ellipsis;
 }
 
+.item-row-name {
+    text-align: left;
+}
+
+.item-row-count {
+    text-align: right;
+}
+
 .item-sprite {
     width: 30px;
     height: 30px;
-    background: #d0d0d0;
     border-radius: 4px;
     margin-right: 8px;
     flex-shrink: 0;
@@ -132,7 +140,6 @@ body {
 .item-description-sprite {
     width: 40px;
     height: 40px;
-    background: #d0d0d0;
     border-radius: 6px;
     flex-shrink: 0;
 }

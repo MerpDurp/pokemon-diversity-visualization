@@ -1,3 +1,5 @@
+import {getLocalItemSpriteUrl} from "../../../imageLoader.js";
+
 let itemsByTournament = [];
 let tournamentIndex = 0;
 
@@ -58,33 +60,41 @@ function drawItemList(tournamentData) {
         .enter()
         .append("div")
         .attr("class", "item-row")
-        .style("padding", "6px")
-        .style("border-radius", "6px")
-        .style("margin-bottom", "4px")
-        .style("background", "#f0f0f0")
-        .style("cursor", "pointer")
         .on("click", function (event, d) {
             // Reset all rows
             d3.selectAll(".item-row")
-                .style("background", "#f0f0f0");
+                .style("border", "none");
+
+            // reset sprite
+            d3.select("#item-sprite")
+                .style("background-image", null)
+                .style("background", "none");
 
             // Highlight selected row
             d3.select(this)
-                .style("background", "red");
+                .style("border", "2px solid red");
 
             // Update item description and item sprite
             d3.select("#description-text")
                 .text(`${d.item}: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum`);
 
+            console.log(getLocalItemSpriteUrl(d.item));
+
             d3.select("#item-sprite")
-                .style("background", "red");
+                .style("background-image", `url('${getLocalItemSpriteUrl(d.item)}')`)
+                .style("background-size", "cover")
+                .style("background-position", "center");
+
+            
         });
 
-    // Item sprite and count
+    // Item sprite, name and count
     rows.append("div")
-        .attr("class", "item-sprite");
+        .text((d, i) => `#${i + 1} ${d.item}`)
+        .attr("class", "item-row-name");
     rows.append("div")
-        .text(d => `${d.item} × ${d.count}`);
+        .text(d => `× ${d.count}`)
+        .attr("class", "item-row-count");
 }
 
 function updateBagView() {
