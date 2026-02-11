@@ -1,4 +1,15 @@
 const MIN_APPEARANCES = 100;
+const WIDTH = 1000;
+const HEIGHT = 1000;
+
+let svg = d3.select("#chart-area")
+    .append("svg")
+    .attr("width", WIDTH)
+    .attr("height", HEIGHT);
+
+let pack = d3.pack()
+    .size([WIDTH, HEIGHT])
+    .padding(5);
 
 Promise.all([
     // Load tournament CSV file
@@ -18,41 +29,43 @@ Promise.all([
         row.pokemon_id = +row.pokemon_id
         return row;
     })
-]).then(([tourneyData, pokemonData]) => {
-    console.log(tourneyData);
-    console.log(pokemonData);
+]).then(([tourney_data, pokemon_data]) => {
+    console.log(tourney_data);
+    console.log(pokemon_data);
 
-    let aggregatedPokemonData = aggregateData(tourneyData, pokemonData);
-    drawchart(aggregatedPokemonData)
+    // Aggregate the data received from the CSVs and start drawing the circle viz
+    let aggregated_pokemon_data = aggregateData(tourney_data, pokemon_data);
+    drawchart(aggregated_pokemon_data);
 });
 
 
-function aggregateData(tourneyData, pokemonData) {
-    let tourneyIndex = new Map();
+// Aggregates the data from our datasets
+function aggregateData(tourney_data, pokemon_data) {
+    let tourney_index = new Map();
 
-    tourneyData.forEach(d => {
+    tourney_data.forEach(d => {
     let key = `${d.name}|${d.tournament_name}`;
-    tourneyIndex.set(key, {
+    tourney_index.set(key, {
         wins: +d.wins,
         losses: +d.losses,
         ties: +d.ties,
         category: d.category
     });
     });
-    console.log(tourneyIndex);
+    console.log(tourney_index);
 
 
-    let aggregatedPokemonDataMap = new Map()
+    let aggregated_pokemon_data_map = new Map()
 
-    pokemonData.forEach(d => {
+    pokemon_data.forEach(d => {
         let key = d.pokemon_id;
         let tourneyKey = `${d.player_name}|${d.tournament_name}`;
-        let record = tourneyIndex.get(tourneyKey);
+        let record = tourney_index.get(tourneyKey);
 
         if (!record) return; //rip, no data for this player and tournament
 
-        if (!aggregatedPokemonDataMap.has(key)) {
-            aggregatedPokemonDataMap.set(key, {
+        if (!aggregated_pokemon_data_map.has(key)) {
+            aggregated_pokemon_data_map.set(key, {
                 pokemon_id: d.pokemon_id,
                 pokemon_name: d.pokemon_name,
                 appearances: 0,
@@ -64,7 +77,7 @@ function aggregateData(tourneyData, pokemonData) {
             });
         }
 
-        let pokemon = aggregatedPokemonDataMap.get(key);
+        let pokemon = aggregated_pokemon_data_map.get(key);
 
         pokemon.wins += record.wins;
         pokemon.losses += record.losses;
@@ -83,65 +96,125 @@ function aggregateData(tourneyData, pokemonData) {
         );
     });
 
-    let aggregatedPokemonData = Array.from(aggregatedPokemonDataMap.values())
+    let aggregated_pokemon_data = Array.from(aggregated_pokemon_data_map.values())
         .map(d => ({
             ...d,
             winrate: d.wins / Math.max(1, d.wins + d.losses + d.ties)
         })); // Note that this includes 1 appearance 1 win 100% winrate pokemon. Filter later for d.appearances >= MIN_APPEARANCES
 
-    console.log(aggregatedPokemonData);
-    return aggregatedPokemonData;
+    console.log(aggregated_pokemon_data);
+    return aggregated_pokemon_data;
 }
 
-function drawchart(aggregatedPokemonData) {
-    let width = 1000;
-    let height = 1000;
-    let max_appearances_threshold = 10000;
 
-    let filteredData = aggregatedPokemonData.filter(d => d.appearances >= MIN_APPEARANCES)
-    const colourScale = d3.scaleSequential(d3.interpolateViridis)
-        .domain(d3.extent(filteredData, d => d.winrate));
+// Basically the main function for the circle viz being drawn, calls the other components
+function drawchart(aggregated_pokemon_data) {
+    let filtered_pokemon_data = aggregated_pokemon_data
+        .filter(d => d.appearances >= MIN_APPEARANCES);
 
-    let packData = {
+    // First render of the chart
+    renderCircleChart(filtered_pokemon_data);
+
+    // Register the button click event listener by calling it the first time
+    circleChartFocusToggle(aggregated_pokemon_data);
+}
+
+
+// Main function that renders the chart including updating it
+function renderCircleChart(filtered_data) {
+    let colourScale = d3.scaleSequential(d3.interpolateYlOrRd)
+        .domain(d3.extent(filtered_data, d => d.winrate).reverse());
+
+    let pack_data = {
         name: "pokemon",
-        children: filteredData.map(d => ({
+        children: filtered_data.map(d => ({
             pokemon_name: d.pokemon_name,
             value: d.appearances,
             winrate: d.winrate,
             appearances: d.appearances,
-            wins: d.wins,
             losses: d.losses,
             ties: d.ties
         }))
     };
 
-    let svg = d3.select("#chart-area").append("svg")
-        .attr("width", width)
-        .attr("height", height);
-
-    let pack = d3.pack()
-        .size([width, height])
-        .padding(5);
-
-    let root = d3.hierarchy(packData) // d3 pack needs this hierarchy thing
+    let root = d3.hierarchy(pack_data)
         .sum(d => d.value)
         .sort((a, b) => b.value - a.value);
 
     pack(root);
 
-    let nodes = svg.selectAll("g")
-        .data(root.leaves())
-        .enter()
-        .append("g")
-        .attr("transform", d => `translate(${d.x}, ${d.y})`)
+    // Data bind and join
+    let nodes = svg.selectAll("g.node")
+        .data(root.leaves(), d => d.data.pokemon_name);
 
-    nodes.append("circle")
-        .attr("r", d => d.r)
+    // Exit first to stop overlap in transition
+    nodes.exit()
+        .transition()
+        .duration(500)
+        .style("opacity", 0)
+        .remove();
+
+    // The usual data enter from class
+    let nodesEnter = nodes.enter()
+        .append("g")
+        .attr("class", "node")
+        .attr("transform", `translate(${WIDTH / 2}, ${HEIGHT / 2})`);
+
+    nodesEnter.append("circle")
+        .attr("r", 0)
         .attr("fill", d => colourScale(d.data.winrate));
-    nodes.append("text")
+
+    nodesEnter.append("text")
         .attr("text-anchor", "middle")
         .attr("dy", "0.35em")
-        .style("font-size", d => Math.min(12, d.r / 2))
         .style("pointer-events", "none")
+        .style("font-size", "10px")
         .text(d => d.data.pokemon_name);
+
+    // Updating data with merge
+    let nodesMerge = nodesEnter.merge(nodes);
+
+    nodesMerge.transition()
+        .duration(1000)
+        .attr("transform", d => `translate(${d.x}, ${d.y})`);
+
+    nodesMerge.select("circle")
+        .transition()
+        .duration(1000)
+        .attr("r", d => d.r)
+        .attr("fill", d => colourScale(d.data.winrate));
+
+    nodesMerge.select("text")
+        .transition()
+        .duration(1000)
+        .style("font-size", d => Math.min(12, d.r / 2));
+}
+
+
+// Even listener function that handles the button toggling for the circle viz
+function circleChartFocusToggle(aggregated_pokemon_data) {
+    let show_little_bubbles = false;
+    let max_appearances = 10000;
+
+    d3.select("#chartFocusToggle")
+        .on("click", () => {
+            show_little_bubbles = !show_little_bubbles;
+
+            let filtered;
+
+            if (!show_little_bubbles) {
+                // Normal view
+                filtered = aggregated_pokemon_data
+                    .filter(d => d.appearances >= MIN_APPEARANCES);
+            } else {
+                // Small appearance focused view
+                filtered = aggregated_pokemon_data
+                    .filter(d =>
+                        d.appearances >= MIN_APPEARANCES &&
+                        d.appearances <= max_appearances
+                    );
+            }
+
+            renderCircleChart(filtered);
+        });
 }
