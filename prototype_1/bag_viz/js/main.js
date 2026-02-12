@@ -55,18 +55,18 @@ function drawItemList(tournamentData) {
 
     let container = d3.select("#chart-area");
 
-    let rows = container.selectAll(".item-row")
+    let rows = container.selectAll(".bag-viz-item-row")
         .data(tournamentData.items)
         .enter()
         .append("div")
-        .attr("class", "item-row")
+        .attr("class", "bag-viz-item-row")
         .on("click", function (event, d) {
             // Reset all rows
-            d3.selectAll(".item-row")
+            d3.selectAll(".bag-viz-item-row")
                 .style("border", "none");
 
             // reset sprite
-            d3.select("#item-sprite")
+            d3.select("#bag-viz-item-sprite")
                 .style("background-image", null)
                 .style("background", "none");
 
@@ -75,12 +75,12 @@ function drawItemList(tournamentData) {
                 .style("border", "2px solid red");
 
             // Update item description and item sprite
-            d3.select("#description-text")
+            d3.select("#bag-viz-description-text")
                 .text(`${d.item}: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum`);
 
             console.log(getLocalItemSpriteUrl(d.item));
 
-            d3.select("#item-sprite")
+            d3.select("#bag-viz-item-sprite")
                 .style("background-image", `url('${getLocalItemSpriteUrl(d.item)}')`)
                 .style("background-size", "cover")
                 .style("background-position", "center");
@@ -91,10 +91,10 @@ function drawItemList(tournamentData) {
     // Item sprite, name and count
     rows.append("div")
         .text((d, i) => `#${i + 1} ${d.item}`)
-        .attr("class", "item-row-name");
+        .attr("class", "bag-viz-item-row-name");
     rows.append("div")
         .text(d => `× ${d.count}`)
-        .attr("class", "item-row-count");
+        .attr("class", "bag-viz-item-row-count");
 }
 
 function updateBagView() {
@@ -106,10 +106,10 @@ function updateBagView() {
     drawItemList(tournamentData);
 
     // Reset item description
-    d3.select("#description-text")
+    d3.select("#bag-viz-description-text")
         .text("Select an item to see its description.");
 
-    d3.select("#item-sprite")
+    d3.select("#bag-viz-item-sprite")
         .style("background", "#d0d0d0");
 }
 
