@@ -6,7 +6,7 @@ const CIRCLE_VIZ_WIDTH = 1000 + CIRCLE_VIZ_LEGEND_MARGIN;
 const CIRCLE_VIZ_HEIGHT = 1000;
 
 // SVG creation once for the entire thing
-let circle_viz_svg = d3.select("#chart-area")
+let circle_viz_svg = d3.select("#circle-chart-area")
     .append("svg")
     .attr("width", CIRCLE_VIZ_WIDTH)
     .attr("height", CIRCLE_VIZ_HEIGHT);
