@@ -1,63 +1,136 @@
 <!doctype html>
 <html>
+
 <head>
-	<meta charset="utf-8">
-	<meta name="description" content="">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>CS316 Pokemon Visualization</title>
+    <meta charset="utf-8">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CS316 Pokemon Visualization</title>
 
-	<!-- Load CSS libraries -->
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-	<link rel="stylesheet" href="css/bag_style.css">
+    <!-- Load CSS libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/bag_style.css">
 </head>
+
 <body>
+    <nav class="navbar bg-body-tertiary">
+        <div class="container-fluid justify-content-center">
+            <span class="navbar-brand mb-0" style="font-size: 2rem; font-weight: 700;">Pokemon VCG Visualization</span>
+        </div>
+    </nav>
+    <div class="container mt-4">
+        <div class="row mb-4">
+            The Pokemon Video Game Championships (VGC) is an official competitive tournament circuit for the Pokemon
+            video games. Players compete in teams of 4....
 
-	<div class="container mt-4">
-		<div id="circle-chart-area"></div>
-	</div>
+            <br><br>
 
-	<div class="container mt-4">
-		<div id="bag-viz-bag-layout">
+            Despite the growing popularity of VGC, it is hard for new players to start learning about the game, and what
+            the "meta" team compositions are:
 
-			<!-- Top left Bag bag-viz-panel -->
-			<div id="bag-viz-bag-icon" class="bag-viz-panel">
-				    <img src="./img/bag.png" id="bag-viz-bag-image" alt="Bag">
-			</div>
+            MORE DESCRIPTIONS HERE
+            A simple way of visualizing the meta is to look at the distribution of win rate and usage across the
+            tournament scene.
+        </div>
+        <div class="row mb-4">
+            ADD IMAGE HERE
+            <!-- HENRY ADD IMAGE -->
+            <div class="col">
+                <img src="" alt="Placeholder image" class="img-fluid">
+            </div>
+        </div>
+        <br>
+        <div class="row mb-4">
+            If we visualize this while focusing on the usage rate of the pokemon, we can see that a few pokemon dominate
+            the tournament scene, with the majority of pokemon being used much more infrequently. Naively, these would
+            be the pokemon that new players would choose when getting started with the competitive scene.
+            <br><br>
+            However, if we look filter the usage by a certain threshold, we can see that there are many pokemon who are
+            more uncommon, but have a higher overall win rate than the popular pokemon:
+        </div>
 
-			<!-- Top right Item List -->
-			<div id="bag-viz-item-list" class="bag-viz-panel">
-				<div id="bag-viz-chart-area"></div>
-			</div>
+        <div class="row mb-4">
+            <div id="circle-chart-area"></div>
+        </div>
 
-			<!-- Bottom left arrows + tournament name -->
-			<div id="bag-viz-tournament-controls" class="bag-viz-panel">
-				<div class="bag-viz-arrow-row">
-					<button id="prev-btn" class="bag-viz-arrow-btn">←</button>
-					<button id="next-btn" class="bag-viz-arrow-btn">→</button>
-				</div>
-				<div id="tournament-title" class="bag-viz-tournament-name"></div>
-			</div>
+        <div class="row mb-4">
+            However, taking win rate and usage at face value, doesn't tell you the whole story. In the VGC scene,
+            players have a team of 6 pokemon ...
 
-			<!-- Bottom right item description -->
-			<div id="bag-viz-item-description" class="bag-viz-panel">
-				<div class="bag-viz-item-description-sprite" id="bag-viz-item-sprite"></div>
-				<div id="bag-viz-description-text">
-					Select an item to see its description.
-				</div>
-			</div>
+            <br><br>
 
-		</div>
-	</div>
+            Synergies between pokemon are a huge part of the game, and can greatly influence the team building process:
+
+            <i>plots here will have ability to hover over individual pokemon, and will have a button to allow users to
+                toggle between the two views (how the pokemon on each edge are ordered)
+            </i>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <img src="img/co_occurence_1.png" alt="Synergy visualization 1" class="img-fluid">
+                </div>
+                <div class="col-md-6">
+                    <img src="img/co_occurence_2.png" alt="Synergy visualization 2" class="img-fluid">
+                </div>
+            </div>
+        </div>
+        <div class="row mb-4">
+            Another key consideration here is the items that the pokemon are holding. In VGC, each pokemon can hold an
+            item, which can have a huge influence on the playstyle of the pokemon, and the overall composition of the
+            team.
+
+            <div class="col-md-12">
+                <img src="img/item_co_occurence.png" alt="Synergy visualization 1" class="img-fluid">
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div id="bag-viz-bag-layout">
+
+                <!-- Top left Bag bag-viz-panel -->
+                <div id="bag-viz-bag-icon" class="bag-viz-panel">
+                    <img src="./img/bag.png" id="bag-viz-bag-image" alt="Bag">
+                </div>
+
+                <!-- Top right Item List -->
+                <div id="bag-viz-item-list" class="bag-viz-panel">
+                    <div id="bag-viz-chart-area"></div>
+                </div>
+
+                <!-- Bottom left arrows + tournament name -->
+                <div id="bag-viz-tournament-controls" class="bag-viz-panel">
+                    <div class="bag-viz-arrow-row">
+                        <button id="prev-btn" class="bag-viz-arrow-btn">←</button>
+                        <button id="next-btn" class="bag-viz-arrow-btn">→</button>
+                    </div>
+                    <div id="tournament-title" class="bag-viz-tournament-name"></div>
+                </div>
+
+                <!-- Bottom right item description -->
+                <div id="bag-viz-item-description" class="bag-viz-panel">
+                    <div class="bag-viz-item-description-sprite" id="bag-viz-item-sprite"></div>
+                    <div id="bag-viz-description-text">
+                        Select an item to see its description.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
 
 
-	<!-- Load JS libraries: jQuery, bootstrap, D3 -->
-	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Load JS libraries: jQuery, bootstrap, D3 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
 
-	<!-- d3 -->
-	<script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- d3 -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
 
-	<!-- own js files -->
-	<script type="module" src="js/circle_main.js"></script>
-	<script type="module" src="js/bag_main.js"></script>
+    <!-- own js files -->
+    <script type="module" src="js/circle_main.js"></script>
+    <script type="module" src="js/bag_main.js"></script>
 </body>
+
 </html>
