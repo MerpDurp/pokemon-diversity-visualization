@@ -1,3 +1,5 @@
+import {getLocalPokeSpriteUrl} from "./imageLoader.js";
+
 const MIN_APPEARANCES = 100;
 const CIRCLE_VIZ_LEGEND_WIDTH = 300;
 const CIRCLE_VIZ_LEGEND_HEIGHT = 15;
@@ -94,7 +96,7 @@ circle_viz_button_fo.append("xhtml:div")
 
 Promise.all([
     // Load tournament CSV file
-    d3.csv("../../processed_data/combined_tournament_data.csv", row => {
+    d3.csv("../processed_data/combined_tournament_data.csv", row => {
         row.drop = +row.drop;
         row.losses = +row.losses;
         row.opp = +row.opp;
@@ -106,7 +108,7 @@ Promise.all([
         return row;
     }),
     // Load pokemon CSV file
-    d3.csv("../../processed_data/pokemon_data.csv", row => {
+    d3.csv("../processed_data/pokemon_data.csv", row => {
         row.pokemon_id = +row.pokemon_id
         return row;
     })
@@ -254,7 +256,7 @@ function renderCircleChart(circle_viz_filtered_data) {
         .attr("r", 0);
 
     circle_viz_nodes_enter.append("image")
-        .attr("href", d => `../../assets/pokemon/${d.data.pokemon_id}.png`)
+        .attr("href", (d) => "../" + getLocalPokeSpriteUrl(d.data.pokemon_id, false))
         .attr("clip-path", d => `url(#clip-${d.data.pokemon_id})`)
         .attr("x", 0)
         .attr("y", 0)
