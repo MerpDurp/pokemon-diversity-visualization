@@ -1,9 +1,9 @@
-import {getLocalItemSpriteUrl} from "../../../imageLoader.js";
+import {getLocalItemSpriteUrl} from "../../imageLoader.js";
 
 let itemsByTournament = [];
 let tournamentIndex = 0;
 
-d3.csv("../../processed_data/pokemon_data.csv").then(pokemonData => {
+d3.csv("../processed_data/pokemon_data.csv").then(pokemonData => {
     itemsByTournament = aggregateItemsByTournament(pokemonData);
 
     // First render
@@ -51,9 +51,9 @@ function aggregateItemsByTournament(pokemonData) {
 
 function drawItemList(tournamentData) {
 
-    d3.select("#chart-area").selectAll("*").remove();
+    d3.select("#bag-viz-chart-area").selectAll("*").remove();
 
-    let container = d3.select("#chart-area");
+    let container = d3.select("#bag-viz-chart-area");
 
     let rows = container.selectAll(".bag-viz-item-row")
         .data(tournamentData.items)
