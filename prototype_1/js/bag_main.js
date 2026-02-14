@@ -1,10 +1,15 @@
-import {getLocalItemSpriteUrl} from "../../../imageLoader.js";
+import {getLocalItemSpriteUrl, normalizeNameToAsset} from "./imageLoader.js";
+
+let itemDescriptions = d3.json("../processed_data/item_descriptions.json");
+console.log(itemDescriptions);
 
 let itemsByTournament = [];
 let tournamentIndex = 0;
 
-d3.csv("../../processed_data/pokemon_data.csv").then(pokemonData => {
-    itemsByTournament = aggregateItemsByTournament(pokemonData);
+Promise.all([d3.csv("../processed_data/pokemon_data.csv"), d3.json("../processed_data/item_descriptions.json")])
+  .then(([pokemonData, itemDescriptionsData]) => {
+      itemsByTournament = aggregateItemsByTournament(pokemonData);
+      itemDescriptions = itemDescriptionsData;
 
     // First render
     updateBagView();
@@ -51,9 +56,9 @@ function aggregateItemsByTournament(pokemonData) {
 
 function drawItemList(tournamentData) {
 
-    d3.select("#chart-area").selectAll("*").remove();
+    d3.select("#bag-viz-chart-area").selectAll("*").remove();
 
-    let container = d3.select("#chart-area");
+    let container = d3.select("#bag-viz-chart-area");
 
     let rows = container.selectAll(".bag-viz-item-row")
         .data(tournamentData.items)
@@ -75,13 +80,15 @@ function drawItemList(tournamentData) {
                 .style("border", "2px solid red");
 
             // Update item description and item sprite
-            d3.select("#bag-viz-description-text")
-                .text(`${d.item}: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum`);
 
-            console.log(getLocalItemSpriteUrl(d.item));
+            let normalizedItemName = normalizeNameToAsset(d.item);
+
+            d3.select("#bag-viz-description-text")
+                .text(`${d.item}: ${itemDescriptions[normalizedItemName] || "Description not available."}`);
+
 
             d3.select("#bag-viz-item-sprite")
-                .style("background-image", `url('${getLocalItemSpriteUrl(d.item)}')`)
+                .style("background-image", `url('../${getLocalItemSpriteUrl(d.item)}')`)
                 .style("background-size", "cover")
                 .style("background-position", "center");
 
