@@ -1,0 +1,141 @@
+body {
+    background: #f2f2f2;
+    font-family: sans-serif;
+}
+
+#bag-viz-bag-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 40vh 15vh;
+    gap: 15px;
+    width: 100%;
+    height: 90vh;   
+}
+
+.bag-viz-panel {
+    background: white;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#bag-viz-bag-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#bag-viz-bag-image {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+}
+
+#bag-viz-item-list {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#bag-viz-chart-area {
+    flex: 1;
+    overflow-y: auto;
+}
+
+#bag-viz-tournament-controls {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.bag-viz-arrow-row {
+    display: flex;
+    gap: 20px;
+}
+
+.bag-viz-arrow-btn {
+    padding: 6px 14px;
+    font-size: 18px;
+    border: 2px solid #333;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.bag-viz-arrow-btn:hover {
+    background: #eee;
+}
+
+.bag-viz-tournament-name {
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+#bag-viz-description-text {
+    font-size: 14px;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bag-viz-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    gap: 8px;
+    padding: 6px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    background: #f0f0f0;
+    cursor: pointer;
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bag-viz-item-row-name {
+    text-align: left;
+}
+
+.bag-viz-item-row-count {
+    text-align: right;
+}
+
+.bag-viz-item-sprite {
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+#bag-viz-item-description {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    overflow: hidden;
+}
+
+#bag-viz-description-text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.4;
+    max-height: 100%;     
+    overflow-y: auto;   
+    padding-right: 6px;   
+}
+
+.bag-viz-item-description-sprite {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
