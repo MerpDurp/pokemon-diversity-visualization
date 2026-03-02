@@ -5,6 +5,9 @@ import re
 import json
 import logging
 
+DATA_DIR = Path("../data")
+PROCESSED_DATA_DIR = Path("../processed_data")
+
 # configure logging to file
 logging.basicConfig(
     level=logging.INFO,
@@ -188,8 +191,7 @@ def download_data():
         })
 
     base_link = "https://www.pokedata.ovh/standingsVGC"
-    data_dir = Path("./data")
-    data_dir.mkdir(exist_ok=True)
+    DATA_DIR.mkdir(exist_ok=True)
 
     logger.info(f"Found {len(tournaments)} tournaments")
     for t in tournaments:
@@ -212,7 +214,7 @@ def download_data():
 
         # Team Island: Tournament of Champions 2023 has no junior category
         for category, url in links.items():
-            file_path = data_dir / f"{name}_{category}.json"
+            file_path = DATA_DIR / f"{name}_{category}.json"
 
             if file_path.exists():
                 logger.info(f"Skipping {file_path}, already exists")
@@ -334,13 +336,10 @@ def combine_datasets() -> None:
     Each json object represents a single player and contains their record and
     team.
     """
-    data_dir = Path("./data")
-    processed_data = Path("./processed_data")
-    
-    data_dir.mkdir(exist_ok=True)
-    processed_data.mkdir(exist_ok=True)
+    DATA_DIR.mkdir(exist_ok=True)
+    PROCESSED_DATA_DIR.mkdir(exist_ok=True)
 
-    all_files = list(data_dir.glob("*.json"))
+    all_files = list(DATA_DIR.glob("*.json"))
 
     combined = []
     for file_path in all_files:
@@ -421,13 +420,13 @@ def combine_datasets() -> None:
     logger.info(f"  Unique tera types: {unique_teratypes}")
     logger.info("=" * 60)
 
-    pokemon_file = processed_data / "pokemon_data.csv"
+    pokemon_file = PROCESSED_DATA_DIR / "pokemon_data.csv"
     pokemon_df.sink_csv(pokemon_file)
     logger.info(f"Saved pokemon dataset to {pokemon_file}")
 
     # drop deck column to allow saving to csv
     combined_df = combined_df.drop("deck")
-    combined_file = processed_data / "combined_tournament_data.csv"
+    combined_file = PROCESSED_DATA_DIR / "combined_tournament_data.csv"
     combined_df.sink_csv(combined_file)
     logger.info(f"Saved combined dataset to {combined_file}")
 

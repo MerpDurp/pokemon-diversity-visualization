@@ -1,10 +1,12 @@
 import json
 import requests
+from pathlib import Path
 
-
+# Constants
+PROCESSED_DATA_DIR = Path("../processed_data")
 POKEAPI_ITEM_BASE = "https://pokeapi.co/api/v2/item/"
 
-with open("processed_data/item_names.txt", "r") as f:
+with open(PROCESSED_DATA_DIR / "item_names.txt", "r") as f:
     lines = f.readlines()
     items = [i.strip() for i in lines]
 
@@ -40,5 +42,5 @@ for i in items:
         print(f"Failed to fetch data for item {i}, status code: {response.status_code}")
 
 
-with open("processed_data/item_descriptions.json", "w", encoding="utf-8") as f:
+with open(PROCESSED_DATA_DIR / "item_descriptions.json", "w", encoding="utf-8") as f:
     json.dump(items_dict, f, indent=2)
