@@ -10,7 +10,6 @@ let svg = d3.select("#synergies-chart-area")
             .append("svg")
                 .attr("width", width + margin.left + margin.right)
                 .attr("height", height + margin.top + margin.bottom)
-                .style("margin-left", `${-margin.left}px`)
             .append("g")
                 .attr("transform", `translate(${margin.left}, ${margin.top})`);
 
@@ -19,6 +18,12 @@ d3.json("processed_data/pokemon_synergies.json").then(data => {
 });
 
 function draw_synergies(data) {
+    function selectedGroupKey() {
+        const value = d3.select("#synergies-order").property("value");
+        return (value === "group_1" || value === "group_2" || value === "group_3")
+            ? value
+            : "group_2"; // default to gruop 2
+    }
 
     let matrix = [];
     let nodes = data.nodes;
@@ -54,12 +59,12 @@ function draw_synergies(data) {
     let orders = {
         name: d3.range(n).sort((a, b) => d3.ascending(nodes[a].name, nodes[b].name)),
         count: d3.range(n).sort((a, b) => nodes[b].count - nodes[a].count),
-        group: d3.range(n).sort((a, b) => nodes[b].group - nodes[a].group)
+        group_1: d3.range(n).sort((a, b) => nodes[b].group_1 - nodes[a].group_1),
+        group_2: d3.range(n).sort((a, b) => nodes[b].group_2 - nodes[a].group_2),
+        group_3: d3.range(n).sort((a, b) => nodes[b].group_3 - nodes[a].group_3)
     };
 
     x.domain(orders.name); // default ordering
-
-    // console.log(orders.group)
 
     svg.append("rect")
         .attr("height", height)
@@ -111,8 +116,9 @@ function draw_synergies(data) {
                     .attr("class", "synergy-cell")
                     .style("fill-opacity", d => opacity(d.z)) // opacity = co-occurence value
                     .style("fill", d => { 
-                        if (nodes[d.x].group == nodes[d.y].group) { // colour = same cluster
-                            return colour(nodes[d.x].group);
+                        const groupKey = selectedGroupKey();
+                        if (nodes[d.x][groupKey] == nodes[d.y][groupKey]) { // colour = same cluster
+                            return colour(nodes[d.x][groupKey]);
                         } else { 
                             return null;
                         } 
@@ -132,9 +138,9 @@ function draw_synergies(data) {
 
     
     function order(value) {
-        x.domain(orders[value]);
+        x.domain(orders[value] || orders.name);
 
-        var trans = svg.transition().duration(1500);
+        var trans = svg.transition().duration(0);
 
         trans.selectAll(".synergy-row")
                 .delay((d, i) => x(i))
@@ -146,6 +152,15 @@ function draw_synergies(data) {
         trans.selectAll(".synergy-column")
             .delay((d, i) => x(i))
             .attr("transform", (d, i) => `translate(${x(i)})rotate(-90)`);
+
+        trans.selectAll(".synergy-cell")
+            .style("fill", d => {
+                const groupKey = selectedGroupKey();
+                if (nodes[d.x][groupKey] == nodes[d.y][groupKey]) {
+                    return colour(nodes[d.x][groupKey]);
+                }
+                return null;
+            });
     }
 
 }

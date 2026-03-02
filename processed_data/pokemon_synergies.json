@@ -4,3229 +4,4305 @@
       "id": 898,
       "name": "Calyrex",
       "usage": 6180,
-      "group": 31
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 235,
       "name": "Smeargle",
       "usage": 879,
-      "group": 6
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 981,
       "name": "Farigiraf",
       "usage": 5531,
-      "group": 35
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 125,
       "name": "Electabuzz",
       "usage": 1349,
-      "group": 48
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 992,
       "name": "Iron Hands",
       "usage": 6560,
-      "group": 92
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 10272,
       "name": "Ursaluna [Bloodmoon]",
       "usage": 4898,
-      "group": 62
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 812,
       "name": "Rillaboom",
       "usage": 12237,
-      "group": 91
+      "group_1": 2,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 279,
       "name": "Pelipper",
       "usage": 3952,
-      "group": 66
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 987,
       "name": "Flutter Mane",
       "usage": 11815,
-      "group": 82
+      "group_1": 2,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 10191,
       "name": "Urshifu [Rapid Strike Style]",
       "usage": 10414,
-      "group": 53
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 1002,
       "name": "Chien-Pao",
       "usage": 5888,
-      "group": 16
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 889,
       "name": "Zamazenta",
       "usage": 2080,
-      "group": 35
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 10171,
       "name": "Moltres [Galarian Form]",
       "usage": 169,
-      "group": 94
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 727,
       "name": "Incineroar",
       "usage": 14032,
-      "group": 20
+      "group_1": 2,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 1007,
       "name": "Koraidon",
       "usage": 1726,
-      "group": 67
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 10275,
       "name": "Ogerpon [Cornerstone Mask]",
       "usage": 2054,
-      "group": 61
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 132,
       "name": "Ditto",
       "usage": 430,
-      "group": 6
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 1021,
       "name": "Raging Bolt",
       "usage": 5792,
-      "group": 30
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 1004,
       "name": "Chi-Yu",
       "usage": 4521,
-      "group": 89
+      "group_1": 0,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 10186,
       "name": "Indeedee [Female]",
       "usage": 3926,
-      "group": 34
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 591,
       "name": "Amoonguss",
       "usage": 9052,
-      "group": 65
+      "group_1": 2,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 10273,
       "name": "Ogerpon [Wellspring Mask]",
       "usage": 4997,
-      "group": 50
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 620,
       "name": "Mienshao",
       "usage": 288,
-      "group": 60
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 547,
       "name": "Whimsicott",
       "usage": 3923,
-      "group": 51
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 902,
       "name": "Basculegion [Male]",
       "usage": 2191,
-      "group": 88
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 1018,
       "name": "Archaludon",
       "usage": 3665,
-      "group": 20
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 1000,
       "name": "Gholdengo",
       "usage": 6987,
-      "group": 26
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 445,
       "name": "Garchomp",
       "usage": 1706,
-      "group": 95
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 149,
       "name": "Dragonite",
       "usage": 5169,
-      "group": 21
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 10104,
       "name": "Ninetales [Alolan Form]",
       "usage": 1946,
-      "group": 92
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 873,
       "name": "Frosmoth",
       "usage": 45,
-      "group": 61
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 861,
       "name": "Grimmsnarl",
       "usage": 2322,
-      "group": 17
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 903,
       "name": "Sneasler",
       "usage": 4489,
-      "group": 62
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 10230,
       "name": "Arcanine [Hisuian Form]",
       "usage": 1871,
-      "group": 74
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 901,
       "name": "Ursaluna",
       "usage": 3648,
-      "group": 37
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 1008,
       "name": "Miraidon",
       "usage": 3648,
-      "group": 78
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 792,
       "name": "Lunala",
       "usage": 1279,
-      "group": 57
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 637,
       "name": "Volcarona",
       "usage": 2697,
-      "group": 80
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 10274,
       "name": "Ogerpon [Hearthflame Mask]",
       "usage": 4099,
-      "group": 63
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 986,
       "name": "Brute Bonnet",
       "usage": 581,
-      "group": 1
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 10167,
       "name": "Weezing [Galarian Form]",
       "usage": 779,
-      "group": 48
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 1009,
       "name": "Walking Wake",
       "usage": 714,
-      "group": 79
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 233,
       "name": "Porygon2",
       "usage": 1597,
-      "group": 94
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 973,
       "name": "Flamigo",
       "usage": 336,
-      "group": 56
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 752,
       "name": "Araquanid",
       "usage": 187,
-      "group": 44
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 324,
       "name": "Torkoal",
       "usage": 2564,
-      "group": 23
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 892,
       "name": "Urshifu [Single Strike Style]",
       "usage": 3604,
-      "group": 54
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 936,
       "name": "Armarouge",
       "usage": 809,
-      "group": 49
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 858,
       "name": "Hatterene",
       "usage": 843,
-      "group": 72
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 10237,
       "name": "Lilligant [Hisuian Form]",
       "usage": 696,
-      "group": 94
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 876,
       "name": "Indeedee [Male]",
       "usage": 1081,
-      "group": 99
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 655,
       "name": "Delphox",
       "usage": 182,
-      "group": 66
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 198,
       "name": "Murkrow",
       "usage": 640,
-      "group": 11
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 488,
       "name": "Cresselia",
       "usage": 806,
-      "group": 20
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 130,
       "name": "Gyarados",
       "usage": 742,
-      "group": 50
+      "group_1": 0,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 1003,
       "name": "Ting-Lu",
       "usage": 1306,
-      "group": 94
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 128,
       "name": "Tauros [Paldean Form - Aqua Breed]",
       "usage": 115,
-      "group": 79
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 968,
       "name": "Orthworm",
       "usage": 113,
-      "group": 42
+      "group_1": 0,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 10021,
       "name": "Landorus [Therian Forme]",
       "usage": 2372,
-      "group": 10
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 485,
       "name": "Heatran",
       "usage": 1685,
-      "group": 65
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 778,
       "name": "Mimikyu",
       "usage": 111,
-      "group": 88
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 1024,
       "name": "Terapagos",
       "usage": 1328,
-      "group": 4
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 730,
       "name": "Primarina",
       "usage": 1691,
-      "group": 38
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 979,
       "name": "Annihilape",
       "usage": 2884,
-      "group": 79
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 641,
       "name": "Tornadus [Incarnate Forme]",
       "usage": 6761,
-      "group": 25
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 383,
       "name": "Groudon",
       "usage": 528,
-      "group": 46
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 250,
       "name": "Ho-Oh",
       "usage": 319,
-      "group": 91
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 1006,
       "name": "Iron Valiant",
       "usage": 290,
-      "group": 97
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 983,
       "name": "Kingambit",
       "usage": 4115,
-      "group": 10
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 645,
       "name": "Landorus [Incarnate Forme]",
       "usage": 3752,
-      "group": 62
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 10233,
       "name": "Typhlosion [Hisuian Form]",
       "usage": 751,
-      "group": 10
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 941,
       "name": "Kilowattrel",
       "usage": 452,
-      "group": 50
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 576,
       "name": "Gothitelle",
       "usage": 332,
-      "group": 63
+      "group_1": 0,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 244,
       "name": "Entei",
       "usage": 1000,
-      "group": 5
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 970,
       "name": "Glimmora",
       "usage": 1116,
-      "group": 2
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 1005,
       "name": "Roaring Moon",
       "usage": 1569,
-      "group": 16
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 110,
       "name": "Weezing [Galarian Form]",
       "usage": 294,
-      "group": 11
+      "group_1": 0,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 1013,
       "name": "Sinistcha [Masterpiece Form]",
       "usage": 1697,
-      "group": 41
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 373,
       "name": "Salamence",
       "usage": 323,
-      "group": 13
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 248,
       "name": "Tyranitar",
       "usage": 1473,
-      "group": 89
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 1020,
       "name": "Gouging Fire",
       "usage": 931,
-      "group": 49
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 977,
       "name": "Dondozo",
       "usage": 2245,
-      "group": 58
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 978,
       "name": "Tatsugiri [Curly Form]",
       "usage": 1235,
-      "group": 64
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 35,
       "name": "Clefairy",
       "usage": 995,
-      "group": 46
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 888,
       "name": "Zacian",
       "usage": 599,
-      "group": 100
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 998,
       "name": "Baxcalibur",
       "usage": 717,
-      "group": 16
+      "group_1": 0,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 38,
       "name": "Ninetales [Alolan Form]",
       "usage": 358,
-      "group": 52
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 984,
       "name": "Great Tusk",
       "usage": 408,
-      "group": 17
+      "group_1": 0,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 823,
       "name": "Corviknight",
       "usage": 629,
-      "group": 1
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 923,
       "name": "Pawmot",
       "usage": 206,
-      "group": 71
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 949,
       "name": "Toedscruel",
       "usage": 136,
-      "group": 6
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 635,
       "name": "Hydreigon",
       "usage": 483,
-      "group": 51
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 900,
       "name": "Kleavor",
       "usage": 52,
-      "group": 68
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 10249,
       "name": "Enamorus [Therian Forme]",
       "usage": 103,
-      "group": 46
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 126,
       "name": "Magmar",
       "usage": 573,
-      "group": 56
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 707,
       "name": "Klefki",
       "usage": 142,
-      "group": 18
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 59,
       "name": "Arcanine",
       "usage": 537,
-      "group": 13
+      "group_1": 0,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 925,
       "name": "Maushold [Family of Four]",
       "usage": 1422,
-      "group": 39
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 1014,
       "name": "Okidogi",
       "usage": 308,
-      "group": 91
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 991,
       "name": "Iron Bundle",
       "usage": 1563,
-      "group": 28
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 384,
       "name": "Rayquaza",
       "usage": 67,
-      "group": 95
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 357,
       "name": "Tropius",
       "usage": 6,
-      "group": 100
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 259,
       "name": "Marshtomp",
       "usage": 1,
-      "group": 27
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 9
     },
     {
       "id": 887,
       "name": "Dragapult",
       "usage": 1298,
-      "group": 34
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 642,
       "name": "Thundurus [Incarnate Forme]",
       "usage": 335,
-      "group": 46
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 10239,
       "name": "Zoroark [Hisuian Form]",
       "usage": 270,
-      "group": 96
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 135,
       "name": "Jolteon",
       "usage": 15,
-      "group": 98
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 1
     },
     {
       "id": 573,
       "name": "Cinccino",
       "usage": 5,
-      "group": 39
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 990,
       "name": "Iron Treads",
       "usage": 284,
-      "group": 19
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 380,
       "name": "Latias",
       "usage": 144,
-      "group": 42
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 381,
       "name": "Latios",
       "usage": 120,
-      "group": 28
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 154,
       "name": "Meganium",
       "usage": 4,
-      "group": 10
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 791,
       "name": "Solgaleo",
       "usage": 17,
-      "group": 36
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 376,
       "name": "Metagross",
       "usage": 258,
-      "group": 38
+      "group_1": 0,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 229,
       "name": "Houndoom",
       "usage": 5,
-      "group": 13
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 3
     },
     {
       "id": 530,
       "name": "Excadrill",
       "usage": 420,
-      "group": 6
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 356,
       "name": "Dusclops",
       "usage": 201,
-      "group": 58
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 1023,
       "name": "Iron Crown",
       "usage": 640,
-      "group": 92
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 10170,
       "name": "Zapdos [Galarian Form]",
       "usage": 185,
-      "group": 2
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 869,
       "name": "Alcremie",
       "usage": 65,
-      "group": 75
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 6
     },
     {
       "id": 91,
       "name": "Cloyster",
       "usage": 3,
-      "group": 88
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 7
     },
     {
       "id": 460,
       "name": "Abomasnow",
       "usage": 104,
-      "group": 81
+      "group_1": 2,
+      "group_2": 3,
+      "group_3": 6
     },
     {
       "id": 212,
       "name": "Scizor",
       "usage": 150,
-      "group": 31
+      "group_1": 0,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 26,
       "name": "Raichu [Alolan Form]",
       "usage": 109,
-      "group": 97
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 748,
       "name": "Toxapex",
       "usage": 55,
-      "group": 36
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 94,
       "name": "Gengar",
       "usage": 72,
-      "group": 57
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 1017,
       "name": "Ogerpon [Teal Mask]",
       "usage": 377,
-      "group": 47
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 254,
       "name": "Sceptile",
       "usage": 14,
-      "group": 56
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 815,
       "name": "Cinderace",
       "usage": 24,
-      "group": 56
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 286,
       "name": "Breloom",
       "usage": 57,
-      "group": 27
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 800,
       "name": "Necrozma",
       "usage": 89,
-      "group": 95
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 382,
       "name": "Kyogre",
       "usage": 1459,
-      "group": 75
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 36,
       "name": "Clefable",
       "usage": 398,
-      "group": 76
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 461,
       "name": "Weavile",
       "usage": 97,
-      "group": 69
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 10007,
       "name": "Giratina [Origin Forme]",
       "usage": 31,
-      "group": 81
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 10242,
       "name": "Goodra [Hisuian Form]",
       "usage": 170,
-      "group": 71
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 378,
       "name": "Regice",
       "usage": 9,
-      "group": 66
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 934,
       "name": "Garganacl",
       "usage": 214,
-      "group": 27
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 765,
       "name": "Oranguru",
       "usage": 180,
-      "group": 71
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 423,
       "name": "Gastrodon",
       "usage": 460,
-      "group": 63
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 663,
       "name": "Talonflame",
       "usage": 1394,
-      "group": 54
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 6,
       "name": "Charizard",
       "usage": 385,
-      "group": 24
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 189,
       "name": "Jumpluff",
       "usage": 498,
-      "group": 1
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 5
     },
     {
       "id": 10240,
       "name": "Braviary [Hisuian Form]",
       "usage": 21,
-      "group": 55
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 10236,
       "name": "Samurott [Hisuian Form]",
       "usage": 64,
-      "group": 40
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 10244,
       "name": "Decidueye [Hisuian Form]",
       "usage": 105,
-      "group": 57
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 994,
       "name": "Iron Moth",
       "usage": 104,
-      "group": 81
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 395,
       "name": "Empoleon",
       "usage": 123,
-      "group": 93
+      "group_1": 0,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 609,
       "name": "Chandelure",
       "usage": 134,
-      "group": 60
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 646,
       "name": "Kyurem [White Kyurem]",
       "usage": 78,
-      "group": 13
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 959,
       "name": "Tinkaton",
       "usage": 176,
-      "group": 100
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 639,
       "name": "Terrakion",
       "usage": 48,
-      "group": 81
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 10258,
       "name": "Tatsugiri [Droopy Form]",
       "usage": 388,
-      "group": 14
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 245,
       "name": "Suicune",
       "usage": 81,
-      "group": 10
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 475,
       "name": "Gallade",
       "usage": 785,
-      "group": 28
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 985,
       "name": "Scream Tail",
       "usage": 528,
-      "group": 63
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 993,
       "name": "Iron Jugulis",
       "usage": 279,
-      "group": 38
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 890,
       "name": "Eternatus",
       "usage": 119,
-      "group": 55
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 784,
       "name": "Kommo-o",
       "usage": 631,
-      "group": 65
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 964,
       "name": "Palafin",
       "usage": 400,
-      "group": 11
+      "group_1": 0,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 471,
       "name": "Glaceon",
       "usage": 32,
-      "group": 27
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 1
     },
     {
       "id": 128003,
       "name": "Tauros [Paldean Form - Aqua Breed]",
       "usage": 133,
-      "group": 100
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 937,
       "name": "Ceruledge",
       "usage": 178,
-      "group": 38
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 764,
       "name": "Comfey",
       "usage": 242,
-      "group": 8
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 894,
       "name": "Regieleki",
       "usage": 200,
-      "group": 70
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 897,
       "name": "Spectrier",
       "usage": 20,
-      "group": 23
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 745,
       "name": "Lycanroc [Midday Form]",
       "usage": 78,
-      "group": 49
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 10169,
       "name": "Articuno [Galarian Form]",
       "usage": 25,
-      "group": 85
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 145,
       "name": "Zapdos [Galarian Form]",
       "usage": 120,
-      "group": 41
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 534,
       "name": "Conkeldurr",
       "usage": 28,
-      "group": 52
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 334,
       "name": "Altaria",
       "usage": 27,
-      "group": 60
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 6
     },
     {
       "id": 243,
       "name": "Raikou",
       "usage": 12,
-      "group": 95
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 302,
       "name": "Sableye",
       "usage": 149,
-      "group": 90
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 1019,
       "name": "Hydrapple",
       "usage": 65,
-      "group": 89
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 10257,
       "name": "Maushold [Family of Three]",
       "usage": 252,
-      "group": 72
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 895,
       "name": "Regidrago",
       "usage": 567,
-      "group": 29
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 472,
       "name": "Gliscor",
       "usage": 56,
-      "group": 92
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 763,
       "name": "Tsareena",
       "usage": 325,
-      "group": 7
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 184,
       "name": "Azumarill",
       "usage": 193,
-      "group": 76
+      "group_1": 0,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 914,
       "name": "Quaquaval",
       "usage": 50,
-      "group": 78
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 10125,
       "name": "Oricorio [Sensu Style]",
       "usage": 23,
-      "group": 14
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 230,
       "name": "Kingdra",
       "usage": 90,
-      "group": 90
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 715,
       "name": "Noivern",
       "usage": 17,
-      "group": 46
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 8
     },
     {
       "id": 476,
       "name": "Probopass",
       "usage": 1,
-      "group": 84
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 9
     },
     {
       "id": 411,
       "name": "Bastiodon",
       "usage": 13,
-      "group": 47
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 6
     },
     {
       "id": 197,
       "name": "Umbreon",
       "usage": 150,
-      "group": 13
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 483,
       "name": "Dialga",
       "usage": 4,
-      "group": 3
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 479,
       "name": "Rotom [Fan Rotom]",
       "usage": 152,
-      "group": 46
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 103,
       "name": "Exeggutor",
       "usage": 80,
-      "group": 29
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 612,
       "name": "Haxorus",
       "usage": 12,
-      "group": 58
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 652,
       "name": "Chesnaught",
       "usage": 46,
-      "group": 11
+      "group_1": 0,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 289,
       "name": "Slaking",
       "usage": 56,
-      "group": 92
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 5
     },
     {
       "id": 314,
       "name": "Illumise",
       "usage": 47,
-      "group": 80
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 820,
       "name": "Greedent",
       "usage": 2,
-      "group": 34
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 7
     },
     {
       "id": 737,
       "name": "Charjabug",
       "usage": 16,
-      "group": 42
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 666,
       "name": "Vivillon",
       "usage": 172,
-      "group": 96
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 448,
       "name": "Lucario",
       "usage": 50,
-      "group": 60
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 112,
       "name": "Rhydon",
       "usage": 32,
-      "group": 73
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 350,
       "name": "Milotic",
       "usage": 309,
-      "group": 22
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 947,
       "name": "Brambleghast",
       "usage": 126,
-      "group": 31
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 473,
       "name": "Mamoswine",
       "usage": 76,
-      "group": 68
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 10113,
       "name": "Muk [Alolan Form]",
       "usage": 40,
-      "group": 56
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 282,
       "name": "Gardevoir",
       "usage": 76,
-      "group": 92
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 297,
       "name": "Hariyama",
       "usage": 75,
-      "group": 83
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 464,
       "name": "Rhyperior",
       "usage": 34,
-      "group": 74
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 10248,
       "name": "Basculegion [Female]",
       "usage": 16,
-      "group": 94
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 980,
       "name": "Clodsire",
       "usage": 34,
-      "group": 31
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 257,
       "name": "Blaziken",
       "usage": 121,
-      "group": 88
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 437,
       "name": "Bronzong",
       "usage": 136,
-      "group": 21
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 908,
       "name": "Meowscarada",
       "usage": 245,
-      "group": 14
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 313,
       "name": "Volbeat",
       "usage": 22,
-      "group": 70
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 477,
       "name": "Dusknoir",
       "usage": 3,
-      "group": 53
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 5
     },
     {
       "id": 462,
       "name": "Magnezone",
       "usage": 22,
-      "group": 9
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 7
     },
     {
       "id": 214,
       "name": "Heracross",
       "usage": 12,
-      "group": 2
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 700,
       "name": "Sylveon",
       "usage": 273,
-      "group": 3
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 10259,
       "name": "Tatsugiri [Stretchy Form]",
       "usage": 106,
-      "group": 33
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 454,
       "name": "Toxicroak",
       "usage": 27,
-      "group": 89
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 560,
       "name": "Scrafty",
       "usage": 37,
-      "group": 61
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 469,
       "name": "Yanmega",
       "usage": 37,
-      "group": 84
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 10020,
       "name": "Thundurus [Therian Forme]",
       "usage": 56,
-      "group": 30
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 150,
       "name": "Mewtwo",
       "usage": 10,
-      "group": 92
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 10184,
       "name": "Toxtricity [Low Key Form]",
       "usage": 17,
-      "group": 83
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 3
     },
     {
       "id": 426,
       "name": "Drifblim",
       "usage": 56,
-      "group": 4
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 687,
       "name": "Malamar",
       "usage": 51,
-      "group": 86
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 779,
       "name": "Bruxish",
       "usage": 24,
-      "group": 67
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 10100,
       "name": "Raichu [Alolan Form]",
       "usage": 20,
-      "group": 58
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 131,
       "name": "Lapras",
       "usage": 33,
-      "group": 55
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 417,
       "name": "Pachirisu",
       "usage": 28,
-      "group": 39
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 579,
       "name": "Reuniclus",
       "usage": 25,
-      "group": 1
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 553,
       "name": "Krookodile",
       "usage": 19,
-      "group": 90
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 596,
       "name": "Galvantula",
       "usage": 4,
-      "group": 47
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 3
     },
     {
       "id": 10111,
       "name": "Golem [Alolan Form]",
       "usage": 7,
-      "group": 83
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 5
     },
     {
       "id": 237,
       "name": "Hitmontop",
       "usage": 54,
-      "group": 55
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 144,
       "name": "Articuno [Galarian Form]",
       "usage": 143,
-      "group": 1
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 199,
       "name": "Slowking",
       "usage": 28,
-      "group": 12
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 743,
       "name": "Ribombee",
       "usage": 90,
-      "group": 88
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 989,
       "name": "Sandy Shocks",
       "usage": 72,
-      "group": 22
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 952,
       "name": "Scovillain",
       "usage": 24,
-      "group": 92
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 419,
       "name": "Floatzel",
       "usage": 8,
-      "group": 41
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 1
     },
     {
       "id": 1022,
       "name": "Iron Boulder",
       "usage": 93,
-      "group": 71
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 1001,
       "name": "Wo-Chien",
       "usage": 146,
-      "group": 31
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 186,
       "name": "Politoed",
       "usage": 201,
-      "group": 85
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 379,
       "name": "Registeel",
       "usage": 101,
-      "group": 93
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 146,
       "name": "Moltres [Galarian Form]",
       "usage": 78,
-      "group": 65
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 974,
       "name": "Cetoddle",
       "usage": 1,
-      "group": 4
+      "group_1": 2,
+      "group_2": 3,
+      "group_3": 6
     },
     {
       "id": 181,
       "name": "Ampharos",
       "usage": 4,
-      "group": 35
+      "group_1": 2,
+      "group_2": 3,
+      "group_3": 6
     },
     {
       "id": 594,
       "name": "Alomomola",
       "usage": 4,
-      "group": 27
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 6
     },
     {
       "id": 701,
       "name": "Hawlucha",
       "usage": 22,
-      "group": 42
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 911,
       "name": "Skeledirge",
       "usage": 100,
-      "group": 33
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 834,
       "name": "Drednaw",
       "usage": 16,
-      "group": 98
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 1013001,
       "name": "Sinistcha [Masterpiece Form]",
       "usage": 21,
-      "group": 75
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 614,
       "name": "Beartic",
       "usage": 8,
-      "group": 19
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 8
     },
     {
       "id": 945,
       "name": "Grafaiai",
       "usage": 18,
-      "group": 57
+      "group_1": 0,
+      "group_2": 3,
+      "group_3": 5
     },
     {
       "id": 930,
       "name": "Arboliva",
       "usage": 28,
-      "group": 8
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 6
     },
     {
       "id": 10235,
       "name": "Sneasel [Hisuian Form]",
       "usage": 8,
-      "group": 22
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 3,
       "name": "Venusaur",
       "usage": 142,
-      "group": 86
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 10019,
       "name": "Tornadus [Therian Forme]",
       "usage": 36,
-      "group": 56
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 479003,
       "name": "Rotom [Frost Rotom]",
       "usage": 6,
-      "group": 54
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 39,
       "name": "Jigglypuff",
       "usage": 4,
-      "group": 49
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 1
     },
     {
       "id": 924,
       "name": "Tandemaus",
       "usage": 3,
-      "group": 92
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 1
     },
     {
       "id": 25,
       "name": "Pikachu",
       "usage": 30,
-      "group": 7
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 1
     },
     {
       "id": 915,
       "name": "Lechonk",
       "usage": 1,
-      "group": 5
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 1
     },
     {
       "id": 416,
       "name": "Vespiquen",
       "usage": 1,
-      "group": 34
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 1
     },
     {
       "id": 661,
       "name": "Fletchling",
       "usage": 1,
-      "group": 18
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 1
     },
     {
       "id": 450,
       "name": "Hippowdon",
       "usage": 9,
-      "group": 99
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 8
     },
     {
       "id": 10255,
       "name": "Dudunsparce [Three-Segment Form]",
       "usage": 6,
-      "group": 31
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 1
     },
     {
       "id": 927,
       "name": "Dachsbun",
       "usage": 47,
-      "group": 73
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 671,
       "name": "Florges",
       "usage": 17,
-      "group": 87
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 956,
       "name": "Espathra",
       "usage": 68,
-      "group": 53
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 9,
       "name": "Blastoise",
       "usage": 30,
-      "group": 25
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 157,
       "name": "Typhlosion",
       "usage": 16,
-      "group": 30
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 638,
       "name": "Cobalion",
       "usage": 16,
-      "group": 3
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 575,
       "name": "Gothorita",
       "usage": 3,
-      "group": 13
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 275,
       "name": "Shiftry",
       "usage": 25,
-      "group": 64
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 841,
       "name": "Flapple",
       "usage": 7,
-      "group": 44
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 5
     },
     {
       "id": 389,
       "name": "Torterra",
       "usage": 23,
-      "group": 24
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 995,
       "name": "Iron Thorns",
       "usage": 16,
-      "group": 91
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 982,
       "name": "Dudunsparce",
       "usage": 12,
-      "group": 51
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 5
     },
     {
       "id": 658,
       "name": "Greninja",
       "usage": 74,
-      "group": 86
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 905,
       "name": "Enamorus [Incarnate Forme]",
       "usage": 26,
-      "group": 63
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 447,
       "name": "Riolu",
       "usage": 17,
-      "group": 71
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 904,
       "name": "Overqwil",
       "usage": 86,
-      "group": 94
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 896,
       "name": "Glastrier",
       "usage": 37,
-      "group": 21
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 549,
       "name": "Lilligant",
       "usage": 39,
-      "group": 89
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 1015,
       "name": "Munkidori",
       "usage": 28,
-      "group": 11
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 1016,
       "name": "Fezandipiti",
       "usage": 46,
-      "group": 29
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 738,
       "name": "Vikavolt",
       "usage": 28,
-      "group": 99
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 988,
       "name": "Slither Wing",
       "usage": 40,
-      "group": 56
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 871,
       "name": "Pincurchin",
       "usage": 14,
-      "group": 66
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 863,
       "name": "Perrserker",
       "usage": 9,
-      "group": 48
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 409,
       "name": "Rampardos",
       "usage": 3,
-      "group": 49
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 8
     },
     {
       "id": 260,
       "name": "Swampert",
       "usage": 23,
-      "group": 36
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 10260,
       "name": "Squawkabilly [Blue Plumage]",
       "usage": 4,
-      "group": 57
+      "group_1": 2,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 935,
       "name": "Charcadet",
       "usage": 3,
-      "group": 8
+      "group_1": 3,
+      "group_2": 4,
+      "group_3": 6
     },
     {
       "id": 436,
       "name": "Bronzor",
       "usage": 1,
-      "group": 3
+      "group_1": 2,
+      "group_2": 4,
+      "group_3": 6
     },
     {
       "id": 709,
       "name": "Trevenant",
       "usage": 13,
-      "group": 46
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 486,
       "name": "Regigigas",
       "usage": 33,
-      "group": 70
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 884,
       "name": "Duraludon",
       "usage": 5,
-      "group": 16
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 3
     },
     {
       "id": 143,
       "name": "Snorlax",
       "usage": 66,
-      "group": 18
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 693,
       "name": "Clawitzer",
       "usage": 8,
-      "group": 30
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 849,
       "name": "Toxtricity [Amped Form]",
       "usage": 25,
-      "group": 2
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 10246,
       "name": "Palkia [Origin Forme]",
       "usage": 8,
-      "group": 47
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 405,
       "name": "Luxray",
       "usage": 17,
-      "group": 71
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 3
     },
     {
       "id": 205,
       "name": "Forretress",
       "usage": 5,
-      "group": 70
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 55,
       "name": "Golduck",
       "usage": 21,
-      "group": 45
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 10152,
       "name": "Lycanroc [Dusk Form]",
       "usage": 5,
-      "group": 13
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 3
     },
     {
       "id": 354,
       "name": "Banette",
       "usage": 3,
-      "group": 24
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 6
     },
     {
       "id": 196,
       "name": "Espeon",
       "usage": 39,
-      "group": 5
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 101,
       "name": "Electrode",
       "usage": 5,
-      "group": 77
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 1
     },
     {
       "id": 839,
       "name": "Coalossal",
       "usage": 14,
-      "group": 28
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 466,
       "name": "Electivire",
       "usage": 10,
-      "group": 96
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 623,
       "name": "Golurk",
       "usage": 7,
-      "group": 5
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 960,
       "name": "Wiglett",
       "usage": 1,
-      "group": 24
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 6
     },
     {
       "id": 129,
       "name": "Magikarp",
       "usage": 2,
-      "group": 50
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 6
     },
     {
       "id": 134,
       "name": "Vaporeon",
       "usage": 10,
-      "group": 22
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 1
     },
     {
       "id": 975,
       "name": "Cetitan",
       "usage": 22,
-      "group": 65
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 899,
       "name": "Wyrdeer",
       "usage": 15,
-      "group": 52
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 123,
       "name": "Scyther",
       "usage": 41,
-      "group": 59
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 818,
       "name": "Inteleon",
       "usage": 19,
-      "group": 28
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 713,
       "name": "Avalugg",
       "usage": 12,
-      "group": 87
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 2
     },
     {
       "id": 774,
       "name": "Minior",
       "usage": 4,
-      "group": 15
+      "group_1": 4,
+      "group_2": 0,
+      "group_3": 7
     },
     {
       "id": 1010,
       "name": "Iron Leaves",
       "usage": 53,
-      "group": 55
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 678,
       "name": "Meowstic [Male]",
       "usage": 26,
-      "group": 54
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 10172,
       "name": "Slowking [Galarian Form]",
       "usage": 19,
-      "group": 53
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 874,
       "name": "Stonjourner",
       "usage": 23,
-      "group": 61
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 10232,
       "name": "Electrode [Hisuian Form]",
       "usage": 25,
-      "group": 46
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 474,
       "name": "Porygon-Z",
       "usage": 31,
-      "group": 68
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 442,
       "name": "Spiritomb",
       "usage": 12,
-      "group": 10
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 398,
       "name": "Staraptor",
       "usage": 42,
-      "group": 100
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 57,
       "name": "Primeape",
       "usage": 5,
-      "group": 86
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 61,
       "name": "Poliwhirl",
       "usage": 2,
-      "group": 96
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 9
     },
     {
       "id": 209,
       "name": "Snubbull",
       "usage": 1,
-      "group": 32
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 9
     },
     {
       "id": 28,
       "name": "Sandslash [Alolan Form]",
       "usage": 3,
-      "group": 23
+      "group_1": 2,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 272,
       "name": "Ludicolo",
       "usage": 37,
-      "group": 18
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 847,
       "name": "Barraskewda",
       "usage": 17,
-      "group": 69
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 500,
       "name": "Emboar",
       "usage": 4,
-      "group": 2
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 3
     },
     {
       "id": 242,
       "name": "Blissey",
       "usage": 11,
-      "group": 97
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 80,
       "name": "Slowbro [Galarian Form]",
       "usage": 23,
-      "group": 79
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 630,
       "name": "Mandibuzz",
       "usage": 20,
-      "group": 31
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 160,
       "name": "Feraligatr",
       "usage": 22,
-      "group": 66
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 53,
       "name": "Persian [Alolan Form]",
       "usage": 4,
-      "group": 58
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 972,
       "name": "Houndstone",
       "usage": 26,
-      "group": 26
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 939,
       "name": "Bellibolt",
       "usage": 21,
-      "group": 50
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 3
     },
     {
       "id": 308,
       "name": "Medicham",
       "usage": 8,
-      "group": 39
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 5
     },
     {
       "id": 933,
       "name": "Naclstack",
       "usage": 2,
-      "group": 25
+      "group_1": 2,
+      "group_2": 3,
+      "group_3": 3
     },
     {
       "id": 668,
       "name": "Pyroar",
       "usage": 5,
-      "group": 80
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 3
     },
     {
       "id": 392,
       "name": "Infernape",
       "usage": 18,
-      "group": 12
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 703,
       "name": "Carbink",
       "usage": 4,
-      "group": 86
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 6
     },
     {
       "id": 604,
       "name": "Eelektross",
       "usage": 20,
-      "group": 26
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 195,
       "name": "Quagsire",
       "usage": 5,
-      "group": 72
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 162,
       "name": "Furret",
       "usage": 7,
-      "group": 88
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 429,
       "name": "Mismagius",
       "usage": 5,
-      "group": 1
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 2
     },
     {
       "id": 207,
       "name": "Gligar",
       "usage": 2,
-      "group": 45
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 966,
       "name": "Revavroom",
       "usage": 8,
-      "group": 46
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 62,
       "name": "Poliwrath",
       "usage": 19,
-      "group": 62
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 954,
       "name": "Rabsca",
       "usage": 15,
-      "group": 73
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 76,
       "name": "Golem",
       "usage": 6,
-      "group": 43
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 7
     },
     {
       "id": 628,
       "name": "Braviary",
       "usage": 24,
-      "group": 17
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 3
     },
     {
       "id": 435,
       "name": "Skuntank",
       "usage": 6,
-      "group": 62
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 2
     },
     {
       "id": 312,
       "name": "Minun",
       "usage": 1,
-      "group": 82
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 9
     },
     {
       "id": 497,
       "name": "Serperior",
       "usage": 47,
-      "group": 14
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 950,
       "name": "Klawf",
       "usage": 1,
-      "group": 83
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 9
     },
     {
       "id": 487,
       "name": "Giratina [Altered Forme]",
       "usage": 12,
-      "group": 63
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 330,
       "name": "Flygon",
       "usage": 5,
-      "group": 44
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 5
     },
     {
       "id": 10245,
       "name": "Dialga [Origin Forme]",
       "usage": 40,
-      "group": 28
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 54,
       "name": "Psyduck",
       "usage": 3,
-      "group": 10
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 640,
       "name": "Virizion",
       "usage": 1,
-      "group": 85
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 9
     },
     {
       "id": 644,
       "name": "Zekrom",
       "usage": 5,
-      "group": 85
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 2
     },
     {
       "id": 192,
       "name": "Sunflora",
       "usage": 6,
-      "group": 4
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 967,
       "name": "Cyclizar",
       "usage": 10,
-      "group": 77
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 482,
       "name": "Azelf",
       "usage": 6,
-      "group": 4
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 724,
       "name": "Decidueye",
       "usage": 4,
-      "group": 22
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 342,
       "name": "Crawdaunt",
       "usage": 4,
-      "group": 30
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 7
     },
     {
       "id": 249,
       "name": "Lugia",
       "usage": 23,
-      "group": 7
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 467,
       "name": "Magmortar",
       "usage": 8,
-      "group": 87
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 790,
       "name": "Cosmoem",
       "usage": 1,
-      "group": 22
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 81,
       "name": "Magnemite",
       "usage": 1,
-      "group": 21
+      "group_1": 2,
+      "group_2": 1,
+      "group_3": 9
     },
     {
       "id": 49,
       "name": "Venomoth",
       "usage": 3,
-      "group": 66
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 2
     },
     {
       "id": 731,
       "name": "Pikipek",
       "usage": 1,
-      "group": 7
+      "group_1": 2,
+      "group_2": 1,
+      "group_3": 1
     },
     {
       "id": 909,
       "name": "Fuecoco",
       "usage": 1,
-      "group": 93
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 470,
       "name": "Leafeon",
       "usage": 11,
-      "group": 83
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 1
     },
     {
       "id": 1011,
       "name": "Dipplin",
       "usage": 7,
-      "group": 73
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 5
     },
     {
       "id": 479005,
       "name": "Rotom [Mow Rotom]",
       "usage": 7,
-      "group": 23
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 706,
       "name": "Goodra",
       "usage": 23,
-      "group": 24
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 691,
       "name": "Dragalge",
       "usage": 4,
-      "group": 20
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 424,
       "name": "Ambipom",
       "usage": 9,
-      "group": 74
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 1012,
       "name": "Poltchageist [Counterfeit Form]",
       "usage": 2,
-      "group": 90
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 559,
       "name": "Scraggy",
       "usage": 12,
-      "group": 24
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 40,
       "name": "Wigglytuff",
       "usage": 2,
-      "group": 79
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 9
     },
     {
       "id": 326,
       "name": "Grumpig",
       "usage": 4,
-      "group": 99
+      "group_1": 2,
+      "group_2": 3,
+      "group_3": 1
     },
     {
       "id": 10102,
       "name": "Sandslash [Alolan Form]",
       "usage": 2,
-      "group": 9
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 1
     },
     {
       "id": 877,
       "name": "Morpeko",
       "usage": 8,
-      "group": 43
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 3
     },
     {
       "id": 643,
       "name": "Reshiram",
       "usage": 15,
-      "group": 57
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 3
     },
     {
       "id": 10165,
       "name": "Slowbro [Galarian Form]",
       "usage": 7,
-      "group": 45
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 45,
       "name": "Vileplume",
       "usage": 6,
-      "group": 44
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 4
     },
     {
       "id": 758,
       "name": "Salazzle",
       "usage": 8,
-      "group": 90
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 962,
       "name": "Bombirdier",
       "usage": 3,
-      "group": 63
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 7
     },
     {
       "id": 211,
       "name": "Qwilfish",
       "usage": 2,
-      "group": 53
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 7
     },
     {
       "id": 377,
       "name": "Regirock",
       "usage": 4,
-      "group": 10
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 754,
       "name": "Lurantis",
       "usage": 6,
-      "group": 30
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 615,
       "name": "Cryogonal",
       "usage": 6,
-      "group": 85
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 5
     },
     {
       "id": 10114,
       "name": "Exeggutor [Alolan Form]",
       "usage": 6,
-      "group": 74
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 571,
       "name": "Zoroark",
       "usage": 5,
-      "group": 68
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 89,
       "name": "Muk",
       "usage": 5,
-      "group": 20
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 87,
       "name": "Dewgong",
       "usage": 2,
-      "group": 87
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 8
     },
     {
       "id": 358,
       "name": "Chimecho",
       "usage": 1,
-      "group": 5
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 484,
       "name": "Palkia",
       "usage": 8,
-      "group": 5
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 7
     },
     {
       "id": 769,
       "name": "Sandygast",
       "usage": 1,
-      "group": 92
+      "group_1": 6,
+      "group_2": 2,
+      "group_3": 9
     },
     {
       "id": 133,
       "name": "Eevee",
       "usage": 1,
-      "group": 69
+      "group_1": 6,
+      "group_2": 2,
+      "group_3": 9
     },
     {
       "id": 913,
       "name": "Quaxwell",
       "usage": 1,
-      "group": 18
+      "group_1": 6,
+      "group_2": 2,
+      "group_3": 9
     },
     {
       "id": 113,
       "name": "Chansey",
       "usage": 2,
-      "group": 29
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 8
     },
     {
       "id": 10123,
       "name": "Oricorio [Pom-Pom Style]",
       "usage": 7,
-      "group": 55
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 5
     },
     {
       "id": 425,
       "name": "Drifloon",
       "usage": 2,
-      "group": 59
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 10108,
       "name": "Persian [Alolan Form]",
       "usage": 5,
-      "group": 51
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 8
     },
     {
       "id": 770,
       "name": "Palossand",
       "usage": 4,
-      "group": 71
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 480,
       "name": "Uxie",
       "usage": 2,
-      "group": 4
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 2
     },
     {
       "id": 750,
       "name": "Mudsdale",
       "usage": 11,
-      "group": 12
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 7
     },
     {
       "id": 729,
       "name": "Brionne",
       "usage": 1,
-      "group": 51
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 24,
       "name": "Arbok",
       "usage": 6,
-      "group": 32
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 171,
       "name": "Lanturn",
       "usage": 4,
-      "group": 37
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 71,
       "name": "Victreebel",
       "usage": 2,
-      "group": 85
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 0
     },
     {
       "id": 51,
       "name": "Dugtrio",
       "usage": 5,
-      "group": 49
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 299,
       "name": "Nosepass",
       "usage": 2,
-      "group": 26
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 1
     },
     {
       "id": 523,
       "name": "Zebstrika",
       "usage": 2,
-      "group": 82
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 2
     },
     {
       "id": 10234,
       "name": "Qwilfish [Hisuian Form]",
       "usage": 4,
-      "group": 15
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 217,
       "name": "Ursaring",
       "usage": 4,
-      "group": 56
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 8
     },
     {
       "id": 625,
       "name": "Bisharp",
       "usage": 14,
-      "group": 64
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 3
     },
     {
       "id": 10247,
       "name": "Basculin [White-Striped Form]",
       "usage": 1,
-      "group": 28
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 3
     },
     {
       "id": 860,
       "name": "Morgrem",
       "usage": 1,
-      "group": 25
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 3
     },
     {
       "id": 107,
       "name": "Hitmonchan",
       "usage": 3,
-      "group": 37
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 5
     },
     {
       "id": 845,
       "name": "Cramorant",
       "usage": 3,
-      "group": 63
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 5
     },
     {
       "id": 846,
       "name": "Arrokuda",
       "usage": 1,
-      "group": 89
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 1
     },
     {
       "id": 232,
       "name": "Donphan",
       "usage": 6,
-      "group": 65
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 5
     },
     {
       "id": 193,
       "name": "Yanma",
       "usage": 4,
-      "group": 24
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 2
     },
     {
       "id": 920,
       "name": "Lokix",
       "usage": 4,
-      "group": 17
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 457,
       "name": "Lumineon",
       "usage": 6,
-      "group": 82
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 190,
       "name": "Aipom",
       "usage": 7,
-      "group": 48
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 6
     },
     {
       "id": 10243,
       "name": "Avalugg [Hisuian Form]",
       "usage": 2,
-      "group": 98
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 6
     },
     {
       "id": 951,
       "name": "Capsakid",
       "usage": 2,
-      "group": 22
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 6
     },
     {
       "id": 943,
       "name": "Mabosstiff",
       "usage": 1,
-      "group": 44
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 3
     },
     {
       "id": 842,
       "name": "Appletun",
       "usage": 3,
-      "group": 82
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 6
     },
     {
       "id": 50,
       "name": "Diglett",
       "usage": 1,
-      "group": 57
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 9
     },
     {
       "id": 810,
       "name": "Grookey",
       "usage": 2,
-      "group": 79
+      "group_1": 3,
+      "group_2": 0,
+      "group_3": 3
     },
     {
       "id": 708,
       "name": "Phantump",
       "usage": 1,
-      "group": 12
+      "group_1": 3,
+      "group_2": 0,
+      "group_3": 3
     },
     {
       "id": 136,
       "name": "Flareon",
       "usage": 2,
-      "group": 88
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 1
     },
     {
       "id": 316,
       "name": "Gulpin",
       "usage": 2,
-      "group": 50
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 8
     },
     {
       "id": 478,
       "name": "Froslass",
       "usage": 8,
-      "group": 33
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 2
     },
     {
       "id": 341,
       "name": "Corphish",
       "usage": 1,
-      "group": 99
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 79,
       "name": "Slowpoke",
       "usage": 1,
-      "group": 2
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 200,
       "name": "Misdreavus",
       "usage": 4,
-      "group": 46
+      "group_1": 4,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 961,
       "name": "Wugtrio",
       "usage": 2,
-      "group": 14
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 8
     },
     {
       "id": 156,
       "name": "Quilava",
       "usage": 1,
-      "group": 85
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 7
     },
     {
       "id": 481,
       "name": "Mesprit",
       "usage": 2,
-      "group": 51
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 9
     },
     {
       "id": 789,
       "name": "Cosmog",
       "usage": 4,
-      "group": 13
+      "group_1": 4,
+      "group_2": 0,
+      "group_3": 7
     },
     {
       "id": 479004,
       "name": "Rotom [Fan Rotom]",
       "usage": 2,
-      "group": 80
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 7
     },
     {
       "id": 182,
       "name": "Bellossom",
       "usage": 1,
-      "group": 64
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 9
     },
     {
       "id": 733,
       "name": "Toucannon",
       "usage": 3,
-      "group": 58
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 740,
       "name": "Crabominable",
       "usage": 1,
-      "group": 58
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 6
     },
     {
       "id": 766,
       "name": "Passimian",
       "usage": 1,
-      "group": 16
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 7
     },
     {
       "id": 148,
       "name": "Dragonair",
       "usage": 1,
-      "group": 40
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 180,
       "name": "Flaaffy",
       "usage": 1,
-      "group": 25
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 662,
       "name": "Fletchinder",
       "usage": 1,
-      "group": 64
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 910,
       "name": "Crocalor",
       "usage": 2,
-      "group": 86
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 168,
       "name": "Ariados",
       "usage": 1,
-      "group": 50
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 9
     },
     {
       "id": 82,
       "name": "Magneton",
       "usage": 1,
-      "group": 88
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 741,
       "name": "Oricorio [Baile Style]",
       "usage": 2,
-      "group": 17
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 8
     },
     {
       "id": 203,
       "name": "Girafarig",
       "usage": 5,
-      "group": 46
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 5
     },
     {
       "id": 673,
       "name": "Gogoat",
       "usage": 3,
-      "group": 58
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 8
     },
     {
       "id": 479002,
       "name": "Rotom [Wash Rotom]",
       "usage": 4,
-      "group": 98
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 10262,
       "name": "Squawkabilly [White Plumage]",
       "usage": 1,
-      "group": 42
+      "group_1": 2,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 85,
       "name": "Dodrio",
       "usage": 1,
-      "group": 59
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 9
     },
     {
       "id": 44,
       "name": "Gloom",
       "usage": 2,
-      "group": 87
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 8
     },
     {
       "id": 396,
       "name": "Starly",
       "usage": 1,
-      "group": 96
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 8
     },
     {
       "id": 284,
       "name": "Masquerain",
       "usage": 1,
-      "group": 62
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 393,
       "name": "Piplup",
       "usage": 1,
-      "group": 93
+      "group_1": 4,
+      "group_2": 0,
+      "group_3": 7
     },
     {
       "id": 328,
       "name": "Trapinch",
       "usage": 2,
-      "group": 3
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 2
     },
     {
       "id": 870,
       "name": "Falinks",
       "usage": 4,
-      "group": 13
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 1
     },
     {
       "id": 702,
       "name": "Dedenne",
       "usage": 1,
-      "group": 21
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 9
     },
     {
       "id": 570,
       "name": "Zorua",
       "usage": 1,
-      "group": 5
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 234,
       "name": "Stantler",
       "usage": 3,
-      "group": 45
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 5
     },
     {
       "id": 963,
       "name": "Finizen",
       "usage": 2,
-      "group": 11
+      "group_1": 3,
+      "group_2": 4,
+      "group_3": 6
     },
     {
       "id": 73,
       "name": "Tentacruel",
       "usage": 2,
-      "group": 38
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 1
     },
     {
       "id": 875,
       "name": "Eiscue",
       "usage": 2,
-      "group": 67
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 5
     },
     {
       "id": 128002,
       "name": "Tauros [Paldean Form - Blaze Breed]",
       "usage": 1,
-      "group": 32
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 8,
       "name": "Wartortle",
       "usage": 2,
-      "group": 72
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 906,
       "name": "Sprigatito",
       "usage": 2,
-      "group": 99
+      "group_1": 3,
+      "group_2": 4,
+      "group_3": 6
     },
     {
       "id": 501,
       "name": "Oshawott",
       "usage": 1,
-      "group": 56
+      "group_1": 3,
+      "group_2": 4,
+      "group_3": 3
     },
     {
       "id": 926,
       "name": "Fidough",
       "usage": 1,
-      "group": 11
+      "group_1": 3,
+      "group_2": 4,
+      "group_3": 3
     },
     {
       "id": 665,
       "name": "Spewpa",
       "usage": 1,
-      "group": 62
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 459,
       "name": "Snover",
       "usage": 4,
-      "group": 53
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 2
     },
     {
       "id": 403,
       "name": "Shinx",
       "usage": 3,
-      "group": 34
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 3
     },
     {
       "id": 430,
       "name": "Honchkrow",
       "usage": 4,
-      "group": 54
+      "group_1": 5,
+      "group_2": 2,
+      "group_3": 7
     },
     {
       "id": 10126,
       "name": "Lycanroc [Midnight Form]",
       "usage": 1,
-      "group": 53
+      "group_1": 5,
+      "group_2": 2,
+      "group_3": 7
     },
     {
       "id": 418,
       "name": "Buizel",
       "usage": 1,
-      "group": 31
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 2
     },
     {
       "id": 158,
       "name": "Totodile",
       "usage": 1,
-      "group": 63
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 9
     },
     {
       "id": 590,
       "name": "Foongus",
       "usage": 1,
-      "group": 62
+      "group_1": 2,
+      "group_2": 1,
+      "group_3": 9
     },
     {
       "id": 844,
       "name": "Sandaconda",
       "usage": 3,
-      "group": 23
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 4
     },
     {
       "id": 855,
       "name": "Polteageist",
       "usage": 1,
-      "group": 89
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 4
     },
     {
       "id": 749,
       "name": "Mudbray",
       "usage": 1,
-      "group": 93
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 9
     },
     {
       "id": 879,
       "name": "Copperajah",
       "usage": 1,
-      "group": 9
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 5
     },
     {
       "id": 225,
       "name": "Delibird",
       "usage": 1,
-      "group": 68
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 2
     },
     {
       "id": 27,
       "name": "Sandshrew",
       "usage": 2,
-      "group": 43
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 7
     },
     {
       "id": 931,
       "name": "Squawkabilly [Green Plumage]",
       "usage": 3,
-      "group": 27
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 5
     },
     {
       "id": 370,
       "name": "Luvdisc",
       "usage": 1,
-      "group": 2
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 2
     },
     {
       "id": 74,
       "name": "Geodude",
       "usage": 1,
-      "group": 53
+      "group_1": 1,
+      "group_2": 1,
+      "group_3": 9
     },
     {
       "id": 161,
       "name": "Sentret",
       "usage": 2,
-      "group": 54
+      "group_1": 1,
+      "group_2": 2,
+      "group_3": 0
     },
     {
       "id": 355,
       "name": "Duskull",
       "usage": 1,
-      "group": 86
+      "group_1": 7,
+      "group_2": 0,
+      "group_3": 3
     },
     {
       "id": 227,
       "name": "Skarmory",
       "usage": 2,
-      "group": 29
+      "group_1": 7,
+      "group_2": 0,
+      "group_3": 3
     },
     {
       "id": 274,
       "name": "Nuzleaf",
       "usage": 1,
-      "group": 90
+      "group_1": 7,
+      "group_2": 0,
+      "group_3": 3
     },
     {
       "id": 957,
       "name": "Tinkatink",
       "usage": 1,
-      "group": 38
+      "group_1": 3,
+      "group_2": 4,
+      "group_3": 6
     },
     {
       "id": 56,
       "name": "Mankey",
       "usage": 1,
-      "group": 91
+      "group_1": 3,
+      "group_2": 4,
+      "group_3": 6
     },
     {
       "id": 940,
       "name": "Wattrel",
       "usage": 1,
-      "group": 32
+      "group_1": 3,
+      "group_2": 4,
+      "group_3": 6
     },
     {
       "id": 97,
       "name": "Hypno",
       "usage": 1,
-      "group": 74
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 6
     },
     {
       "id": 677,
       "name": "Espurr",
       "usage": 1,
-      "group": 9
+      "group_1": 4,
+      "group_2": 0,
+      "group_3": 4
     },
     {
       "id": 48,
       "name": "Venonat",
       "usage": 1,
-      "group": 85
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 8
     },
     {
       "id": 714,
       "name": "Noibat",
       "usage": 1,
-      "group": 62
+      "group_1": 0,
+      "group_2": 2,
+      "group_3": 5
     },
     {
       "id": 479001,
       "name": "Rotom [Heat Rotom]",
       "usage": 1,
-      "group": 38
+      "group_1": 1,
+      "group_2": 0,
+      "group_3": 7
     },
     {
       "id": 840,
       "name": "Applin",
       "usage": 1,
-      "group": 56
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 6
     },
     {
       "id": 624,
       "name": "Pawniard",
       "usage": 1,
-      "group": 87
+      "group_1": 5,
+      "group_2": 2,
+      "group_3": 7
     },
     {
       "id": 404,
       "name": "Luxio",
       "usage": 1,
-      "group": 47
+      "group_1": 5,
+      "group_2": 2,
+      "group_3": 7
     },
     {
       "id": 220,
       "name": "Swinub",
       "usage": 1,
-      "group": 45
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 2
     },
     {
       "id": 997,
       "name": "Arctibax",
       "usage": 1,
-      "group": 8
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 2
     },
     {
       "id": 147,
       "name": "Dratini",
       "usage": 1,
-      "group": 44
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 3
     },
     {
       "id": 93,
       "name": "Haunter",
       "usage": 1,
-      "group": 88
+      "group_1": 2,
+      "group_2": 3,
+      "group_3": 8
     },
     {
       "id": 394,
       "name": "Prinplup",
       "usage": 1,
-      "group": 61
+      "group_1": 0,
+      "group_2": 0,
+      "group_3": 2
     },
     {
       "id": 10238,
       "name": "Zorua [Hisuian Form]",
       "usage": 1,
-      "group": 2
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 8
     },
     {
       "id": 10109,
       "name": "Geodude [Alolan Form]",
       "usage": 1,
-      "group": 31
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 7
     },
     {
       "id": 10261,
       "name": "Squawkabilly [Yellow Plumage]",
       "usage": 3,
-      "group": 13
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 0
     },
     {
       "id": 362,
       "name": "Glalie",
       "usage": 1,
-      "group": 43
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 550,
       "name": "Basculin [Red-Striped Form]",
       "usage": 1,
-      "group": 11
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 0
     },
     {
       "id": 650,
       "name": "Chespin",
       "usage": 1,
-      "group": 51
+      "group_1": 0,
+      "group_2": 3,
+      "group_3": 2
     },
     {
       "id": 775,
       "name": "Komala",
       "usage": 1,
-      "group": 46
+      "group_1": 0,
+      "group_2": 3,
+      "group_3": 2
     },
     {
       "id": 446,
       "name": "Munchlax",
       "usage": 2,
-      "group": 68
+      "group_1": 2,
+      "group_2": 2,
+      "group_3": 1
     },
     {
       "id": 109,
       "name": "Koffing",
       "usage": 1,
-      "group": 94
+      "group_1": 2,
+      "group_2": 0,
+      "group_3": 5
     },
     {
       "id": 231,
       "name": "Phanpy",
       "usage": 1,
-      "group": 71
+      "group_1": 3,
+      "group_2": 4,
+      "group_3": 6
     },
     {
       "id": 822,
       "name": "Corvisquire",
       "usage": 1,
-      "group": 5
+      "group_1": 3,
+      "group_2": 4,
+      "group_3": 6
     },
     {
       "id": 907,
       "name": "Floragato",
       "usage": 1,
-      "group": 90
+      "group_1": 3,
+      "group_2": 4,
+      "group_3": 6
     },
     {
       "id": 4,
       "name": "Charmander",
       "usage": 1,
-      "group": 57
+      "group_1": 1,
+      "group_2": 3,
+      "group_3": 3
     }
   ],
   "links": [
