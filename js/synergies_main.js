@@ -1,0 +1,152 @@
+let margin = {top: 200, right: 0, bottom: 10, left: 100};
+let width = 7000;
+let height = 7000;
+
+let x = d3.scaleBand().range([0, width]);
+let opacity = d3.scaleLinear().domain([0, 4]).clamp(true);
+let colour = d3.scaleOrdinal(d3.schemeCategory10);
+
+let svg = d3.select("#synergies-chart-area")
+            .append("svg")
+                .attr("width", width + margin.left + margin.right)
+                .attr("height", height + margin.top + margin.bottom)
+                .style("margin-left", `${-margin.left}px`)
+            .append("g")
+                .attr("transform", `translate(${margin.left}, ${margin.top})`);
+
+d3.json("processed_data/pokemon_synergies.json").then(data => {
+    draw_synergies(data);
+});
+
+function draw_synergies(data) {
+
+    let matrix = [];
+    let nodes = data.nodes;
+    let n = nodes.length;
+
+    // initialize matrix with nodes
+    nodes.forEach((node, i) => {
+        node.index = i;
+        node.count = 0;
+
+        // x, y = indices of pokemon, z = co-occurence value
+        matrix[i] = d3.range(n).map(j => {return {x: j, y: i, z: 0}; });
+    });
+
+    // console.log("synergies matrix: ", matrix);
+
+    // add links to matrix with pokemon occurences
+    data.links.forEach((link) => {
+        let s = link.source;
+        let t = link.target;
+        let v = link.value;
+
+        matrix[s][t].z += v; // pokemon co-occurence
+        matrix[t][s].z += v; // pokemon co-occurence
+        matrix[s][s].z += v; // pokemon appearance 
+        matrix[t][t].z += v; // pokemon appearance
+
+        nodes[s].count += v;
+        nodes[t].count += v;
+    });
+
+    // define ordering lambdas
+    let orders = {
+        name: d3.range(n).sort((a, b) => d3.ascending(nodes[a].name, nodes[b].name)),
+        count: d3.range(n).sort((a, b) => nodes[b].count - nodes[a].count),
+        group: d3.range(n).sort((a, b) => nodes[b].group - nodes[a].group)
+    };
+
+    x.domain(orders.name); // default ordering
+
+    // console.log(orders.group)
+
+    svg.append("rect")
+        .attr("height", height)
+        .attr("width", width)
+        .attr("class", "synergies-background");
+    
+    let synergyCol = svg.selectAll(".synergy-column")
+                .data(matrix)
+                .enter().append("g")
+                .attr("class", "synergy-column")
+                .attr("transform", (d, i) => `translate(${x(i)})rotate(-90)`);
+    
+    let synergyRow = svg.selectAll(".synergy-row")
+                .data(matrix)
+                .enter().append("g")
+                .attr("class", "synergy-row")
+                .attr("transform", (d, i) => `translate(0, ${x(i)})`)
+                .each(row);
+    
+    // lines for grid    
+    synergyCol.append("line")
+        .attr("x1", -width)
+        .attr("class", "synergies-line");
+    
+    synergyRow.append("line")
+        .attr("x2", width)
+        .attr("class", "synergies-line");
+
+    // labels 
+    synergyCol.append("text").attr("x", 6).attr("y", x.bandwidth() / 2)
+        .attr("dy", ".32em")
+        .attr("text-anchor", "start")
+        .attr("class", "synergies-text")
+        .text((d, i) => nodes[i].name);
+
+    synergyRow.append("text").attr("x", -6).attr("y", x.bandwidth() / 2)
+        .attr("dy", ".32em")
+        .attr("text-anchor", "end")
+        .attr("class", "synergies-text")
+        .text((d, i) => nodes[i].name);
+    
+    function row(row) {
+        let cell = d3.select(this).selectAll(".synergy-cell")
+                    .data(row.filter(d => d.z))
+                    .enter().append("rect")
+                    .attr("x", d => x(d.x))
+                    .attr("height", x.bandwidth())
+                    .attr("width", x.bandwidth())
+                    .attr("class", "synergy-cell")
+                    .style("fill-opacity", d => opacity(d.z)) // opacity = co-occurence value
+                    .style("fill", d => { 
+                        if (nodes[d.x].group == nodes[d.y].group) { // colour = same cluster
+                            return colour(nodes[d.x].group);
+                        } else { 
+                            return null;
+                        } 
+                    }).on("mouseover", (event, p) => {
+                        d3.selectAll(".synergy-row text").classed("active", (d, i) => i === p.y);
+                        d3.selectAll(".synergy-column text").classed("active", (d, i) => i === p.x);
+                    }).on("mouseout", (event, p) => {
+                        d3.selectAll(".synergy-row text").classed("active", false);
+                        d3.selectAll(".synergy-column text").classed("active", false);
+                    });
+    }
+
+    // reorder matrix row/cols on dropdown change
+    d3.select("#synergies-order").on("change", function() {
+        order(this.value);
+    });
+
+    
+    function order(value) {
+        x.domain(orders[value]);
+
+        var trans = svg.transition().duration(1500);
+
+        trans.selectAll(".synergy-row")
+                .delay((d, i) => x(i))
+                .attr("transform", (d, i) => `translate(0,${x(i)})`)
+            .selectAll(".synergy-cell")
+                .delay((d) => x(d.x))
+                .attr("x", (d) => x(d.x));
+
+        trans.selectAll(".synergy-column")
+            .delay((d, i) => x(i))
+            .attr("transform", (d, i) => `translate(${x(i)})rotate(-90)`);
+    }
+
+}
+        

@@ -1,0 +1,16 @@
+.synergies-background {
+  fill: #eee;
+}
+
+.synergies-line {
+  stroke: #fff;
+}
+
+.synergies-text {
+  font: 10px sans-serif;
+}
+
+.synergies-text.active {
+  font-weight: bold;
+  fill: red;
+}
