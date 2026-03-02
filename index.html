@@ -22,15 +22,20 @@
     <div class="container mt-4">
         <div class="row mb-4">
             The Pokemon Video Game Championships (VGC) is an official competitive tournament circuit for the Pokemon
-            video games. Players compete in teams of 4.... (to be fleshed out in prototype V2)
+            video games. Players create a party of 6 Pokemon that can participate in tournament battles, and for each 
+            battle the player chooses 4 of the 6 Pokemon to compete against another player's team of 4 in a double battle
+            format. 
 
             <br><br>
 
-            Despite the growing popularity of VGC, it is hard for new players to start learning about the game, and what
-            the "meta" team compositions are.
+            With the ever-rising popularity of VGC, there is a constant stream of new players looking to participate, and
+            the first thing those players research is what Pokemon team compositions are used and win the most, referred to
+            as the "meta" team compositions of the tournament.
 
-            A simple way of visualizing the meta is to look at the distribution of win rate and usage across the
-            tournament scene.
+            <br>
+
+            A simple way of visualizing that meta is to look at the distribution of win rate and usage across the
+            tournament scene:
         </div>
         <div class="row mb-4">
             
@@ -43,12 +48,19 @@
         <div class="row mb-4">
             If we visualize this while focusing on the usage rate of the pokemon, we can see that a few pokemon dominate
             the tournament scene, with the majority of pokemon being used much more infrequently. Naively, these would
-            be the pokemon that new players would choose when getting started with the competitive scene. This presents a
-            problem for a new VGC player, who may not have the skills to outplay a more experience competitor using the same
-            team, but it seems like a team with these pokemon is the only option.
+            be the pokemon that new players would choose when getting started with the competitive scene. 
+            
             <br><br>
-            However, if we look filter the usage by a certain threshold, we can see that there are many pokemon who are
-            more uncommon, but have a higher overall win rate than the popular pokemon:
+            
+            However, this presents a problem for the new VGC player, since they may not have the skills to win against a more 
+            experience competitor using the same team composition. And yet, it seems like a team with these pokemon is 
+            statistically the only option. Or, is it?
+
+            <br><br>
+
+            (Here there will be no further explanation. The circle vis will be edited to have a section next to it with the
+            sprites of all the most used pokemon and the button to toggle there, which will say "filter out/in the top picks".
+            It should also be able to filter in/out specific top picks as opposed to all at once.)
         </div>
 
         <div class="row mb-4">
@@ -56,12 +68,17 @@
         </div>
 
         <div class="row mb-4">
-            However, taking win rate and usage at face value, doesn't tell you the whole story. In the VGC scene,
-            players have a team of 6 pokemon ... (to be fleshed out in prototype V2)
-
+            However, taking win rate and usage at face value, doesn't tell you the whole story. Because VGC is a tournament
+            of double battles, it is extremely important that competitors consider the synergy between the two pokemon that
+            are out at any time. Pokemon also switch in and out or are chosen for each individual match based on their
+            opponent's team. 
+            
             <br><br>
-
-            Synergies between pokemon are a huge part of the game, and can greatly influence the team building process:
+            
+            That means new VGC players also have to think about how all 6 of the Pokemon in their party synergize together 
+            when building their team. If they pick the most used Pokemon their synergies will similarly be in that small
+            pool of most used Pokemon, but if they choose from the less frequently used, more diverse pool of Pokemon, 
+            the choice of synergies also widens up!
 
             <i>Plots here will have ability to hover over individual pokemon, and will have a button to allow users to
                 toggle between the two views (how the pokemon on each edge are ordered). There will also be options to
@@ -79,9 +96,17 @@
             </div>
         </div>
         <div class="row mb-4">
-            Another key consideration here is the items that the pokemon are holding. In VGC, each pokemon can hold an
-            item, which can have a huge influence on the playstyle of the pokemon, and the overall composition of the
-            team.
+            Finally, the a new competitor will also need to choose items to give to each of the Pokemon in their team.
+            A good way to choose this is to look at the synergies between items and Pokemon, which similar to the 
+            synergies between Pokemon, will be more diverse given more diverse Pokemon picks. 
+
+            <br><br>
+
+            However, the competitor could also strategically pick their choice of item with the knowledge of what the
+            most picked, "meta" items are, in order to find a counter-strategy. By looking at both the Pokemon-item 
+            synergy graph and the data of the most used items in each tournament, a new VGC player could devise a plan
+            that works best against the "meta" pokemon and item strategies, which is so important exactly because they
+            are used so often.
 
             <div class="col-md-12">
                 <img src="img/item_co_occurence.png" alt="Synergy visualization 1" class="img-fluid">
@@ -89,6 +114,7 @@
         </div>
 
         <div class="row mb-4">
+
             <div id="bag-viz-bag-layout">
 
                 <!-- Top left Bag bag-viz-panel -->
@@ -121,16 +147,13 @@
             </div>
         </div>
         <div class="row mb-4">
-            With all this new knowledge you've gained about the competitive scene, you might be wondering how to get started building your own team.
-            Below we have simple pokemon competiive lookup tool, where you can search for a pokemon and see what items it commonly holds, what other pokemon it commonly co-occurs with on teams,
-            what EV spread it should have etc. This is a great way to get started with building your own team, and learning about the competitive scene in a more interactive way.
-            So get out there trainers inot the world of Pokemon VGC, and remeber, as Karen from the Johto Elite 4 said:
-        </div>
-        <div class="row mb-4", style="font-style: italic; font-weight: 900; font-variant: small-caps; font-size: 30px; text-align: center; letter-spacing: -1px;">
-            "Strong Pokémon. Weak Pokémon. That is only the selfish perception of people. Truly skilled trainers should try to win with their favorites."
-        </div>
-        <div class="row mb-4", style="text-align: right;">
-            - Karen, Johto Elite 4
+            To a player new to VGC it may look like the team and item compositions that get wins are all the
+            same, and they might be worried that the difference in skill when facing an opponent with the same
+            strategies will guarantee their loss in the tournament. 
+            <br>
+            However, it is clear that if you go outside the norm and find a diverse, unique playstyle that is
+            just as capable of winning competitively, even a new player can take their seasoned opponents by 
+            surprise and claim victory.
         </div>
     </div>
 
