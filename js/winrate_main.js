@@ -28,6 +28,8 @@ circleDataPromise.then(winrate_viz_data => {
     // guarantee we have at least a 0–1 domain if data is flat/empty
     const domainX = [0, maxUsage > 0 ? maxUsage : 1];
 
+    const avgUsage = d3.mean(winrate_viz_data, d => d.usage_rate) || 0;
+  
     var x = d3.scaleLinear()
         .domain(domainX)
         .nice()
@@ -68,6 +70,44 @@ circleDataPromise.then(winrate_viz_data => {
         .style("font-size", "14px")
         .text("Win rate");
 
+   //background labels
+    const addQuadrantLabel = (xPos, yPos, text) => {
+        svg.append("text")
+            .attr("x", xPos)
+            .attr("y", yPos)
+            .attr("fill", "#e0e0e0")
+            .attr("font-size", "32px")
+            .attr("font-weight", "bold")
+            .attr("text-anchor", "middle")
+            .style("pointer-events", "none") 
+            .text(text);
+    };
+
+    addQuadrantLabel(WINRATE_VIZ_WIDTH * 0.75, WINRATE_VIZ_HEIGHT * 0.25, "META STAPLES");
+    addQuadrantLabel(WINRATE_VIZ_WIDTH * 0.25, WINRATE_VIZ_HEIGHT * 0.25, "HIDDEN GEMS");
+    addQuadrantLabel(WINRATE_VIZ_WIDTH * 0.75, WINRATE_VIZ_HEIGHT * 0.75, "OVERRATED");
+    addQuadrantLabel(WINRATE_VIZ_WIDTH * 0.25, WINRATE_VIZ_HEIGHT * 0.75, "OUTCLASSED");
+
+    //horizontal line for win rate
+    svg.append("line")
+        .attr("x1", 0)
+        .attr("x2", WINRATE_VIZ_WIDTH)
+        .attr("y1", y(0.5)) 
+        .attr("y2", y(0.5))
+        .attr("stroke", "#999")
+        .attr("stroke-width", 2)
+        .attr("stroke-dasharray", "5,5");
+
+    //vertical line for average usage
+    svg.append("line")
+        .attr("x1", x(avgUsage))
+        .attr("x2", x(avgUsage))
+        .attr("y1", 0)
+        .attr("y2", WINRATE_VIZ_HEIGHT)
+        .attr("stroke", "#999")
+        .attr("stroke-width", 2)
+        .attr("stroke-dasharray", "5,5");
+  
     // tooltip container appended to body so it can float freely
     var tooltip = d3.select("body")
       .append("div")
