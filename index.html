@@ -57,14 +57,25 @@
             statistically the only option. Or, is it?
 
             <br><br>
-
-            (Here there will be no further explanation. The circle vis will be edited to have a section next to it with the
-            sprites of all the most used pokemon and the button to toggle there, which will say "filter out/in the top picks".
-            It should also be able to filter in/out specific top picks as opposed to all at once.)
         </div>
 
         <div class="row mb-4">
-            <div id="circle-chart-area"></div>
+            <div class="col col-3 mt-4">
+                <h5 class="text-center">Filter by Pokemon that appear the most in VGC tournaments</h5>
+                <br>
+                <div id="circle-chart-side-panel">
+                    <button
+                        id="circleThresholdFilter"
+                        class="btn btn-danger"
+                        type="button"
+                    >
+                        Filter out all under usage threshold
+                    </button>
+                </div>
+            </div>
+            <div class="col col-9">
+                <div id="circle-chart-area"></div>
+            </div>
         </div>
 
         <div class="row mb-4">
