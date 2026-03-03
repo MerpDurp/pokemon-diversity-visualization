@@ -7,6 +7,37 @@ const CIRCLE_VIZ_LEGEND_MARGIN = 150;
 const CIRCLE_VIZ_WIDTH = 1000 + CIRCLE_VIZ_LEGEND_MARGIN;
 const CIRCLE_VIZ_HEIGHT = 1000;
 
+// make the aggregated dataset available to other modules
+export let circle_viz_aggregated_pokemon_data;
+// a promise that resolves when the data has been loaded and aggregated
+export const circleDataPromise = Promise.all([
+    // Load tournament CSV file
+    d3.csv("processed_data/combined_tournament_data.csv", row => {
+        row.drop = +row.drop;
+        row.losses = +row.losses;
+        row.opp = +row.opp;
+        row.oppopp = +row.oppopp;
+        row.placing = +row.placing;
+        row.self = +row.self;
+        row.ties = +row.ties;
+        row.wins = +row.wins;
+        return row;
+    }),
+    // Load pokemon CSV file
+    d3.csv("processed_data/pokemon_data.csv", row => {
+        row.pokemon_id = +row.pokemon_id
+        return row;
+    })
+]).then(([circle_viz_tourney_data, circle_viz_pokemon_data]) => {
+    console.log(circle_viz_tourney_data);
+    console.log(circle_viz_pokemon_data);
+
+    // Aggregate the data received from the CSVs and start drawing the circle viz
+    circle_viz_aggregated_pokemon_data = aggregateCircleVizData(circle_viz_tourney_data, circle_viz_pokemon_data);
+    drawCircleChart(circle_viz_aggregated_pokemon_data);
+    return circle_viz_aggregated_pokemon_data;
+});
+
 // SVG creation once for the entire thing
 let circle_viz_svg = d3.select("#circle-chart-area")
     .append("svg")
@@ -92,35 +123,6 @@ circle_viz_button_fo.append("xhtml:div")
             Toggle Appearance Focus
         </button>
     `);
-
-
-Promise.all([
-    // Load tournament CSV file
-    d3.csv("processed_data/combined_tournament_data.csv", row => {
-        row.drop = +row.drop;
-        row.losses = +row.losses;
-        row.opp = +row.opp;
-        row.oppopp = +row.oppopp;
-        row.placing = +row.placing;
-        row.self = +row.self;
-        row.ties = +row.ties;
-        row.wins = +row.wins;
-        return row;
-    }),
-    // Load pokemon CSV file
-    d3.csv("processed_data/pokemon_data.csv", row => {
-        row.pokemon_id = +row.pokemon_id
-        return row;
-    })
-]).then(([circle_viz_tourney_data, circle_viz_pokemon_data]) => {
-    console.log(circle_viz_tourney_data);
-    console.log(circle_viz_pokemon_data);
-
-    // Aggregate the data received from the CSVs and start drawing the circle viz
-    let circle_viz_aggregated_pokemon_data = aggregateCircleVizData(circle_viz_tourney_data, circle_viz_pokemon_data);
-    drawCircleChart(circle_viz_aggregated_pokemon_data);
-});
-
 
 // Aggregates the data from our datasets
 function aggregateCircleVizData(circle_viz_tourney_data, circle_viz_pokemon_data) {

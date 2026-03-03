@@ -1,0 +1,123 @@
+import { circleDataPromise } from "./circle_main.js";
+
+// set the dimensions and margins of the graph
+const MARGIN = 50
+const WINRATE_VIZ_WIDTH = 1000;
+const WINRATE_VIZ_HEIGHT = 500;
+
+// append the svg object to the body of the page
+var svg = d3.select("#winrate-viz-area")
+  .append("svg")
+    .attr("width", WINRATE_VIZ_WIDTH + MARGIN * 2)
+    .attr("height", WINRATE_VIZ_HEIGHT + MARGIN * 2)
+  .append("g")
+    .attr("transform", `translate(${MARGIN},${MARGIN})`);
+
+// wait for the circle data to be ready before drawing the scatter
+circleDataPromise.then(winrate_viz_data => {
+
+    // add fields and compute extents
+    const totalAppearances = d3.sum(winrate_viz_data, d => d.appearances);
+    winrate_viz_data.forEach(d => {
+        d.usage_rate = totalAppearances > 0 ? d.appearances / totalAppearances : 0;
+        d.win_rate = d.winrate;           // already a fraction between 0 and 1
+    });
+
+    // build scales (compute extents from data to avoid hard‑coding)
+    const maxUsage = d3.max(winrate_viz_data, d => d.usage_rate);
+    // guarantee we have at least a 0–1 domain if data is flat/empty
+    const domainX = [0, maxUsage > 0 ? maxUsage : 1];
+
+    var x = d3.scaleLinear()
+        .domain(domainX)
+        .nice()
+        .range([0, WINRATE_VIZ_WIDTH]);
+
+    var y = d3.scaleLinear()
+        .domain([0, 1])  // hard-coded domain for win rate (0 to 1)
+        .nice()
+        .range([WINRATE_VIZ_HEIGHT, 0]);
+
+    // render axes
+    const xAxis = svg.append("g")
+        .attr("transform", "translate(0," + WINRATE_VIZ_HEIGHT + ")")
+        .call(d3.axisBottom(x).ticks(6))
+        .call(g => g.selectAll("text").style("fill", "black"))
+        .call(g => g.selectAll("line").style("stroke", "black"));
+
+    const yAxis = svg.append("g")
+        .call(d3.axisLeft(y).ticks(6))
+        .call(g => g.selectAll("text").style("fill", "black"))
+        .call(g => g.selectAll("line").style("stroke", "black"));
+
+    // add axis labels
+    xAxis.append("text")
+        .attr("x", WINRATE_VIZ_WIDTH / 2)
+        .attr("y", 40)
+        .attr("fill", "black")
+        .attr("text-anchor", "middle")
+        .style("font-size", "14px")
+        .text("Usage rate");
+
+    yAxis.append("text")
+        .attr("transform", "rotate(-90)")
+        .attr("x", -WINRATE_VIZ_HEIGHT / 2)
+        .attr("y", -40)
+        .attr("fill", "black")
+        .attr("text-anchor", "middle")
+        .style("font-size", "14px")
+        .text("Win rate");
+
+    // tooltip container appended to body so it can float freely
+    var tooltip = d3.select("body")
+      .append("div")
+      .attr("class", "tooltip")
+      .style("position", "absolute")
+      .style("pointer-events", "none")
+      .style("opacity", 0)
+      .style("background-color", "white")
+      .style("border", "solid")
+      .style("border-width", "1px")
+      .style("border-radius", "5px")
+      .style("padding", "10px");
+
+    // helpers for mouse events (d3 v6+ passes event, d)
+    var mouseover = function(event, d) {
+      tooltip.style("opacity", 1);
+    };
+
+    var mousemove = function(event, d) {
+      tooltip
+        .html(
+          `${d.pokemon_name}<br/>` +
+          `Usage Rate: ${(d.usage_rate * 100).toFixed(2)}%<br/>` +
+          `Win Rate: ${(d.win_rate * 100).toFixed(2)}%`
+        )
+        .style("left", (event.pageX + 10) + "px")
+        .style("top", (event.pageY + 10) + "px");
+    };
+
+    var mouseleave = function(event, d) {
+      tooltip
+        .transition()
+        .duration(200)
+        .style("opacity", 0);
+    };
+
+    // draw points
+    svg.append('g')
+        .selectAll("circle")
+        .data(winrate_viz_data)
+        .enter()
+        .append("circle")
+          .attr("cx", d => x(d.usage_rate))
+          .attr("cy", d => y(d.win_rate))
+          .attr("r", 7)
+          .style("fill", "#69b3a2")
+          .style("opacity", 0.3)
+          .style("stroke", "white")
+            .on("mouseover", mouseover )
+    .on("mousemove", mousemove )
+    .on("mouseleave", mouseleave )
+});
+
