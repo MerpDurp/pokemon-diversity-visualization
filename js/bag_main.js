@@ -1,12 +1,12 @@
 import {getLocalItemSpriteUrl, normalizeNameToAsset} from "./imageLoader.js";
 
-let itemDescriptions = d3.json("../processed_data/item_descriptions.json");
+let itemDescriptions = d3.json("processed_data/item_descriptions.json");
 console.log(itemDescriptions);
 
 let itemsByTournament = [];
 let tournamentIndex = 0;
 
-Promise.all([d3.csv("../processed_data/pokemon_data.csv"), d3.json("../processed_data/item_descriptions.json")])
+Promise.all([d3.csv("processed_data/pokemon_data.csv"), d3.json("processed_data/item_descriptions.json")])
   .then(([pokemonData, itemDescriptionsData]) => {
       itemsByTournament = aggregateItemsByTournament(pokemonData);
       itemDescriptions = itemDescriptionsData;
@@ -84,7 +84,7 @@ function drawItemList(tournamentData) {
                 .text(`${d.item}: ${itemDescriptions[normalizedItemName] || "Description not available."}`);
 
             d3.select("#bag-viz-item-sprite")
-                .style("background-image", `url('../${getLocalItemSpriteUrl(d.item)}')`)
+                .style("background-image", `url('./${getLocalItemSpriteUrl(d.item)}')`)
                 .style("background-size", "cover")
                 .style("background-position", "center");
         });
