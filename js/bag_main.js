@@ -1,12 +1,12 @@
 import {getLocalItemSpriteUrl, normalizeNameToAsset} from "./imageLoader.js";
 
-let itemDescriptions = d3.json("processed_data/item_descriptions.json");
+let itemDescriptions = d3.json("../processed_data/item_descriptions.json");
 console.log(itemDescriptions);
 
 let itemsByTournament = [];
 let tournamentIndex = 0;
 
-Promise.all([d3.csv("processed_data/pokemon_data.csv"), d3.json("processed_data/item_descriptions.json")])
+Promise.all([d3.csv("../processed_data/pokemon_data.csv"), d3.json("../processed_data/item_descriptions.json")])
   .then(([pokemonData, itemDescriptionsData]) => {
       itemsByTournament = aggregateItemsByTournament(pokemonData);
       itemDescriptions = itemDescriptionsData;
@@ -17,11 +17,13 @@ Promise.all([d3.csv("processed_data/pokemon_data.csv"), d3.json("processed_data/
     // Arrows to navigate between tournaments
     d3.select("#prev-btn").on("click", () => {
         tournamentIndex = (tournamentIndex - 1 + itemsByTournament.length) % itemsByTournament.length;
+        shakeBag();
         updateBagView();
     });
 
     d3.select("#next-btn").on("click", () => {
         tournamentIndex = (tournamentIndex + 1) % itemsByTournament.length;
+        shakeBag();
         updateBagView();
     });
 });
@@ -55,53 +57,49 @@ function aggregateItemsByTournament(pokemonData) {
 }
 
 function drawItemList(tournamentData) {
-
     d3.select("#bag-viz-chart-area").selectAll("*").remove();
 
     let container = d3.select("#bag-viz-chart-area");
-
+    let maxCount = d3.max(tournamentData.items, d => d.count);
     let rows = container.selectAll(".bag-viz-item-row")
         .data(tournamentData.items)
         .enter()
         .append("div")
         .attr("class", "bag-viz-item-row")
         .on("click", function (event, d) {
-            // Reset all rows
-            d3.selectAll(".bag-viz-item-row")
-                .style("border", "none");
 
-            // reset sprite
+            d3.selectAll(".bag-viz-item-row")
+                .style("box-shadow", "none");
+
             d3.select("#bag-viz-item-sprite")
                 .style("background-image", null)
                 .style("background", "none");
 
-            // Highlight selected row
             d3.select(this)
-                .style("border", "2px solid red");
-
-            // Update item description and item sprite
+                .style("box-shadow", "inset 0 0 0 2px red");
 
             let normalizedItemName = normalizeNameToAsset(d.item);
 
             d3.select("#bag-viz-description-text")
                 .text(`${d.item}: ${itemDescriptions[normalizedItemName] || "Description not available."}`);
 
-
             d3.select("#bag-viz-item-sprite")
-                .style("background-image", `url('./${getLocalItemSpriteUrl(d.item)}')`)
+                .style("background-image", `url('../${getLocalItemSpriteUrl(d.item)}')`)
                 .style("background-size", "cover")
                 .style("background-position", "center");
-
-            
         });
 
-    // Item sprite, name and count
     rows.append("div")
-        .text((d, i) => `#${i + 1} ${d.item}`)
-        .attr("class", "bag-viz-item-row-name");
+        .attr("class", "bag-viz-item-bar")
+        .style("width", d => `${(d.count / maxCount) * 100}%`);
+
     rows.append("div")
-        .text(d => `× ${d.count}`)
-        .attr("class", "bag-viz-item-row-count");
+        .attr("class", "bag-viz-item-row-name")
+        .text((d, i) => `#${i + 1} ${d.item}`);
+
+    rows.append("div")
+        .attr("class", "bag-viz-item-row-count")
+        .text(d => `× ${d.count}`);
 }
 
 function updateBagView() {
@@ -122,4 +120,11 @@ function updateBagView() {
 
 function formatTournamentName(name) {
     return name.replace(/_/g, " ").replace(/\b\w/g, char => char.toUpperCase());
+}
+
+function shakeBag() {
+    const bag = d3.select("#bag-viz-bag-image");
+    bag.classed("bag-shake", false); 
+    void bag.node().offsetWidth;     
+    bag.classed("bag-shake", true);  
 }
