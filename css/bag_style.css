@@ -9,7 +9,7 @@ body {
     grid-template-rows: 40vh 15vh;
     gap: 15px;
     width: 100%;
-    height: 90vh;   
+    height: 100%;   
 }
 
 .bag-viz-panel {
