@@ -8,3 +8,8 @@
     font-family: 'Press Start 2P', cursive;
     font-size: 12px;
 }
+
+body {
+    background-image: url("../img/pokeball.png");
+    background-repeat: repeat;
+}

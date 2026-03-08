@@ -61,7 +61,7 @@ circle_viz_legend_group.append("rect")
     .style("fill", "url(#winrate-gradient)");
 
 circle_viz_legend_group.append("text")
-    .attr("x", -35)
+    .attr("x", -60)
     .attr("y", CIRCLE_VIZ_LEGEND_WIDTH + 10)
     .attr("text-anchor", "start")
     .attr("dominant-baseline", "middle")
@@ -70,7 +70,7 @@ circle_viz_legend_group.append("text")
     .attr("class", "pokemon-font");
 
 circle_viz_legend_group.append("text")
-    .attr("x", -35)
+    .attr("x", -65)
     .attr("y", -10)
     .attr("text-anchor", "start")
     .attr("dominant-baseline", "middle")
