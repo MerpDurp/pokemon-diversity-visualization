@@ -61,20 +61,22 @@ circle_viz_legend_group.append("rect")
     .style("fill", "url(#winrate-gradient)");
 
 circle_viz_legend_group.append("text")
-    .attr("x", 25)
-    .attr("y", CIRCLE_VIZ_LEGEND_WIDTH)
+    .attr("x", -35)
+    .attr("y", CIRCLE_VIZ_LEGEND_WIDTH + 10)
     .attr("text-anchor", "start")
     .attr("dominant-baseline", "middle")
-    .style("font-size", "12px")
-    .text("Low winrate");
+    .style("font-size", "10px")
+    .text("Low winrate")
+    .attr("class", "pokemon-font");
 
 circle_viz_legend_group.append("text")
-    .attr("x", 25)
-    .attr("y", 0)
+    .attr("x", -35)
+    .attr("y", -10)
     .attr("text-anchor", "start")
     .attr("dominant-baseline", "middle")
-    .style("font-size", "12px")
-    .text("High winrate");
+    .style("font-size", "10px")
+    .text("High winrate")
+    .attr("class", "pokemon-font-small");
 
 // Section for the button that toggles so that it also is inside the SVG area
 let circle_viz_ui_group = circle_viz_svg.append("g")
