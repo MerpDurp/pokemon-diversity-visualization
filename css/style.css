@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.pokemon-font {
+    font-family: 'Press Start 2P', cursive;
+}
+
+.pokemon-font-small {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+}
+
+body {
+    background-image: url("../img/pokeball.png");
+    background-repeat: repeat;
+}
