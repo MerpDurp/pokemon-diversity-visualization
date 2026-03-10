@@ -83,11 +83,17 @@
             the choice of synergies also widens up!
 
             <div class="row mb-4">
-                <div class="col-md-6">
-                    <img src="img/co_occurence_1.png" alt="Synergy visualization 1" class="img-fluid">
+                <div class="row mb-4">
+                    <select id="synergies-order">
+                        <option value="name">Order by Name</option>
+                        <option value="count">Order by Frequency</option>
+                        <option value="group_1">Order by Cluster 1</option>
+                        <option value="group_2">Order by Cluster 2</option>
+                        <option value="group_3">Order by Cluster 3</option>
+                    </select>
                 </div>
-                <div class="col-md-6">
-                    <img src="img/co_occurence_2.png" alt="Synergy visualization 2" class="img-fluid">
+                <div class="row mb-4">
+                    <div id="synergies-chart-area"></div>
                 </div>
             </div>
         </div>
@@ -101,6 +107,7 @@
                 <img src="img/item_co_occurence.png" alt="Synergy visualization 1" class="img-fluid">
             </div>
         </div>
+
 
         <div class="row mb-4">
             <div id="bag-viz-bag-layout">

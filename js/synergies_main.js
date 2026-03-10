@@ -1,6 +1,6 @@
 let margin = {top: 200, right: 0, bottom: 10, left: 100};
-let width = 7000;
-let height = 7000;
+let width = 1200;
+let height = 1200;
 
 let x = d3.scaleBand().range([0, width]);
 let opacity = d3.scaleLinear().domain([0, 4]).clamp(true);
@@ -27,6 +27,40 @@ function draw_synergies(data) {
 
     let matrix = [];
     let nodes = data.nodes;
+    let links = data.links;
+    let counts = new Array(nodes.length).fill(0);
+
+    links.forEach(link => {
+        counts[link.source] += link.value;
+        counts[link.target] += link.value;
+    });
+
+    // attach count to nodes
+    nodes.forEach((node, i) => {
+        node.count = counts[i];
+        node.originalIndex = i;
+    });
+
+    // keep the top 25 most used pokemon
+    nodes = nodes.sort((a, b) => b.count - a.count).slice(0, 25);
+
+    let indexMap = new Map();
+    nodes.forEach((node, i) => {
+        indexMap.set(node.originalIndex, i);
+        node.index = i;
+    });
+
+    // filter links to top 25
+    links = links
+        .filter(l => indexMap.has(l.source) && indexMap.has(l.target))
+        .map(l => ({
+            source: indexMap.get(l.source),
+            target: indexMap.get(l.target),
+            value: l.value
+        }));
+
+    data.nodes = nodes;
+    data.links = links;
     let n = nodes.length;
 
     // initialize matrix with nodes
@@ -41,7 +75,7 @@ function draw_synergies(data) {
     // console.log("synergies matrix: ", matrix);
 
     // add links to matrix with pokemon occurences
-    data.links.forEach((link) => {
+    links.forEach((link) => {
         let s = link.source;
         let t = link.target;
         let v = link.value;
@@ -120,7 +154,7 @@ function draw_synergies(data) {
                         if (nodes[d.x][groupKey] == nodes[d.y][groupKey]) { // colour = same cluster
                             return colour(nodes[d.x][groupKey]);
                         } else { 
-                            return null;
+                            return '#eee';
                         } 
                     }).on("mouseover", (event, p) => {
                         d3.selectAll(".synergy-row text").classed("active", (d, i) => i === p.y);
@@ -159,7 +193,7 @@ function draw_synergies(data) {
                 if (nodes[d.x][groupKey] == nodes[d.y][groupKey]) {
                     return colour(nodes[d.x][groupKey]);
                 }
-                return null;
+                return "#eee";
             });
     }
 
