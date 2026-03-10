@@ -1,9 +1,13 @@
 import { circleDataPromise, MIN_APPEARANCES } from "./circle_main.js";
+import {getLocalPokeSpriteUrl} from "./imageLoader.js";
 
 // set the dimensions and margins of the graph
 const MARGIN = 50
 const WINRATE_VIZ_WIDTH = 1000;
 const WINRATE_VIZ_HEIGHT = 500;
+
+// tooltip container (created once and shared across renders)
+let winrate_viz_tooltip;
 
 // append the svg object to the body of the page
 var svg = d3.select("#winrate-viz-area")
@@ -108,6 +112,22 @@ circleDataPromise.then((winrate_viz_data) => {
         .attr("stroke-width", 2)
         .attr("stroke-dasharray", "5,5");
     
+    winrate_viz_tooltip = d3.select("body")
+      .append("div")
+      .attr("class", "winrate-tooltip")
+      .attr("role", "tooltip")
+      .style("position", "absolute")
+      .style("pointer-events", "none")
+      .style("opacity", 0)
+      .style("background-color", "white")
+      .style("border", "1px solid rgba(0,0,0,0.5)")
+      .style("border-radius", "4px")
+      .style("padding", "8px")
+      .style("box-shadow", "0 2px 8px rgba(0,0,0,0.2)");
+
+    winrate_viz_tooltip.append("div").attr("class", "winrate-tooltip-inner");
+
+
     drawWinrateChart(winrate_viz_data, x, y);
     
 });
@@ -124,54 +144,78 @@ function renderWinrateChart(winrate_viz_data, x, y) {
   let winrateVizColourScale = d3.scaleSequential(d3.interpolateYlOrRd)
         .domain(d3.extent(winrate_viz_data, d => d.win_rate).reverse());
 
-    // tooltip container appended to body so it can float freely
-    var tooltip = d3.select("body")
-      .append("div")
-      .attr("class", "tooltip")
-      .style("position", "absolute")
-      .style("pointer-events", "none")
-      .style("opacity", 0)
-      .style("background-color", "white")
-      .style("border", "solid")
-      .style("border-width", "1px")
-      .style("border-radius", "5px")
-      .style("padding", "10px");
+  // Join pattern: one group per data point so we can render both circle + image
+  let pointGroup = svg.selectAll("g.winrate-point")
+    .data(winrate_viz_data, d => d.pokemon_id);
 
-    // helpers for mouse events
-    var mouseover = function(event, d) {
-      tooltip.style("opacity", 1);
-    };
+  // exit
+  pointGroup.exit().remove();
 
-    var mousemove = function(event, d) {
-      tooltip
-        .html(
-          `${d.pokemon_name}<br/>` +
-          `Usage Rate: ${(d.usage_rate * 100).toFixed(2)}%<br/>` +
-          `Win Rate: ${(d.win_rate * 100).toFixed(2)}%`
-        )
-        .style("left", (event.pageX + 10) + "px")
-        .style("top", (event.pageY + 10) + "px");
-    };
+  // enter
+  let pointEnter = pointGroup.enter()
+    .append("g")
+      .attr("class", "winrate-point")
+      .attr("transform", d => `translate(${x(d.usage_rate)}, ${y(d.win_rate)})`);
 
-    var mouseleave = function(event, d) {
-      tooltip
-        .transition()
-        .duration(200)
-        .style("opacity", 0);
-    };
+  pointEnter.append("circle")
+    .attr("r", 0)
+    .style("fill", d => winrateVizColourScale(d.win_rate))
+    .style("stroke", "white");
 
-    // draw points
-    svg.append('g')
-        .selectAll("circle")
-        .data(winrate_viz_data)
-        .enter()
-        .append("circle")
-          .attr("cx", d => x(d.usage_rate))
-          .attr("cy", d => y(d.win_rate))
-          .attr("r", d => d.r)
-          .style("fill", d => winrateVizColourScale(d.win_rate))
-          .style("stroke", "white")
-          .on("mouseover", mouseover )
-          .on("mousemove", mousemove )
-          .on("mouseleave", mouseleave )
+  pointEnter.append("image")
+    .attr("xlink:href", d => getLocalPokeSpriteUrl(d.pokemon_id, false))
+    .attr("href", d => getLocalPokeSpriteUrl(d.pokemon_id, false))
+    .attr("x", 0)
+    .attr("y", 0)
+    .attr("width", 0)
+    .attr("height", 0)
+    .style("pointer-events", "none");
+
+  // update + enter
+  let pointMerge = pointEnter.merge(pointGroup);
+
+  pointMerge.transition()
+    .duration(1000)
+    .attr("transform", d => `translate(${x(d.usage_rate)}, ${y(d.win_rate)})`);
+
+  pointMerge.select("circle")
+    .transition()
+    .duration(1000)
+    .attr("r", d => d.r*0.5)
+    .style("fill", d => winrateVizColourScale(d.win_rate));
+
+  pointMerge.select("image")
+    .transition()
+    .duration(1000)
+    .attr("x", d => -d.r*0.5)
+    .attr("y", d => -d.r*0.5)
+    .attr("width", d => d.r * 0.95)
+    .attr("height", d => d.r * 0.95);
+
+  // Tooltips
+  pointMerge
+    .on("mouseenter", (event, d) => {
+      winrate_viz_tooltip
+        .style("opacity", 1);
+
+      winrate_viz_tooltip.select(".winrate-tooltip-inner")
+        .html(`
+          <strong>${d.pokemon_name}</strong><br/>
+          ID: ${d.pokemon_id}<br/>
+          Appearances: ${d.appearances}<br/>
+          Wins: ${d.wins}<br/>
+          Losses: ${d.losses}<br/>
+          Ties: ${d.ties}<br/>
+          Winrate: ${(d.win_rate * 100).toFixed(2)}%
+        `);
+    })
+    .on("mousemove", (event) => {
+      winrate_viz_tooltip
+        .style("left", `${event.pageX + 12}px`)
+        .style("top", `${event.pageY + 12}px`);
+    })
+    .on("mouseleave", () => {
+      winrate_viz_tooltip.style("opacity", 0);
+    });
 }
+
