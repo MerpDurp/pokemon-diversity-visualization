@@ -1,4 +1,4 @@
-import { circleDataPromise } from "./circle_main.js";
+import { circleDataPromise, MIN_APPEARANCES } from "./circle_main.js";
 
 // set the dimensions and margins of the graph
 const MARGIN = 50
@@ -14,7 +14,7 @@ var svg = d3.select("#winrate-viz-area")
     .attr("transform", `translate(${MARGIN},${MARGIN})`);
 
 // wait for the circle data to be ready before drawing the scatter
-circleDataPromise.then(winrate_viz_data => {
+circleDataPromise.then((winrate_viz_data) => {
 
     // add fields and compute extents
     const totalAppearances = d3.sum(winrate_viz_data, d => d.appearances);
@@ -107,7 +107,23 @@ circleDataPromise.then(winrate_viz_data => {
         .attr("stroke", "#999")
         .attr("stroke-width", 2)
         .attr("stroke-dasharray", "5,5");
-  
+    
+    drawWinrateChart(winrate_viz_data, x, y);
+    
+});
+
+function drawWinrateChart(winrate_viz_data, x, y) {
+    let winrate_viz_filtered_pokemon_data = winrate_viz_data
+          .filter(d => d.appearances >= MIN_APPEARANCES);
+
+    // Render the scatter plot with the filtered data
+    renderWinrateChart(winrate_viz_filtered_pokemon_data, x, y);
+}
+
+function renderWinrateChart(winrate_viz_data, x, y) {
+  let winrateVizColourScale = d3.scaleSequential(d3.interpolateYlOrRd)
+        .domain(d3.extent(winrate_viz_data, d => d.win_rate).reverse());
+
     // tooltip container appended to body so it can float freely
     var tooltip = d3.select("body")
       .append("div")
@@ -121,7 +137,7 @@ circleDataPromise.then(winrate_viz_data => {
       .style("border-radius", "5px")
       .style("padding", "10px");
 
-    // helpers for mouse events (d3 v6+ passes event, d)
+    // helpers for mouse events
     var mouseover = function(event, d) {
       tooltip.style("opacity", 1);
     };
@@ -152,12 +168,10 @@ circleDataPromise.then(winrate_viz_data => {
         .append("circle")
           .attr("cx", d => x(d.usage_rate))
           .attr("cy", d => y(d.win_rate))
-          .attr("r", 7)
-          .style("fill", "#69b3a2")
-          .style("opacity", 0.3)
+          .attr("r", d => d.r)
+          .style("fill", d => winrateVizColourScale(d.win_rate))
           .style("stroke", "white")
-            .on("mouseover", mouseover )
-    .on("mousemove", mousemove )
-    .on("mouseleave", mouseleave )
-});
-
+          .on("mouseover", mouseover )
+          .on("mousemove", mousemove )
+          .on("mouseleave", mouseleave )
+}

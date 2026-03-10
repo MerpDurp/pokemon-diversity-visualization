@@ -1,6 +1,6 @@
 import {getLocalPokeSpriteUrl} from "./imageLoader.js";
 
-const MIN_APPEARANCES = 100;
+export const MIN_APPEARANCES = 100;
 const CIRCLE_VIZ_LEGEND_WIDTH = 300;
 const CIRCLE_VIZ_LEGEND_HEIGHT = 15;
 const CIRCLE_VIZ_LEGEND_MARGIN = 150;
@@ -229,6 +229,13 @@ function renderCircleChart(circle_viz_filtered_data) {
         .sort((a, b) => b.value - a.value);
 
     circle_viz_pack(circle_viz_root);
+
+    // Map computed radius back onto the original data objects (by id)
+    const radiusById = new Map(
+    circle_viz_root.leaves().map(leaf => [leaf.data.pokemon_id, leaf.r]));
+
+    circle_viz_filtered_data.forEach(d => {
+    d.r = radiusById.get(d.pokemon_id) ?? 0;});
 
     // Data bind and join
     let circle_viz_nodes = circle_viz_svg.selectAll("g.node")
