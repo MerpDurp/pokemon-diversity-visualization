@@ -1,6 +1,6 @@
 let margin = {top: 200, right: 0, bottom: 10, left: 250};
-let width = 1200;
-let height = 1200;
+let width = 1020;
+let height = 1020;
 
 let x = d3.scaleBand().range([0, width]);
 let opacity = d3.scaleLinear().domain([0, 4]).clamp(true);

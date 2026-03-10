@@ -78,10 +78,11 @@ body {
 }
 
 #bag-viz-description-text {
-    font-size: 14px;
+    font-size: 12px;
     line-height: 1.4;
     overflow: hidden;
     text-overflow: ellipsis;
+    font-family: 'Press Start 2P', cursive;
 }
 
 .bag-viz-item-row {
@@ -134,11 +135,12 @@ body {
 
 #bag-viz-description-text {
     flex: 1;
-    font-size: 14px;
+    font-size: 12px;
     line-height: 1.4;
     max-height: 100%;     
     overflow-y: auto;   
     padding-right: 6px;   
+    font-family: 'Press Start 2P', cursive;
 }
 
 .bag-viz-item-description-sprite {
