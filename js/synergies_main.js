@@ -25,26 +25,39 @@ function draw_synergies(data) {
             : "group_2"; // default to gruop 2
     }
 
+    let counts = new Array(data.nodes.length).fill(0);
+
+    data.links.forEach(link => {
+        counts[link.source] += link.value;
+        counts[link.target] += link.value;
+    });
+
+    data.nodes.forEach((node, i) => {
+        node.count = counts[i];
+    });
+
+    let sortedNodes = data.nodes.slice().sort((a, b) => b.count - a.count);
+
+    // populate dropdown
     const select = d3.select("#pokemon-select");
     select.selectAll("option")
-        .data(data.nodes)
+        .data(sortedNodes)
         .enter()
         .append("option")
         .attr("value", d => d.name)
-        .text(d => d.name);
+        .text(d => `${d.name}`);
     select.on("mousedown", function(event) {
-
         const option = event.target;
-
         if (option.tagName !== "OPTION") {
-            return
-        };
+            return;
+        }
 
         event.preventDefault();
-
+        const dropdown = this;
+        const scrollPos = dropdown.scrollTop;
         option.selected = !option.selected;
 
-        const selected = Array.from(this.options)
+        const selected = Array.from(dropdown.options)
             .filter(o => o.selected)
             .map(o => o.value);
 
@@ -54,7 +67,11 @@ function draw_synergies(data) {
             return;
         }
 
-        updateMatrix(selected);
+        // this forces the list to not move to the top
+        setTimeout(() => {
+            updateMatrix(selected);
+            dropdown.scrollTop = scrollPos;
+        }, 0);
 
     });
 
