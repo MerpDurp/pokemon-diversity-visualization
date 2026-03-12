@@ -9,7 +9,7 @@ body {
     grid-template-rows: 40vh 15vh;
     gap: 15px;
     width: 100%;
-    height: 90vh;   
+    height: 100%;   
 }
 
 .bag-viz-panel {
@@ -78,26 +78,35 @@ body {
 }
 
 #bag-viz-description-text {
-    font-size: 14px;
+    font-size: 12px;
     line-height: 1.4;
     overflow: hidden;
     text-overflow: ellipsis;
+    font-family: 'Press Start 2P', cursive;
 }
 
 .bag-viz-item-row {
+    position: relative;
     display: flex;
-    align-items: center;
-    justify-content: space-between; 
-    gap: 8px;
+    justify-content: space-between;
     padding: 6px;
-    border-radius: 6px;
-    margin-bottom: 4px;
-    background: #f0f0f0;
-    cursor: pointer;
-    font-size: 16px;
-    white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+}
+
+.bag-viz-item-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: #81c784;
+    opacity: 0.6;
+    z-index: 0;
+}
+
+.bag-viz-item-row-name,
+.bag-viz-item-row-count {
+    position: relative;
+    z-index: 1;
 }
 
 .bag-viz-item-row-name {
@@ -126,11 +135,12 @@ body {
 
 #bag-viz-description-text {
     flex: 1;
-    font-size: 14px;
+    font-size: 12px;
     line-height: 1.4;
     max-height: 100%;     
     overflow-y: auto;   
     padding-right: 6px;   
+    font-family: 'Press Start 2P', cursive;
 }
 
 .bag-viz-item-description-sprite {
@@ -138,4 +148,17 @@ body {
     height: 40px;
     border-radius: 6px;
     flex-shrink: 0;
+}
+
+@keyframes bag-shake {
+    0% { transform: rotate(0deg); }
+    20% { transform: rotate(-4deg); }
+    40% { transform: rotate(4deg); }
+    60% { transform: rotate(-4deg); }
+    80% { transform: rotate(4deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.bag-shake {
+    animation: bag-shake 0.5s ease;
 }

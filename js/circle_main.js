@@ -1,42 +1,15 @@
 import {getLocalPokeSpriteUrl} from "./imageLoader.js";
 
-export const MIN_APPEARANCES = 100;
-const CIRCLE_VIZ_LEGEND_WIDTH = 300;
+let GLOBAL_POKEMON_DATA = [];
+let hidden_pokemon = new Set();
+let hide_by_threshold = false;
+const MAX_APPEARANCES = 10000;
+const MIN_APPEARANCES = 100;
+const CIRCLE_VIZ_LEGEND_WIDTH = 200;
 const CIRCLE_VIZ_LEGEND_HEIGHT = 15;
-const CIRCLE_VIZ_LEGEND_MARGIN = 150;
-const CIRCLE_VIZ_WIDTH = 1000 + CIRCLE_VIZ_LEGEND_MARGIN;
-const CIRCLE_VIZ_HEIGHT = 1000;
-
-// make the aggregated dataset available to other modules
-export let circle_viz_aggregated_pokemon_data;
-// a promise that resolves when the data has been loaded and aggregated
-export const circleDataPromise = Promise.all([
-    // Load tournament CSV file
-    d3.csv("processed_data/combined_tournament_data.csv", row => {
-        row.drop = +row.drop;
-        row.losses = +row.losses;
-        row.opp = +row.opp;
-        row.oppopp = +row.oppopp;
-        row.placing = +row.placing;
-        row.self = +row.self;
-        row.ties = +row.ties;
-        row.wins = +row.wins;
-        return row;
-    }),
-    // Load pokemon CSV file
-    d3.csv("processed_data/pokemon_data.csv", row => {
-        row.pokemon_id = +row.pokemon_id
-        return row;
-    })
-]).then(([circle_viz_tourney_data, circle_viz_pokemon_data]) => {
-    console.log(circle_viz_tourney_data);
-    console.log(circle_viz_pokemon_data);
-
-    // Aggregate the data received from the CSVs and start drawing the circle viz
-    circle_viz_aggregated_pokemon_data = aggregateCircleVizData(circle_viz_tourney_data, circle_viz_pokemon_data);
-    drawCircleChart(circle_viz_aggregated_pokemon_data);
-    return circle_viz_aggregated_pokemon_data;
-});
+const CIRCLE_VIZ_LEGEND_MARGIN = 120;
+const CIRCLE_VIZ_WIDTH = 900 + CIRCLE_VIZ_LEGEND_MARGIN;
+const CIRCLE_VIZ_HEIGHT = 900;
 
 // SVG creation once for the entire thing
 let circle_viz_svg = d3.select("#circle-chart-area")
@@ -88,20 +61,22 @@ circle_viz_legend_group.append("rect")
     .style("fill", "url(#winrate-gradient)");
 
 circle_viz_legend_group.append("text")
-    .attr("x", 25)
-    .attr("y", CIRCLE_VIZ_LEGEND_WIDTH)
+    .attr("x", -60)
+    .attr("y", CIRCLE_VIZ_LEGEND_WIDTH + 10)
     .attr("text-anchor", "start")
     .attr("dominant-baseline", "middle")
-    .style("font-size", "12px")
-    .text("Low winrate");
+    .style("font-size", "10px")
+    .text("Low winrate")
+    .attr("class", "pokemon-font");
 
 circle_viz_legend_group.append("text")
-    .attr("x", 25)
-    .attr("y", 0)
+    .attr("x", -65)
+    .attr("y", -10)
     .attr("text-anchor", "start")
     .attr("dominant-baseline", "middle")
-    .style("font-size", "12px")
-    .text("High winrate");
+    .style("font-size", "10px")
+    .text("High winrate")
+    .attr("class", "pokemon-font-small");
 
 // Section for the button that toggles so that it also is inside the SVG area
 let circle_viz_ui_group = circle_viz_svg.append("g")
@@ -112,17 +87,39 @@ let circle_viz_button_fo = circle_viz_ui_group.append("foreignObject")
     .attr("width", 180)
     .attr("height", 100);
 
-circle_viz_button_fo.append("xhtml:div")
-    .attr("class", "d-flex")
-    .html(`
-        <button
-            id="chartFocusToggle"
-            class="btn btn-outline-danger"
-            type="button"
-        >
-            Toggle Appearance Focus
-        </button>
-    `);
+
+Promise.all([
+    // Load tournament CSV file
+    d3.csv("processed_data/combined_tournament_data.csv", row => {
+        row.drop = +row.drop;
+        row.losses = +row.losses;
+        row.opp = +row.opp;
+        row.oppopp = +row.oppopp;
+        row.placing = +row.placing;
+        row.self = +row.self;
+        row.ties = +row.ties;
+        row.wins = +row.wins;
+        return row;
+    }),
+    // Load pokemon CSV file
+    d3.csv("processed_data/pokemon_data.csv", row => {
+        row.pokemon_id = +row.pokemon_id
+        return row;
+    })
+]).then(([circle_viz_tourney_data, circle_viz_pokemon_data]) => {
+    // Aggregate the data received from the CSVs and start drawing the circle viz
+    let aggregated = aggregateCircleVizData(
+        circle_viz_tourney_data,
+        circle_viz_pokemon_data
+    );
+    
+    GLOBAL_POKEMON_DATA = aggregated;
+
+    buildSidePanel(aggregated);
+    renderCircleChart(getFilteredData());
+    registerFocusToggle();
+});
+
 
 // Aggregates the data from our datasets
 function aggregateCircleVizData(circle_viz_tourney_data, circle_viz_pokemon_data) {
@@ -192,16 +189,24 @@ function aggregateCircleVizData(circle_viz_tourney_data, circle_viz_pokemon_data
 }
 
 
-// Basically the main function for the circle viz being drawn, calls the other components
-function drawCircleChart(circle_viz_aggregated_pokemon_data) {
-    let circle_viz_filtered_pokemon_data = circle_viz_aggregated_pokemon_data
+// The main function for the circle viz filtering and communicating with the panel
+function getFilteredData() {
+
+    let filtered = GLOBAL_POKEMON_DATA
         .filter(d => d.appearances >= MIN_APPEARANCES);
 
-    // First render of the chart
-    renderCircleChart(circle_viz_filtered_pokemon_data);
+    if (hide_by_threshold) {
+        filtered = filtered.filter(
+            d => d.appearances <= MAX_APPEARANCES
+        );
+    }
 
-    // Register the button click event listener by calling it the first time
-    circleChartFocusToggle(circle_viz_aggregated_pokemon_data);
+    filtered = filtered.filter(
+        d => !hidden_pokemon.has(d.pokemon_id)
+    );
+    console.log(hidden_pokemon)
+
+    return filtered;
 }
 
 
@@ -327,30 +332,76 @@ function renderCircleChart(circle_viz_filtered_data) {
 }
 
 
-// Even listener function that handles the button toggling for the circle viz
-function circleChartFocusToggle(circle_viz_aggregated_pokemon_data) {
-    let show_little_bubbles = false;
-    let circle_viz_max_appearances = 10000;
+function registerFocusToggle() {
 
-    d3.select("#chartFocusToggle")
+    d3.select("#circleThresholdFilter")
         .on("click", () => {
-            show_little_bubbles = !show_little_bubbles;
 
-            let focus_toggle_filtered;
+            hide_by_threshold = !hide_by_threshold;
 
-            if (!show_little_bubbles) {
-                // Normal view
-                focus_toggle_filtered = circle_viz_aggregated_pokemon_data
-                    .filter(d => d.appearances >= MIN_APPEARANCES);
-            } else {
-                // Small appearance focused view
-                focus_toggle_filtered = circle_viz_aggregated_pokemon_data
-                    .filter(d =>
-                        d.appearances >= MIN_APPEARANCES &&
-                        d.appearances <= circle_viz_max_appearances
-                    );
-            }
-
-            renderCircleChart(focus_toggle_filtered);
+            renderCircleChart(getFilteredData());
         });
+}
+
+// Function that handles creating the circle viz side panel for filtering
+function buildSidePanel(data) {
+
+    // Sort by most appearances
+    let top21 = [...data]
+        .sort((a, b) => b.appearances - a.appearances)
+        .slice(0, 21);
+
+    const panel_width = document.getElementById("circle-chart-side-panel").clientWidth;
+
+    const square_size = 85;
+    const padding = 10;
+    const columns = Math.floor(panel_width / (square_size + padding));
+    const rows = Math.ceil(top21.length / columns);
+
+    const side_panel_svg = d3.select("#circle-chart-side-panel")
+        .append("svg")
+        .attr("width", panel_width)
+        .attr("height", rows * (square_size + padding) + 20);
+
+    let groups = side_panel_svg.selectAll("g.sprite")
+        .data(top21)
+        .enter()
+        .append("g")
+        .attr("class", "sprite")
+        .attr("transform", (d, i) => {
+            let col = i % columns;
+            let row = Math.floor(i / columns);
+            return `translate(${col * (square_size + padding)},
+                              ${row * (square_size + padding) + 10})`;
+        })
+        .style("cursor", "pointer");
+    
+    groups.append("rect")
+        .attr("width", square_size)
+        .attr("height", square_size)
+        .attr("fill", "#f8f9fa")
+        .attr("stroke", "#ccc")
+        .attr("rx", 6);
+
+    groups.append("image")
+        .attr("href", d => getLocalPokeSpriteUrl(d.pokemon_id, false))
+        .attr("x", 5)
+        .attr("y", 5)
+        .attr("width", square_size - 10)
+        .attr("height", square_size - 10);
+
+    groups.on("click", function(event, d) {
+
+        if (hidden_pokemon.has(d.pokemon_id)) {
+            hidden_pokemon.delete(d.pokemon_id);
+            d3.select(this).select("rect")
+                .attr("fill", "#f8f9fa");
+        } else {
+            hidden_pokemon.add(d.pokemon_id);
+            d3.select(this).select("rect")
+                .attr("fill", "#dc3545"); // red when disabled
+        }
+
+        renderCircleChart(getFilteredData());
+    });
 }
