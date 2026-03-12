@@ -6,7 +6,7 @@ const POKE_IMAGE_CONFIG = {
 };
 
 const ITEM_IMAGE_CONFIG = {
-  localPath: "/assets/items/",
+  localPath: "./assets/items/",
   localExtension: ".png",
 };
 

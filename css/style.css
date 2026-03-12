@@ -13,3 +13,56 @@ body {
     background-image: url("../img/pokeball.png");
     background-repeat: repeat;
 }
+
+
+#pokedexOffcanvas {
+    border-top-left-radius: 1.5rem;
+    border-bottom-left-radius: 1.5rem; 
+    background-color: #f8f9fa; 
+    width: 500px;
+}
+
+.offcanvas-header {
+    border-top-left-radius: 1.5rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+
+#topItem, #topAbility {
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+}
+
+#navbar-title {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+#pokedex-header-icon {
+    width: 2rem;
+    height: 2rem;
+}
+
+#pokemonImageBox {
+    width: 140px;
+    height: 140px;
+}
+
+#pokemonImage {
+    max-width: 85%;
+    max-height: 85%;
+}
+
+#radarChartContainer {
+    min-height: 200px;
+}
+
+#winLossBar {
+    height: 12px;
+    background: #e9ecef;
+}
+
+#winsBar, #tiesBar, #lossesBar {
+    width: 0%;
+}
