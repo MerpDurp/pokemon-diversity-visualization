@@ -3,7 +3,7 @@ import {getLocalPokeSpriteUrl} from "./imageLoader.js";
 let GLOBAL_POKEMON_DATA = [];
 let hidden_pokemon = new Set();
 let hide_by_threshold = false;
-const MAX_APPEARANCES = 10000;
+export const MAX_APPEARANCES = 10000;
 const MIN_APPEARANCES = 100;
 const CIRCLE_VIZ_LEGEND_WIDTH = 200;
 const CIRCLE_VIZ_LEGEND_HEIGHT = 15;

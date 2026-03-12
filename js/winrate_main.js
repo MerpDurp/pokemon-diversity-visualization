@@ -1,4 +1,4 @@
-import { circleDataPromise, MIN_APPEARANCES } from "./circle_main.js";
+import { GLOBAL_POKEMON_DATA, MIN_APPEARANCES } from "./circle_main.js";
 import {getLocalPokeSpriteUrl} from "./imageLoader.js";
 
 // set the dimensions and margins of the graph
@@ -7,10 +7,10 @@ const WINRATE_VIZ_WIDTH = 1000;
 const WINRATE_VIZ_HEIGHT = 500;
 
 // tooltip container (created once and shared across renders)
-let winrate_viz_tooltip;
+let winrate_viz_tooltip = GLOBAL_POKEMON_DATA;
 
 // append the svg object to the body of the page
-var svg = d3.select("#winrate-viz-area")
+var winrate_vis_svg = d3.select("#winrate-viz-area")
   .append("svg")
     .attr("width", WINRATE_VIZ_WIDTH + MARGIN * 2)
     .attr("height", WINRATE_VIZ_HEIGHT + MARGIN * 2)
@@ -18,7 +18,7 @@ var svg = d3.select("#winrate-viz-area")
     .attr("transform", `translate(${MARGIN},${MARGIN})`);
 
 // wait for the circle data to be ready before drawing the scatter
-circleDataPromise.then((winrate_viz_data) => {
+let winrate_viz_data = GLOBAL_POKEMON_DATA;
 
     // add fields and compute extents
     const totalAppearances = d3.sum(winrate_viz_data, d => d.appearances);
@@ -45,13 +45,13 @@ circleDataPromise.then((winrate_viz_data) => {
         .range([WINRATE_VIZ_HEIGHT, 0]);
 
     // render axes
-    const xAxis = svg.append("g")
+    const xAxis = winrate_vis_svg.append("g")
         .attr("transform", "translate(0," + WINRATE_VIZ_HEIGHT + ")")
         .call(d3.axisBottom(x).ticks(6))
         .call(g => g.selectAll("text").style("fill", "black"))
         .call(g => g.selectAll("line").style("stroke", "black"));
 
-    const yAxis = svg.append("g")
+    const yAxis = winrate_vis_svg.append("g")
         .call(d3.axisLeft(y).ticks(6))
         .call(g => g.selectAll("text").style("fill", "black"))
         .call(g => g.selectAll("line").style("stroke", "black"));
@@ -76,7 +76,7 @@ circleDataPromise.then((winrate_viz_data) => {
 
    //background labels
     const addQuadrantLabel = (xPos, yPos, text) => {
-        svg.append("text")
+        winrate_vis_svg.append("text")
             .attr("x", xPos)
             .attr("y", yPos)
             .attr("fill", "#e0e0e0")
@@ -93,7 +93,7 @@ circleDataPromise.then((winrate_viz_data) => {
     addQuadrantLabel(WINRATE_VIZ_WIDTH * 0.25, WINRATE_VIZ_HEIGHT * 0.75, "OUTCLASSED");
 
     //horizontal line for win rate
-    svg.append("line")
+    winrate_vis_svg.append("line")
         .attr("x1", 0)
         .attr("x2", WINRATE_VIZ_WIDTH)
         .attr("y1", y(0.5)) 
@@ -103,7 +103,7 @@ circleDataPromise.then((winrate_viz_data) => {
         .attr("stroke-dasharray", "5,5");
 
     //vertical line for average usage
-    svg.append("line")
+    winrate_vis_svg.append("line")
         .attr("x1", x(avgUsage))
         .attr("x2", x(avgUsage))
         .attr("y1", 0)
@@ -126,11 +126,7 @@ circleDataPromise.then((winrate_viz_data) => {
       .style("box-shadow", "0 2px 8px rgba(0,0,0,0.2)");
 
     winrate_viz_tooltip.append("div").attr("class", "winrate-tooltip-inner");
-
-
     drawWinrateChart(winrate_viz_data, x, y);
-    
-});
 
 function drawWinrateChart(winrate_viz_data, x, y) {
     let winrate_viz_filtered_pokemon_data = winrate_viz_data
@@ -145,7 +141,7 @@ function renderWinrateChart(winrate_viz_data, x, y) {
         .domain(d3.extent(winrate_viz_data, d => d.win_rate).reverse());
 
   // Join pattern: one group per data point so we can render both circle + image
-  let pointGroup = svg.selectAll("g.winrate-point")
+  let pointGroup = winrate_vis_svg.selectAll("g.winrate-point")
     .data(winrate_viz_data, d => d.pokemon_id);
 
   // exit
