@@ -208,14 +208,25 @@ function renderWinrateChart(winrate_viz_data, x, y) {
           Ties: ${d.ties}<br/>
           Winrate: ${(d.win_rate * 100).toFixed(2)}%
         `);
+      const point = event.currentTarget;
+       point.__originalNextSibling = point.nextSibling;
+       d3.select(point).raise();
     })
     .on("mousemove", (event) => {
       winrate_viz_tooltip
         .style("left", `${event.pageX + 12}px`)
         .style("top", `${event.pageY + 12}px`);
     })
-    .on("mouseleave", () => {
+    .on("mouseleave", (event) => {
       winrate_viz_tooltip.style("opacity", 0);
+
+      const point = event.currentTarget;
+      const next = point.__originalNextSibling;
+      if (next) {
+        point.parentNode.insertBefore(point, next);
+      } else {
+        point.parentNode.appendChild(point);
+      }
     });
 }
 
