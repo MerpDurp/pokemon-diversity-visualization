@@ -6,9 +6,6 @@ const MARGIN = 50
 const WINRATE_VIZ_WIDTH = 1000;
 const WINRATE_VIZ_HEIGHT = 500;
 
-// tooltip container (created once and shared across renders)
-let winrate_viz_tooltip = GLOBAL_POKEMON_DATA;
-
 // append the svg object to the body of the page
 var winrate_vis_svg = d3.select("#winrate-viz-area")
   .append("svg")
@@ -17,8 +14,31 @@ var winrate_vis_svg = d3.select("#winrate-viz-area")
   .append("g")
     .attr("transform", `translate(${MARGIN},${MARGIN})`);
 
-// wait for the circle data to be ready before drawing the scatter
-let winrate_viz_data = GLOBAL_POKEMON_DATA;
+// tooltip container (created once and shared across renders)
+let winrate_viz_tooltip;
+
+function createWinrateTooltip() {
+    if (winrate_viz_tooltip) return;
+
+    winrate_viz_tooltip = d3.select("body")
+      .append("div")
+      .attr("class", "winrate-tooltip")
+      .attr("role", "tooltip")
+      .style("position", "absolute")
+      .style("pointer-events", "none")
+      .style("opacity", 0)
+      .style("background-color", "white")
+      .style("border", "1px solid rgba(0,0,0,0.5)")
+      .style("border-radius", "4px")
+      .style("padding", "8px")
+      .style("box-shadow", "0 2px 8px rgba(0,0,0,0.2)");
+
+    winrate_viz_tooltip.append("div").attr("class", "winrate-tooltip-inner");
+}
+
+function renderWinrateViz() {
+    // Use the latest data snapshot
+    let winrate_viz_data = GLOBAL_POKEMON_DATA || [];
 
     // add fields and compute extents
     const totalAppearances = d3.sum(winrate_viz_data, d => d.appearances);
@@ -45,13 +65,17 @@ let winrate_viz_data = GLOBAL_POKEMON_DATA;
         .range([WINRATE_VIZ_HEIGHT, 0]);
 
     // render axes
+    winrate_vis_svg.selectAll("g.winrate-axis").remove();
+
     const xAxis = winrate_vis_svg.append("g")
+        .attr("class", "winrate-axis")
         .attr("transform", "translate(0," + WINRATE_VIZ_HEIGHT + ")")
         .call(d3.axisBottom(x).ticks(6))
         .call(g => g.selectAll("text").style("fill", "black"))
         .call(g => g.selectAll("line").style("stroke", "black"));
 
     const yAxis = winrate_vis_svg.append("g")
+        .attr("class", "winrate-axis")
         .call(d3.axisLeft(y).ticks(6))
         .call(g => g.selectAll("text").style("fill", "black"))
         .call(g => g.selectAll("line").style("stroke", "black"));
@@ -111,22 +135,21 @@ let winrate_viz_data = GLOBAL_POKEMON_DATA;
         .attr("stroke", "#999")
         .attr("stroke-width", 2)
         .attr("stroke-dasharray", "5,5");
-    
-    winrate_viz_tooltip = d3.select("body")
-      .append("div")
-      .attr("class", "winrate-tooltip")
-      .attr("role", "tooltip")
-      .style("position", "absolute")
-      .style("pointer-events", "none")
-      .style("opacity", 0)
-      .style("background-color", "white")
-      .style("border", "1px solid rgba(0,0,0,0.5)")
-      .style("border-radius", "4px")
-      .style("padding", "8px")
-      .style("box-shadow", "0 2px 8px rgba(0,0,0,0.2)");
 
-    winrate_viz_tooltip.append("div").attr("class", "winrate-tooltip-inner");
+    createWinrateTooltip();
     drawWinrateChart(winrate_viz_data, x, y);
+}
+
+// Keep re-rendering once the underlying data arrives (circle_main.js loads data asynchronously)
+function waitForDataAndRender() {
+    if (Array.isArray(GLOBAL_POKEMON_DATA) && GLOBAL_POKEMON_DATA.length > 0) {
+        renderWinrateViz();
+    } else {
+        setTimeout(waitForDataAndRender, 50);
+    }
+}
+
+waitForDataAndRender();
 
 function drawWinrateChart(winrate_viz_data, x, y) {
     let winrate_viz_filtered_pokemon_data = winrate_viz_data
