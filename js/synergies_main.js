@@ -1,11 +1,8 @@
 let margin = {top: 200, right: 0, bottom: 10, left: 250};
 let width = 1020;
 let height = 1020;
-
 let x = d3.scaleBand().range([0, width]);
 let opacity = d3.scaleLinear().domain([0, 4]).clamp(true);
-let colour = d3.scaleOrdinal(d3.schemeCategory10);
-
 let svg = d3.select("#synergies-chart-area")
             .append("svg")
                 .attr("width", width + margin.left + margin.right)
@@ -90,7 +87,6 @@ function draw_synergies(data) {
 
     function updateMatrix(selectedNames) {
         svg.selectAll("*").remove();
-
         let matrix = [];
         let nodes = data.nodes;
         let links = data.links;
@@ -157,6 +153,9 @@ function draw_synergies(data) {
             nodes[t].count += v;
         });
 
+        let maxZ = d3.max(matrix.flat().filter(d => d.x !== d.y), d => d.z);
+        let colour = d3.scaleSqrt().domain([0, maxZ]).range(["white", "#dc3545"])
+
         // define ordering lambdas
         let orders = {
             name: d3.range(n).sort((a, b) => d3.ascending(nodes[a].name, nodes[b].name)),
@@ -166,7 +165,7 @@ function draw_synergies(data) {
             group_3: d3.range(n).sort((a, b) => nodes[b].group_3 - nodes[a].group_3)
         };
 
-        x.domain(orders.name); // default ordering
+        x.domain(orders.count); // default ordering
 
         svg.append("rect")
             .attr("height", height)
@@ -208,30 +207,49 @@ function draw_synergies(data) {
             .attr("class", "synergies-text")
             .text((d, i) => nodes[i].name);
         
-        
+        let synergyTooltip = d3.select("body")
+            .append("div").attr("class", "pokemon-font")
+            .style("position", "absolute")
+            .style("background", "white")
+            .style("border", "1px solid #ccc")
+            .style("padding", "8px")
+            .style("font-size", "12px")
+            .style("pointer-events", "none").style("opacity", "1")
+
         function row(row) {
-            let cell = d3.select(this).selectAll(".synergy-cell")
-                        .data(row.filter(d => d.z))
-                        .enter().append("rect")
-                        .attr("x", d => x(d.x))
-                        .attr("height", x.bandwidth())
-                        .attr("width", x.bandwidth())
-                        .attr("class", "synergy-cell")
-                        .style("fill-opacity", d => opacity(d.z)) // opacity = co-occurence value
-                        .style("fill", d => { 
-                            const groupKey = selectedGroupKey();
-                            if (nodes[d.x][groupKey] == nodes[d.y][groupKey]) { // colour = same cluster
-                                return colour(nodes[d.x][groupKey]);
-                            } else { 
-                                return '#eee';
-                            } 
-                        }).on("mouseover", (event, p) => {
-                            d3.selectAll(".synergy-row text").classed("active", (d, i) => i === p.y);
-                            d3.selectAll(".synergy-column text").classed("active", (d, i) => i === p.x);
-                        }).on("mouseout", (event, p) => {
-                            d3.selectAll(".synergy-row text").classed("active", false);
-                            d3.selectAll(".synergy-column text").classed("active", false);
-                        });
+            d3.select(this).selectAll(".synergy-cell")
+                .data(row.filter(d => d.z))
+                .enter().append("rect")
+                .attr("x", d => x(d.x))
+                .attr("height", x.bandwidth())
+                .attr("width", x.bandwidth())
+                .attr("class", "synergy-cell")
+                .style("fill-opacity", 1)
+                .style("fill", d => {
+                    if (d.x === d.y) {
+                        return "#eee"; 
+                    }
+                    return colour(d.z);
+                }).on("mouseover", (e, p) => {
+                    d3.selectAll(".synergy-row text").classed("active", (_, i) => i === p.y);
+                    d3.selectAll(".synergy-column text").classed("active", (_, i) => i === p.x);
+
+                    if (p.x !== p.y) {
+                        synergyTooltip.style("opacity", 1)
+                            .html(`<span>${nodes[p.y].name}</span> + <span>${nodes[p.x].name}</span><br>
+                                Teams Appearances Together: ${p.z}`);
+                    }
+                })
+                .on("mousemove", (e) => {
+                    synergyTooltip
+                        .style("left", (e.pageX + 10) + "px")
+                        .style("top", (e.pageY + 10) + "px");
+                })
+                .on("mouseout", () => {
+                    synergyTooltip.style("opacity", 0);
+                    d3.selectAll(".synergy-row text").classed("active", false);
+                    d3.selectAll(".synergy-column text").classed("active", false);
+                });
         }
 
         // reorder matrix row/cols on dropdown change
@@ -239,9 +257,27 @@ function draw_synergies(data) {
             order(this.value);
         });
 
-        
+        let legendWidth = 200;
+        let legendHeight = 12;
+
+        let legendScale = d3.scaleLinear().domain([0, maxZ]).range([0, legendWidth]);
+        let legendAxis = d3.axisBottom(legendScale).ticks(5);
+        let defs = svg.append("defs");
+
+        let gradient = defs.append("linearGradient").attr("id", "synergy-gradient").attr("x1", "0%").attr("x2", "100%");
+        gradient.append("stop").attr("offset", "0%").attr("stop-color", "white");
+        gradient.append("stop").attr("offset", "100%").attr("stop-color", "#dc3545");
+
+        let legend = svg.append("g").attr("class", "synergy-legend").attr("transform", "translate(-250, -150)");
+
+        legend.append("rect").attr("width", legendWidth).attr("height", legendHeight).style("fill", "url(#synergy-gradient)");
+
+        legend.append("g").attr("transform", `translate(0, ${legendHeight})`).call(legendAxis);
+
+        legend.append("text").attr("x", 0).attr("y", -6).text("Pokémon Co-occurrence Frequency").attr("class", "synergies-text");
+                
         function order(value) {
-            x.domain(orders[value] || orders.name);
+            x.domain(orders[value] || orders.count);
 
             var trans = svg.transition().duration(0);
 
@@ -258,12 +294,11 @@ function draw_synergies(data) {
 
             trans.selectAll(".synergy-cell")
                 .style("fill", d => {
-                    const groupKey = selectedGroupKey();
-                    if (nodes[d.x][groupKey] == nodes[d.y][groupKey]) {
-                        return colour(nodes[d.x][groupKey]);
+                    if (d.x === d.y) {
+                         return "#eee";
                     }
-                    return "#eee";
-                });
+                    return colour(d.z);
+                })
         }
     }
     updateMatrix([]);
