@@ -257,8 +257,8 @@ function draw_synergies(data) {
             order(this.value);
         });
 
-        const deselectBtn = d3.select("#deselect-all-pokemon");
-        deselectBtn.on("click", function () {
+        const deselectButton = d3.select("#deselect-all-pokemon");
+        deselectButton.on("click", function () {
             select.selectAll("option").property("selected", false);
 
             updateMatrix([]); 
