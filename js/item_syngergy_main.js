@@ -245,7 +245,7 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
                 .attr("offset","100%")
                 .attr("stop-color","#dc3545");
 
-        let legend = svg.append("g").attr("transform","translate(-250,-150)");
+        let legend = svg.append("g").attr("transform","translate(-240,-160)");
 
         legend.append("rect")
             .attr("width",legendWidth)
