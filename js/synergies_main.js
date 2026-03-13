@@ -85,7 +85,7 @@ function draw_synergies(data) {
 
     });
 
-    function updateMatrix(selectedNames) {
+    function updateMatrix(selectedNames, firstRender = false) {
         svg.selectAll("*").remove();
         let matrix = [];
         let nodes = data.nodes.slice();
@@ -103,11 +103,14 @@ function draw_synergies(data) {
             node.originalIndex = i;
         });
 
-        // keep the top 25 most used pokemon
+        // first render: show the 25 most used pokemon
+        // If user has selected, then show whatever they select only
         if (selectedNames.length > 0) {
             nodes = nodes.filter(n => selectedNames.includes(n.name));
-        } else {
+        } else if (firstRender) {
             nodes = nodes.sort((a, b) => b.count - a.count).slice(0, 25);
+        } else {
+            nodes = []; 
         }
 
         let indexMap = new Map();
@@ -308,6 +311,6 @@ function draw_synergies(data) {
                 })
         }
     }
-    updateMatrix([]);
+    updateMatrix([], true);
 }
         
