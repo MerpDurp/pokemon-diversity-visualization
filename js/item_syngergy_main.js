@@ -317,10 +317,15 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
         } else {
             event.preventDefault();
             let option = event.target;
+            let select = option.parentElement;
+            let scrollTop = select.scrollTop;
             option.selected = !option.selected;
             userInteracted = true;
 
             updateMatrix();
+            setTimeout(() => {
+                select.scrollTop = scrollTop;
+            }, 0);
         }
 
     }
