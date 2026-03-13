@@ -58,18 +58,33 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
     let defaultPokemon = pokemon.slice(0,25);
     let defaultItems = items.slice(0,25);
 
-    // pokemon selection dropdown
+    // pokemon selection list
     populateSelect("#item-pokemon-select", pokemon);
     setupSearch("#item-pokemon-search","#item-pokemon-select");
     d3.select("#item-pokemon-select").on("mousedown", multiSelect);
 
-    // item selection dropdown
+    // item selection list
     populateSelect("#item-select",items);
     setupSearch("#item-search","#item-select");
     d3.select("#item-select").on("mousedown", multiSelect);
 
+    // ordering dropdown
     d3.select("#matrix-order").on("change", function() {
         order(this.value);
+    });
+
+    // reset pokemon selection list
+    const deselectPokemonButton = d3.select("#deselect-all-item-pokemon");
+    deselectPokemonButton.on("click", function () {
+        d3.select("#item-pokemon-select").selectAll("option").property("selected", false);
+        updateMatrix(); 
+    });
+
+    // reset item selection list
+    const deselectItemsButton = d3.select("#deselect-all-items");
+    deselectItemsButton.on("click", function () {
+        d3.select("#item-select").selectAll("option").property("selected", false);
+        updateMatrix(); 
     });
 
     updateMatrix();
