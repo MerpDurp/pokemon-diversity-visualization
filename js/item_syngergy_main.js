@@ -1,6 +1,6 @@
 let margin = {top:200,right:50,bottom:10,left:250};
-let width = 950;
-let height = 950;
+let width = 1020;
+let height = 1020;
 
 let x = d3.scaleBand().range([0,width]);
 let y = d3.scaleBand().range([0,height]);
@@ -22,6 +22,7 @@ let tooltip = d3.select("body")
                 .style("border","1px solid #ccc")
                 .style("padding","8px")
                 .style("font-size","12px")
+                .attr("class", "pokemon-font")
                 .style("pointer-events","none")
                 .style("opacity",0);
 
@@ -165,14 +166,21 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
                 .attr("height",y.bandwidth())
                 .style("fill",d => colour(d.z))
                 .on("mouseover", (e,d) => {
-                    tooltip.style("opacity",1)
-                            .html(`<b>${d.pokemon}</b><br>Item: ${d.item}<br>Teams: ${d.z}`);
+                    d3.selectAll(".item-synergy-row-label").classed("active", (_, i) => i === d.y);
+                    d3.selectAll(".item-synergy-col-label").classed("active", (_, i) => i === d.x);
+
+                    if (d.x !== d.y) {
+                        tooltip.style("opacity", 1)
+                            .html(`<span>${d.pokemon}</span> + <span>${d.item}</span><br>
+                                Pokemon Equiped with Item: ${d.z} times`);
+                    }
                 }).on("mousemove", (e) => {
                     tooltip.style("left",(e.pageX+10)+"px")
                             .style("top",(e.pageY+10)+"px");
                 }).on("mouseout", () => {
                     tooltip.style("opacity",0);
-
+                    d3.selectAll(".item-synergy-row-label").classed("active", false);
+                    d3.selectAll(".item-synergy-col-label").classed("active", false);
                 });
 
         svg.selectAll(".item-synergy-row-label")
@@ -183,7 +191,7 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
                 .attr("y", (d,i) => y(i)+y.bandwidth()/2)
                 .attr("dy",".32em")
                 .attr("text-anchor","end")
-                .attr("class","item-synergy-row-label")
+                .attr("class","item-synergy-row-label synergies-text")
                 .text(d => d);
 
         svg.selectAll(".item-synergy-col-label")
@@ -192,7 +200,7 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
             .append("text")
                 .attr("transform", (d,i) => `translate(${x(i)+x.bandwidth()/2},-10) rotate(-90)`)
                 .attr("text-anchor","start")
-                .attr("class","item-synergy-col-label")
+                .attr("class","item-synergy-col-label synergies-text")
                 .text(d => d);
 
         drawLegend(maxZ);
@@ -236,7 +244,8 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
 
         legend.append("text")
             .attr("y",-6)
-            .text("Pokémon-Item Frequency");
+            .text("Pokémon-Item Frequency")
+            .attr("class", "synergies-text");
 
 
     }
@@ -307,6 +316,7 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
             return;
         } else {
             event.preventDefault();
+            let option = event.target;
             option.selected = !option.selected;
             userInteracted = true;
 

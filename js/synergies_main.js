@@ -237,7 +237,7 @@ function draw_synergies(data) {
                     if (p.x !== p.y) {
                         synergyTooltip.style("opacity", 1)
                             .html(`<span>${nodes[p.y].name}</span> + <span>${nodes[p.x].name}</span><br>
-                                Teams Appearances Together: ${p.z}`);
+                                Teams Appearances Together: ${p.z} times`);
                     }
                 })
                 .on("mousemove", (e) => {
