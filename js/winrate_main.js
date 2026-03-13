@@ -22,18 +22,14 @@ function createWinrateTooltip() {
 
     winrate_viz_tooltip = d3.select("body")
       .append("div")
-      .attr("class", "winrate-tooltip")
+      .attr("class", "tooltip bs-tooltip-auto fade show")
       .attr("role", "tooltip")
       .style("position", "absolute")
       .style("pointer-events", "none")
-      .style("opacity", 0)
-      .style("background-color", "white")
-      .style("border", "1px solid rgba(0,0,0,0.5)")
-      .style("border-radius", "4px")
-      .style("padding", "8px")
-      .style("box-shadow", "0 2px 8px rgba(0,0,0,0.2)");
+      .style("opacity", 0);
 
-    winrate_viz_tooltip.append("div").attr("class", "winrate-tooltip-inner");
+    winrate_viz_tooltip.append("div").attr("class", "tooltip-arrow");
+    winrate_viz_tooltip.append("div").attr("class", "tooltip-inner");
 }
 
 function renderWinrateViz() {
@@ -217,7 +213,7 @@ function renderWinrateChart(winrate_viz_data, x, y) {
       winrate_viz_tooltip
         .style("opacity", 1);
 
-      winrate_viz_tooltip.select(".winrate-tooltip-inner")
+      winrate_viz_tooltip.select(".tooltip-inner")
         .html(`
           <strong>${d.pokemon_name}</strong><br/>
           ID: ${d.pokemon_id}<br/>
