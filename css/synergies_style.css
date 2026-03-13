@@ -22,6 +22,12 @@
   fill: red;
 }
 
+.item-synergy-row-label:hover,
+.item-synergy-col-label:hover {
+  font-weight: bold;
+  fill: red;
+}
+
 #pokemon-select-label {
   margin-top: 16px;
   font-size: 24px;
