@@ -17,7 +17,7 @@
 <body>
     <nav class="navbar bg-body-tertiary shadow-lg">
         <div class="container-fluid justify-content-center">
-            <span class="navbar-brand mb-0 pokemon-font" style="font-size: 2rem; font-weight: 700;">Pokemon VCG Visualization</span>
+            <span class="navbar-brand mb-0 pokemon-font" id="navbar-title">Pokemon VCG Visualization</span>
         </div>
     </nav>
     <div class="container mt-4 bg-body rounded p-4 shadow-lg">
@@ -39,6 +39,14 @@
             tournament scene:
         </div>
         <div class="row mb-4">
+            <!-- just to set the column in the same position as below-->
+            <div class="col-3"></div> 
+            <div class="col-9 ">
+                <span class="badge rounded-pill text-bg-light border border-dark shadow-sm pokemon-font-small d-inline-flex align-items-center gap-2 px-3 py-2 mb-2 ms-2" aria-label="Pokedex interaction hint">
+                    <img src="./img/pokeball_2.png" alt="" aria-hidden="true" width="25" height="25">
+                    Click a pokemon to open the pokedex!
+                </span>
+            </div>
             <div id="winrate-viz-area"></div>
         </div>
         <br>
@@ -68,6 +76,10 @@
                 </div>
             </div>
             <div class="col col-9">
+                <span class="badge rounded-pill text-bg-light border border-dark shadow-sm pokemon-font-small d-inline-flex align-items-center gap-2 px-3 py-2 mb-2 ms-2" aria-label="Pokedex interaction hint">
+                    <img src="./img/pokeball_2.png" alt="" aria-hidden="true" width="25" height="25">
+                    Click a pokemon to open the pokedex!
+                </span>
                 <div id="circle-chart-area"></div>
             </div>
         </div>
@@ -145,6 +157,112 @@
     </div>
 
 
+    <div class="offcanvas offcanvas-end border-0 shadow-lg" tabindex="-1" id="pokedexOffcanvas"
+        aria-labelledby="pokedexOffcanvasLabel">
+
+        <div class="offcanvas-header bg-warning text-dark border-bottom-0">
+            <h5 class="offcanvas-title fw-bold" id="pokedexOffcanvasLabel">
+                <span class="me-1">
+                    <img src="./img/pokeball_2.png" alt="pokeball" id="pokedex-header-icon">
+                </span>
+                VGC PokeDex
+            </h5>
+            <button type="button" class="btn-close btn-close-dark" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+        </div>
+
+        <div class="offcanvas-body p-4">
+
+            <!-- Row 1: identity header -->
+            <div class="mb-3">
+                <div class="d-flex align-items-baseline gap-2 mb-1">
+                    <h2 id="pokemonName" class="fw-bolder mb-0">Pokémon Name</h2>
+                    <span id="pokemonId" class="text-muted fw-bold">#???</span>
+                </div>
+                <div id="pokemonTypes" class="d-flex gap-2 align-items-center mb-1">
+                    <span class="badge rounded-pill bg-primary px-3 py-2 shadow-sm">Type 1</span>
+                    <span class="badge rounded-pill bg-secondary px-3 py-2 shadow-sm">Type 2</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted small"><span id="pokemonCategory" class="fst-italic">The ??? Pokémon</span>
+                        · <span id="pokemonSize"></span></span>
+                    <span id="pokemonRank" class="text-muted fw-bold small">Usage Rank: #--</span>
+                </div>
+            </div>
+
+            <!-- Row 2: image + description -->
+            <div class="d-flex gap-3 mb-4">
+                <div id="pokemonImageBox" class="flex-shrink-0 bg-white rounded-4 shadow d-flex justify-content-center align-items-center">
+                    <img src="" id="pokemonImage" alt="Pokemon" class="img-fluid">
+                </div>
+                <div class="flex-grow-1 card border-0 shadow rounded-4 bg-white">
+                    <div class="card-body d-flex align-items-start">
+                        <p id="pokemonDescription" class="mb-0 text-muted fst-italic small">Select a Pokémon to see its
+                            description.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow rounded-4 mb-4">
+                <div class="card-body">
+                    <h6 class="card-title fw-bold text-secondary mb-3">Base Stats</h6>
+                    <div id="radarChartContainer" class="d-flex justify-content-center align-items-center">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow rounded-4 mb-4 bg-white">
+                <div class="card-body">
+                    <h6 class="card-title fw-bold text-secondary mb-3">Competitive Profile</h6>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="d-block text-muted small fw-bold text-uppercase">Tournament Record</span>
+                            <span id="pokemonWinrate" class="fw-bold small text-muted">--%</span>
+                        </div>
+                        <div id="winLossBar" class="d-flex rounded-pill overflow-hidden mb-1">
+                            <div id="winsBar"   class="bg-success"></div>
+                            <div id="tiesBar"   class="bg-secondary"></div>
+                            <div id="lossesBar" class="bg-danger"></div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <span id="winsTotal"   class="text-muted small"></span>
+                            <span id="tiesTotal"   class="text-muted small"></span>
+                            <span id="lossesTotal" class="text-muted small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <span class="d-block text-muted small fw-bold mb-2 text-uppercase">Most Common Item</span>
+                            <span id="topItem" class="badge rounded-pill text-bg-light border px-3 py-2 shadow-sm w-100 text-start">
+                                Item Name
+                            </span>
+                        </div>
+                        <div class="col-6">
+                            <span class="d-block text-muted small fw-bold mb-2 text-uppercase">Most Common Ability</span>
+                            <span id="topAbility" class="badge rounded-pill text-bg-light border px-3 py-2 shadow-sm w-100 text-start">
+                                Ability Name
+                            </span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="d-block text-muted small fw-bold mb-2 text-uppercase">Top Moves</span>
+                        <div id="topMoves" class="row gx-3 gy-2">
+                            <span class="col-6 badge rounded-pill text-bg-light border px-2 py-2 shadow-sm text-center">Move 1</span>
+                            <span class="col-6 badge rounded-pill text-bg-light border px-2 py-2 shadow-sm text-center">Move 2</span>
+                            <span class="col-6 badge rounded-pill text-bg-light border px-2 py-2 shadow-sm text-center">Move 3</span>
+                            <span class="col-6 badge rounded-pill text-bg-light border px-2 py-2 shadow-sm text-center">Move 4</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
     <!-- Load JS libraries: jQuery, bootstrap, D3 -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
@@ -156,6 +274,7 @@
     <!-- own js files -->
     <script type="module" src="js/circle_main.js"></script>
     <script type="module" src="js/bag_main.js"></script>
+    <script type="module" src="js/pokedex_main.js"></script>
     <script type="module" src="js/winrate_main.js"></script>
 </body>
 
