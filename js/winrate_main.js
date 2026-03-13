@@ -170,7 +170,8 @@ function renderWinrateChart(winrate_viz_data, x, y) {
   let pointEnter = pointGroup.enter()
     .append("g")
       .attr("class", "winrate-point")
-      .attr("transform", d => `translate(${x(d.usage_rate)}, ${y(d.win_rate)})`);
+      .attr("transform", d => `translate(${x(d.usage_rate)}, ${y(d.win_rate)})`)
+      .style("cursor", "pointer");
 
   pointEnter.append("circle")
     .attr("r", 0)

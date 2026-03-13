@@ -112,7 +112,20 @@ Promise.all([
   });
 
   registerCircleVizClickHandler();
+  registerWinrateVizClickHandler();
 });
+
+function registerWinrateVizClickHandler() {
+  d3.select("#winrate-viz-area").on("click.pokedex", function (event) {
+    let nodeEl = event.target.closest("g.winrate-point");
+    if (!nodeEl) return;
+
+    let datum = d3.select(nodeEl).datum();
+    if (!datum) return;
+
+    showPokedex(datum.pokemon_id, datum.pokemon_name);
+  });
+}
 
 function registerCircleVizClickHandler() {
   d3.select("#circle-chart-area").on("click.pokedex", function (event) {
