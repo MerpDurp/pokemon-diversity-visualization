@@ -281,6 +281,9 @@ function renderCircleChart(circle_viz_filtered_data) {
     // Updating data with merge
     let circle_viz_nodes_merge = circle_viz_nodes_enter.merge(circle_viz_nodes);
 
+    circle_viz_nodes_merge
+        .style("cursor", "pointer");
+
     circle_viz_nodes_merge.transition()
         .duration(1000)
         .attr("transform", d => `translate(${d.x}, ${d.y})`);

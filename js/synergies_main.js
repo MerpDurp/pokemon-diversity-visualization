@@ -85,10 +85,10 @@ function draw_synergies(data) {
 
     });
 
-    function updateMatrix(selectedNames) {
+    function updateMatrix(selectedNames, firstRender = false) {
         svg.selectAll("*").remove();
         let matrix = [];
-        let nodes = data.nodes;
+        let nodes = data.nodes.slice();
         let links = data.links;
         let counts = new Array(nodes.length).fill(0);
 
@@ -103,11 +103,14 @@ function draw_synergies(data) {
             node.originalIndex = i;
         });
 
-        // keep the top 25 most used pokemon
+        // first render: show the 25 most used pokemon
+        // If user has selected, then show whatever they select only
         if (selectedNames.length > 0) {
             nodes = nodes.filter(n => selectedNames.includes(n.name));
-        } else {
+        } else if (firstRender) {
             nodes = nodes.sort((a, b) => b.count - a.count).slice(0, 25);
+        } else {
+            nodes = []; 
         }
 
         let indexMap = new Map();
@@ -257,7 +260,14 @@ function draw_synergies(data) {
             order(this.value);
         });
 
-        let legendWidth = 200;
+        const deselectButton = d3.select("#deselect-all-pokemon");
+        deselectButton.on("click", function () {
+            select.selectAll("option").property("selected", false);
+
+            updateMatrix([]); 
+        });
+
+        let legendWidth = margin.left - 50;
         let legendHeight = 12;
 
         let legendScale = d3.scaleLinear().domain([0, maxZ]).range([0, legendWidth]);
@@ -268,7 +278,7 @@ function draw_synergies(data) {
         gradient.append("stop").attr("offset", "0%").attr("stop-color", "white");
         gradient.append("stop").attr("offset", "100%").attr("stop-color", "#dc3545");
 
-        let legend = svg.append("g").attr("class", "synergy-legend").attr("transform", "translate(-250, -150)");
+        let legend = svg.append("g").attr("class", "synergy-legend").attr("transform", "translate(-245, -150)");
 
         legend.append("rect").attr("width", legendWidth).attr("height", legendHeight).style("fill", "url(#synergy-gradient)");
 
@@ -301,6 +311,6 @@ function draw_synergies(data) {
                 })
         }
     }
-    updateMatrix([]);
+    updateMatrix([], true);
 }
         
