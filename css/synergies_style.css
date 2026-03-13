@@ -1,0 +1,60 @@
+.synergies-background {
+  fill: #eee;
+}
+
+.synergies-line {
+  stroke: #eee;
+}
+
+.synergies-text,
+.synergy-row text,
+.synergy-column text {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 7px;
+}
+
+#synergies-order {
+    padding: 12px;
+}
+
+.synergies-text.active {
+  font-weight: bold;
+  fill: red;
+}
+
+.item-synergy-row-label:hover,
+.item-synergy-col-label:hover {
+  font-weight: bold;
+  fill: red;
+}
+
+#pokemon-select-label {
+  margin-top: 16px;
+  font-size: 24px;
+}
+
+.pokemon-list {
+    height: 350px;
+    overflow-y: auto;
+    font-size: 14px;
+}
+
+.pokemon-list option {
+    padding: 4px;
+}
+
+#pokemon-select {
+    margin-bottom: 8px;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+#pokemon-search {
+    border-radius: 8px;
+}
+
+.form-select {
+    border-radius: 8px;
+}
