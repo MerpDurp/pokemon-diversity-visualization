@@ -104,6 +104,42 @@
             <div class="col-md-12">
                 <img src="img/item_co_occurence.png" alt="Synergy visualization 1" class="img-fluid">
             </div>
+
+            <div class="row mb-4">
+
+                <div class="col-md-4">
+
+                    <label>Select up to 25 Pokémon</label>
+                    <input id="item-pokemon-search" class="form-control mb-2" placeholder="Search Pokémon...">
+
+                    <select id="item-pokemon-select" multiple size="15" class="form-select"></select>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label>Select up to 25 Items</label>
+                    <input id="item-search" class="form-control mb-2" placeholder="Search Items...">
+
+                    <select id="item-select" multiple size="15" class="form-select"></select>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label>Ordering</label>
+                    <select id="matrix-order" class="form-select">
+                        <option value="frequency">Order by Frequency</option>
+                        <option value="name">Order by Name</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="row mb-4">
+                <div id="item-synergy-chart-area"></div>
+            </div>
         </div>
 
 
@@ -166,6 +202,7 @@
     <script type="module" src="js/bag_main.js"></script>
     <script type="module" src="js/synergies_main.js"></script>
     <script type="module" src="js/winrate_main.js"></script>
+    <script type="module" src="js/item_syngergy_main.js"></script>
 </body>
 
 </html>
