@@ -88,7 +88,7 @@ function draw_synergies(data) {
     function updateMatrix(selectedNames) {
         svg.selectAll("*").remove();
         let matrix = [];
-        let nodes = data.nodes;
+        let nodes = data.nodes.slice();
         let links = data.links;
         let counts = new Array(nodes.length).fill(0);
 
@@ -255,6 +255,13 @@ function draw_synergies(data) {
         // reorder matrix row/cols on dropdown change
         d3.select("#synergies-order").on("change", function() {
             order(this.value);
+        });
+
+        const deselectBtn = d3.select("#deselect-all-pokemon");
+        deselectBtn.on("click", function () {
+            select.selectAll("option").property("selected", false);
+
+            updateMatrix([]); 
         });
 
         let legendWidth = margin.left - 50;
