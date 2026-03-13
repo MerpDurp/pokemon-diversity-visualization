@@ -100,7 +100,7 @@ const large_r = 25;
 // small circle
 circle_viz_size_legend.append("circle")
     .attr("cx", 20)
-    .attr("cy", 110)
+    .attr("cy", 130)
     .attr("r", small_r)
     .attr("fill", "#fee391")
     .attr("stroke", "#fee391");
@@ -108,9 +108,9 @@ circle_viz_size_legend.append("circle")
 // arrow
 circle_viz_size_legend.append("line")
     .attr("x1", 20)
-    .attr("y1", 95)
+    .attr("y1", 115)
     .attr("x2", 20)
-    .attr("y2", 45)
+    .attr("y2", 65)
     .attr("stroke", "black")
     .attr("stroke-width", 2)
     .attr("marker-end", "url(#legend-arrow)");
@@ -118,33 +118,33 @@ circle_viz_size_legend.append("line")
 // big circle
 circle_viz_size_legend.append("circle")
     .attr("cx", 20)
-    .attr("cy", 15)
+    .attr("cy", 35)
     .attr("r", large_r)
     .attr("fill", "#fee391")
     .attr("stroke", "#fee391");
 
 circle_viz_size_legend.append("text")
     .attr("x", 0)
-    .attr("y", 140)
+    .attr("y", 160)
     .text("Used")
     .attr("class", "pokemon-font-small")
     .style("font-size", "10px");
 circle_viz_size_legend.append("text")
     .attr("x", 0)
-    .attr("y", 155)
+    .attr("y", 175)
     .text("less")
     .attr("class", "pokemon-font-small")
     .style("font-size", "10px");
 
 circle_viz_size_legend.append("text")
     .attr("x", 0)
-    .attr("y", -30)
+    .attr("y", -10)
     .text("Used")
     .attr("class", "pokemon-font-small")
     .style("font-size", "10px");
 circle_viz_size_legend.append("text")
     .attr("x", 0)
-    .attr("y", -15)
+    .attr("y", 5)
     .text("more")
     .attr("class", "pokemon-font-small")
     .style("font-size", "10px");
