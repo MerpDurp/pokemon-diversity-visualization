@@ -84,16 +84,23 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
             selectedItems = defaultItems;
         }
 
-        if (userInteracted && (selectedPokemon.length === 0 || selectedItems.length === 0)) { // don't show anything
+        // only pokemon OR items selected, not both
+        if (userInteracted && (selectedPokemon.length === 0 || selectedItems.length === 0)) {
             svg.selectAll("*").remove();
+            svg.append("text")
+                .attr("x",width/10 - margin.left + 150)
+                .attr("y",height/10 - margin.top)
+                .attr("text-anchor","center")
+                //.attr("class","synergies-text")
+                .text("Please select at least one Pokémon and one item.");
             return;
         }
 
         // sorting stuffs
         let orderType = d3.select("#matrix-order").property("value");
         if (orderType === "frequency") {
-            selectedPokemon.sort((a,b)=>pokemonCounts[b]-pokemonCounts[a]);
-            selectedItems.sort((a,b)=>itemCounts[b]-itemCounts[a]);
+            selectedPokemon.sort((a,b) => pokemonCounts[b] - pokemonCounts[a]);
+            selectedItems.sort((a,b) => itemCounts[b] - itemCounts[a]);
         }
 
         if (orderType === "name") {
