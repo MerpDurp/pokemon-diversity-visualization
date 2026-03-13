@@ -82,14 +82,6 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
         if (!userInteracted) {
             selectedPokemon = defaultPokemon;
             selectedItems = defaultItems;
-        } else { // post-user clicking selections
-            if (selectedPokemon.length > 25) {
-                selectedPokemon = selectedPokemon.slice(0,25);
-            }
-            if (selectedItems.length > 25) {
-                selectedItems = selectedItems.slice(0,25);
-            }
-
         }
 
         if (userInteracted && (selectedPokemon.length === 0 || selectedItems.length === 0)) { // don't show anything
@@ -321,6 +313,18 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
             let scrollTop = select.scrollTop;
             option.selected = !option.selected;
             userInteracted = true;
+
+            // make sure only 25 options are selected
+            if (getSelected("#item-pokemon-select").length > 25) {
+                option.selected = false;
+                alert("You can only select up to 25 Pokémon.");
+                return;
+            }
+            if (getSelected("#item-select").length > 25) {
+                option.selected = false;
+                alert("You can only select up to 25 items.");
+                return;
+            }
 
             updateMatrix();
             setTimeout(() => {
