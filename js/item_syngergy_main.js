@@ -183,11 +183,9 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
                     d3.selectAll(".item-synergy-row-label").classed("active", (_, i) => i === d.y);
                     d3.selectAll(".item-synergy-col-label").classed("active", (_, i) => i === d.x);
 
-                    if (d.x !== d.y) {
-                        tooltip.style("opacity", 1)
-                            .html(`<span>${d.pokemon}</span> + <span>${d.item}</span><br>
-                                Pokemon Equiped with Item: ${d.z} times`);
-                    }
+                    tooltip.style("opacity", 1).html(
+                        `<span>${d.pokemon}</span> + <span>${d.item}</span>
+                        <br>Pokémon Equipped with Item: ${d.z} times</br>`);
                 }).on("mousemove", (e) => {
                     tooltip.style("left",(e.pageX+10)+"px")
                             .style("top",(e.pageY+10)+"px");
