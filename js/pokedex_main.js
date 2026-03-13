@@ -265,7 +265,7 @@ export function showPokedex(pokemonId, fallbackName = "") {
   );
 
   d3.select("#pokemonImage") // show animated sprite 
-    .attr("src", getLocalPokeSpriteUrl(pokemonId, true))
+    .attr("src", getLocalPokeSpriteUrl(pokemonId, false))
     .attr("alt", displayName);
 
   let typesRaw = stats ? stats.types : "";
