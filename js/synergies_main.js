@@ -257,7 +257,7 @@ function draw_synergies(data) {
             order(this.value);
         });
 
-        let legendWidth = 200;
+        let legendWidth = margin.left - 50;
         let legendHeight = 12;
 
         let legendScale = d3.scaleLinear().domain([0, maxZ]).range([0, legendWidth]);
@@ -268,7 +268,7 @@ function draw_synergies(data) {
         gradient.append("stop").attr("offset", "0%").attr("stop-color", "white");
         gradient.append("stop").attr("offset", "100%").attr("stop-color", "#dc3545");
 
-        let legend = svg.append("g").attr("class", "synergy-legend").attr("transform", "translate(-250, -150)");
+        let legend = svg.append("g").attr("class", "synergy-legend").attr("transform", "translate(-245, -150)");
 
         legend.append("rect").attr("width", legendWidth).attr("height", legendHeight).style("fill", "url(#synergy-gradient)");
 
