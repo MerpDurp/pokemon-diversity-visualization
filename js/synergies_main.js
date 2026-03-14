@@ -3,6 +3,8 @@ let width = 1020;
 let height = 1020;
 let x = d3.scaleBand().range([0, width]);
 let opacity = d3.scaleLinear().domain([0, 4]).clamp(true);
+const SYNERGY_REORDER_DURATION_MS = 850;
+const SYNERGY_REORDER_STAGGER_MS = 12;
 let svg = d3.select("#synergies-chart-area")
             .append("svg")
                 .attr("width", width + margin.left + margin.right)
@@ -289,17 +291,19 @@ function draw_synergies(data) {
         function order(value) {
             x.domain(orders[value] || orders.count);
 
-            var trans = svg.transition().duration(0);
+            var trans = svg.transition()
+                .duration(SYNERGY_REORDER_DURATION_MS)
+                .ease(d3.easeCubicInOut);
 
             trans.selectAll(".synergy-row")
-                    .delay((d, i) => x(i))
+                    .delay((d, i) => i * SYNERGY_REORDER_STAGGER_MS)
                     .attr("transform", (d, i) => `translate(0,${x(i)})`)
                 .selectAll(".synergy-cell")
-                    .delay((d) => x(d.x))
+                    .delay((d) => d.x * SYNERGY_REORDER_STAGGER_MS)
                     .attr("x", (d) => x(d.x));
 
             trans.selectAll(".synergy-column")
-                .delay((d, i) => x(i))
+                .delay((d, i) => i * SYNERGY_REORDER_STAGGER_MS)
                 .attr("transform", (d, i) => `translate(${x(i)})rotate(-90)`);
 
             trans.selectAll(".synergy-cell")

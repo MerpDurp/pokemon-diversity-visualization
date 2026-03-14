@@ -7,6 +7,8 @@ let y = d3.scaleBand().range([0,height]);
 
 let userInteracted = false;
 let orders;
+const ITEM_SYNERGY_REORDER_DURATION_MS = 1000;
+const ITEM_SYNERGY_REORDER_STAGGER_MS = 12;
 
 let svg = d3.select("#item-synergy-chart-area")
             .append("svg")
@@ -269,24 +271,26 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
         y.domain(rowOrder);
         x.domain(colOrder);
 
-        let t = svg.transition().duration(0);
+        let t = svg.transition()
+            .duration(ITEM_SYNERGY_REORDER_DURATION_MS)
+            .ease(d3.easeCubicInOut);
 
         // move rows (items)
         t.selectAll(".item-synergy-row")
-            .delay((d,i) => y(i))
+            .delay((d,i) => i * ITEM_SYNERGY_REORDER_STAGGER_MS)
             .attr("transform",(d,i) => `translate(0,${y(i)})`)
             .selectAll(".item-synergy-cell")
-            .delay((d) => x(d.x))
+            .delay((d) => d.x * ITEM_SYNERGY_REORDER_STAGGER_MS)
             .attr("x",(d) => x(d.x));
 
         // move row labels - items
         t.selectAll(".item-synergy-row-label")
-            .delay((d,i) => y(i))
+            .delay((d,i) => i * ITEM_SYNERGY_REORDER_STAGGER_MS)
             .attr("y",(d,i) => y(i)+y.bandwidth()/2);
 
         // move column labels - pokemon
         t.selectAll(".item-synergy-col-label")
-            .delay((d,i) => x(i))
+            .delay((d,i) => i * ITEM_SYNERGY_REORDER_STAGGER_MS)
             .attr("transform",(d,i) => `translate(${x(i)+x.bandwidth()/2},-10) rotate(-90)`);
 
     }
