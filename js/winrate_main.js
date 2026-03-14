@@ -148,10 +148,27 @@ function renderWinrateViz() {
         .attr("x1", x(avgAppearances))
         .attr("x2", x(avgAppearances))
         .attr("y1", 0)
-        .attr("y2", WINRATE_VIZ_HEIGHT)
+        .attr("y2", WINRATE_VIZ_HEIGHT + 10)
         .attr("stroke", "#999")
         .attr("stroke-width", 2)
         .attr("stroke-dasharray", "5,5");
+    
+    winrate_viz_svg.append("text")
+        .attr("x", x(avgAppearances))
+        .attr("y", WINRATE_VIZ_HEIGHT + 20)
+        .attr("fill", "black")
+        .attr("text-anchor", "middle")
+        .style("font-size", "9px")
+        .text(`${avgAppearances.toFixed(0)}`);
+
+    winrate_viz_svg.append("text")
+        .attr("x", x(avgAppearances))
+        .attr("y", -10)
+        .attr("fill", "black")
+        .attr("text-anchor", "middle")
+        .style("font-size", "9px")
+        .text("Average Appearances");
+
 
     // Section for the legend of the winrate viz
     let winrate_viz_legend_group = winrate_viz_svg.append("g")
