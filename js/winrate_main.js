@@ -10,7 +10,7 @@ const WINRATE_VIZ_LEGEND_HEIGHT = 15;
 const WINRATE_VIZ_LEGEND_MARGIN = 60;
 
 // append the svg object to the body of the page
-var winrate_vis_svg = d3.select("#winrate-viz-area")
+var winrate_viz_svg = d3.select("#winrate-viz-area")
   .append("svg")
     .attr("width", WINRATE_VIZ_WIDTH + MARGIN * 2 + WINRATE_VIZ_LEGEND_MARGIN * 2)
     .attr("height", WINRATE_VIZ_HEIGHT + MARGIN * 2)
@@ -55,16 +55,16 @@ function renderWinrateViz() {
         .range([WINRATE_VIZ_HEIGHT, 0]);
 
     // render axes
-    winrate_vis_svg.selectAll("g.winrate-axis").remove();
+    winrate_viz_svg.selectAll("g.winrate-axis").remove();
 
-    const xAxis = winrate_vis_svg.append("g")
+    const xAxis = winrate_viz_svg.append("g")
         .attr("class", "winrate-axis")
         .attr("transform", "translate(0," + WINRATE_VIZ_HEIGHT + ")")
         .call(d3.axisBottom(x).ticks(6))
         .call(g => g.selectAll("text").style("fill", "black"))
         .call(g => g.selectAll("line").style("stroke", "black"));
 
-    const yAxis = winrate_vis_svg.append("g")
+    const yAxis = winrate_viz_svg.append("g")
         .attr("class", "winrate-axis")
         .call(d3.axisLeft(y).ticks(10))
         .call(g => g.selectAll("text").style("fill", "black"))
@@ -90,7 +90,7 @@ function renderWinrateViz() {
 
    //background labels
    // META STAPLES
-   winrate_vis_svg.append("text")
+   winrate_viz_svg.append("text")
         .attr("x", d3.mean([x(avgAppearances), WINRATE_VIZ_WIDTH]))
         .attr("y", WINRATE_VIZ_HEIGHT * 0.25)
         .attr("fill", "#e0e0e0")
@@ -101,7 +101,7 @@ function renderWinrateViz() {
         .text("META STAPLES");
 
     // OVERRATED
-    winrate_vis_svg.append("text")
+    winrate_viz_svg.append("text")
         .attr("x", d3.mean([x(avgAppearances), WINRATE_VIZ_WIDTH]))
         .attr("y", WINRATE_VIZ_HEIGHT * 0.75)
         .attr("fill", "#e0e0e0")
@@ -114,7 +114,7 @@ function renderWinrateViz() {
     var xPosLeftLabels = d3.mean([0, x(avgAppearances)]) + 7; // 7px padding from the vertical line
 
     // HIDDEN GEMS
-    winrate_vis_svg.append("text")
+    winrate_viz_svg.append("text")
         .attr("transform", "translate(" + xPosLeftLabels + "," + (WINRATE_VIZ_HEIGHT * 0.25) + ") rotate(-90)")
         .attr("fill", "#e0e0e0")
         .attr("font-size", "18px")
@@ -124,7 +124,7 @@ function renderWinrateViz() {
         .text("HIDDEN GEMS");
 
     // OUTCLASSED
-     winrate_vis_svg.append("text")
+     winrate_viz_svg.append("text")
         .attr("transform", "translate(" + xPosLeftLabels + "," + (WINRATE_VIZ_HEIGHT * 0.75) + ") rotate(-90)")
         .attr("fill", "#e0e0e0")
         .attr("font-size", "18px")
@@ -134,7 +134,7 @@ function renderWinrateViz() {
         .text("OUTCLASSED");
 
     //horizontal line for win rate
-    winrate_vis_svg.append("line")
+    winrate_viz_svg.append("line")
         .attr("x1", 0)
         .attr("x2", WINRATE_VIZ_WIDTH)
         .attr("y1", y(0.5)) 
@@ -144,7 +144,7 @@ function renderWinrateViz() {
         .attr("stroke-dasharray", "5,5");
 
     //vertical line for average usage
-    winrate_vis_svg.append("line")
+    winrate_viz_svg.append("line")
         .attr("x1", x(avgAppearances))
         .attr("x2", x(avgAppearances))
         .attr("y1", 0)
@@ -154,11 +154,11 @@ function renderWinrateViz() {
         .attr("stroke-dasharray", "5,5");
 
     // Section for the legend of the winrate viz
-    let winrate_viz_legend_group = winrate_vis_svg.append("g")
+    let winrate_viz_legend_group = winrate_viz_svg.append("g")
         .attr("class", "legend")
-        .attr("transform", `translate(${WINRATE_VIZ_WIDTH + WINRATE_VIZ_LEGEND_MARGIN}, ${WINRATE_VIZ_HEIGHT/2 - WINRATE_VIZ_LEGEND_WIDTH/2})`);
+        .attr("transform", `translate(${WINRATE_VIZ_WIDTH + WINRATE_VIZ_LEGEND_MARGIN}, ${0})`);
 
-    let winrate_viz_defs = winrate_vis_svg.append("defs");
+    let winrate_viz_defs = winrate_viz_svg.append("defs");
 
     let winrate_viz_gradient = winrate_viz_defs.append("linearGradient")
         .attr("id", "winrate-gradient")
@@ -180,22 +180,84 @@ function renderWinrateViz() {
         .style("fill", "url(#winrate-gradient)");
 
     winrate_viz_legend_group.append("text")
-        .attr("x", -60)
+        .attr("x", 0)
         .attr("y", WINRATE_VIZ_LEGEND_WIDTH + 10)
-        .attr("text-anchor", "start")
+        .attr("text-anchor", "middle")
         .attr("dominant-baseline", "middle")
         .style("font-size", "10px")
         .text("Low winrate")
         .attr("class", "pokemon-font");
 
     winrate_viz_legend_group.append("text")
-        .attr("x", -65)
+        .attr("x", 0)
         .attr("y", -10)
-        .attr("text-anchor", "start")
+        .attr("text-anchor", "middle")
         .attr("dominant-baseline", "middle")
         .style("font-size", "10px")
         .text("High winrate")
         .attr("class", "pokemon-font-small");
+    
+
+    // Size scale
+    let winrate_viz_size_legend = winrate_viz_svg.append("g")
+    .attr("class", "size-legend")
+    .attr("transform", `translate(${WINRATE_VIZ_WIDTH + WINRATE_VIZ_LEGEND_MARGIN - 10}, ${WINRATE_VIZ_HEIGHT / 2 + WINRATE_VIZ_LEGEND_MARGIN})`);
+
+    const small_r = 8;
+    const large_r = 25;
+
+    // small circle
+    winrate_viz_size_legend.append("circle")
+        .attr("cx", 20)
+        .attr("cy", 130)
+        .attr("r", small_r)
+        .attr("fill", "#fee391")
+        .attr("stroke", "#fee391");
+
+    // arrow
+    winrate_viz_size_legend.append("line")
+        .attr("x1", 20)
+        .attr("y1", 115)
+        .attr("x2", 20)
+        .attr("y2", 65)
+        .attr("stroke", "black")
+        .attr("stroke-width", 2)
+        .attr("marker-end", "url(#legend-arrow)");
+
+    // big circle
+    winrate_viz_size_legend.append("circle")
+        .attr("cx", 20)
+        .attr("cy", 35)
+        .attr("r", large_r)
+        .attr("fill", "#fee391")
+        .attr("stroke", "#fee391");
+
+    winrate_viz_size_legend.append("text")
+        .attr("x", 0)
+        .attr("y", 160)
+        .text("Used")
+        .attr("class", "pokemon-font-small")
+        .style("font-size", "10px");
+    winrate_viz_size_legend.append("text")
+        .attr("x", 0)
+        .attr("y", 175)
+        .text("less")
+        .attr("class", "pokemon-font-small")
+        .style("font-size", "10px");
+
+    winrate_viz_size_legend.append("text")
+        .attr("x", 0)
+        .attr("y", -10)
+        .text("Used")
+        .attr("class", "pokemon-font-small")
+        .style("font-size", "10px");
+    winrate_viz_size_legend.append("text")
+        .attr("x", 0)
+        .attr("y", 5)
+        .text("more")
+        .attr("class", "pokemon-font-small")
+        .style("font-size", "10px");
+
 
     createWinrateTooltip();
     drawWinrateChart(winrate_viz_data, x, y);
@@ -225,7 +287,7 @@ function renderWinrateChart(winrate_viz_data, x, y) {
         .domain(d3.extent(winrate_viz_data, d => d.winrate).reverse());
 
   // Join pattern: one group per data point so we can render both circle + image
-  let pointGroup = winrate_vis_svg.selectAll("g.winrate-point")
+  let pointGroup = winrate_viz_svg.selectAll("g.winrate-point")
     .data(winrate_viz_data, d => d.pokemon_id);
 
   // exit
