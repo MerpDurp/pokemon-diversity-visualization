@@ -41,6 +41,18 @@ let circle_viz_legend_group = circle_viz_svg.append("g")
 
 let circle_viz_defs = circle_viz_svg.append("defs");
 
+circle_viz_defs.append("marker")
+    .attr("id", "legend-arrow")
+    .attr("viewBox", "0 -5 10 10")
+    .attr("refX", 8)
+    .attr("refY", 0)
+    .attr("markerWidth", 4)
+    .attr("markerHeight", 4)
+    .attr("orient", "auto")
+    .append("path")
+    .attr("d", "M0,-5L10,0L0,5")
+    .attr("fill", "black");
+
 let circle_viz_gradient = circle_viz_defs.append("linearGradient")
     .attr("id", "winrate-gradient")
     .attr("x1", "0%")
@@ -70,7 +82,7 @@ circle_viz_legend_group.append("text")
     .attr("class", "pokemon-font");
 
 circle_viz_legend_group.append("text")
-    .attr("x", -65)
+    .attr("x", -70)
     .attr("y", -10)
     .attr("text-anchor", "start")
     .attr("dominant-baseline", "middle")
@@ -78,15 +90,64 @@ circle_viz_legend_group.append("text")
     .text("High winrate")
     .attr("class", "pokemon-font-small");
 
-// Section for the button that toggles so that it also is inside the SVG area
-let circle_viz_ui_group = circle_viz_svg.append("g")
-    .attr("class", "chart-ui")
-    .attr("transform", "translate(20, 20)");
+let circle_viz_size_legend = circle_viz_svg.append("g")
+    .attr("class", "size-legend")
+    .attr("transform", `translate(${CIRCLE_VIZ_WIDTH - 1000}, 50)`);
 
-let circle_viz_button_fo = circle_viz_ui_group.append("foreignObject")
-    .attr("width", 180)
-    .attr("height", 100);
+const small_r = 8;
+const large_r = 25;
 
+// small circle
+circle_viz_size_legend.append("circle")
+    .attr("cx", 20)
+    .attr("cy", 130)
+    .attr("r", small_r)
+    .attr("fill", "#fee391")
+    .attr("stroke", "#fee391");
+
+// arrow
+circle_viz_size_legend.append("line")
+    .attr("x1", 20)
+    .attr("y1", 115)
+    .attr("x2", 20)
+    .attr("y2", 65)
+    .attr("stroke", "black")
+    .attr("stroke-width", 2)
+    .attr("marker-end", "url(#legend-arrow)");
+
+// big circle
+circle_viz_size_legend.append("circle")
+    .attr("cx", 20)
+    .attr("cy", 35)
+    .attr("r", large_r)
+    .attr("fill", "#fee391")
+    .attr("stroke", "#fee391");
+
+circle_viz_size_legend.append("text")
+    .attr("x", 0)
+    .attr("y", 160)
+    .text("Used")
+    .attr("class", "pokemon-font-small")
+    .style("font-size", "10px");
+circle_viz_size_legend.append("text")
+    .attr("x", 0)
+    .attr("y", 175)
+    .text("less")
+    .attr("class", "pokemon-font-small")
+    .style("font-size", "10px");
+
+circle_viz_size_legend.append("text")
+    .attr("x", 0)
+    .attr("y", -10)
+    .text("Used")
+    .attr("class", "pokemon-font-small")
+    .style("font-size", "10px");
+circle_viz_size_legend.append("text")
+    .attr("x", 0)
+    .attr("y", 5)
+    .text("more")
+    .attr("class", "pokemon-font-small")
+    .style("font-size", "10px");
 
 Promise.all([
     // Load tournament CSV file
