@@ -366,7 +366,7 @@ function renderWinrateChart(winrate_viz_data, x, y) {
           Wins: ${d.wins}<br/>
           Losses: ${d.losses}<br/>
           Ties: ${d.ties}<br/>
-          Winrate: ${(d.win_rate * 100).toFixed(2)}%
+          Winrate: ${(d.winrate * 100).toFixed(2)}%
         `);
       const point = event.currentTarget;
        point.__originalNextSibling = point.nextSibling;
