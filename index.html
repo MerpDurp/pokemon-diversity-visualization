@@ -94,18 +94,34 @@
             the choice of synergies also widens up!
 
             <div class="row mb-4">
-                <label id="pokemon-select-label" for="pokemon-select">Select up to 25 Pokémon:</label>
-                <input type="text" id="pokemon-search" class="form-control mb-2"placeholder="Search Pokémon...">
-                <select id="pokemon-select" multiple size="15" class="form-select"></select>
-                <button id="deselect-all-pokemon" class="btn btn-danger btn-sm mt-2" style="margin-bottom: 16px; padding: 8px;">
-                    Reset Selected Pokémon
+                <button id="open-pokemon-modal" class="btn btn-danger mb-3" style="margin-top: 8px;">
+                    Edit Co-Occurence Map
                 </button>
-                <div class="row mb-4">
-                    <select id="synergies-order">
-                        <option value="count">Order by Frequency</option>
-                        <option value="name">Order by Name</option>
-                        <option value="group_2">Order by Louvain Clusters(Communities)</option>
-                    </select>
+
+                <div id="pokemon-modal" class="row mb-4 pokemon-modal hidden">
+                    <div class="pokemon-modal-content">
+                        <label id="pokemon-select-label" for="pokemon-select">
+                            Select up to 25 Pokémon (0 / 25)
+                        </label>
+                        <input type="text" id="pokemon-search" class="form-control mb-2" placeholder="Search Pokémon...">
+                        <select id="pokemon-select" multiple size="15" class="form-select"></select>
+                        <button id="deselect-all-pokemon" class="btn btn-danger btn-sm mt-2">
+                            Reset Selected Pokémon
+                        </button>
+
+                        <div class="mb-2">
+                            <select id="synergies-order" class="form-select">
+                                <option value="count">Order by Frequency</option>
+                                <option value="name">Order by Name</option>
+                                <option value="group_2">Order by Louvain Clusters (Communities)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <button id="close-pokemon-modal" class="btn btn-secondary">Close</button>
+                        </div>
+
+                    </div>
                 </div>
                 <div class="row mb-4">
                     <div id="synergies-chart-area"></div>

@@ -29,8 +29,7 @@
 }
 
 #pokemon-select-label {
-  margin-top: 16px;
-  font-size: 24px;
+    font-size: 24px;
 }
 
 .pokemon-list {
@@ -57,4 +56,72 @@
 
 .form-select {
     border-radius: 8px;
+}
+
+#pokemon-select option:hover {
+    background-color: #e0e0e0; 
+}
+
+#pokemon-select {
+    cursor: pointer;
+}
+
+#pokemon-select option:checked {
+    background-color: #cfcfcf;
+}
+
+#item-pokemon-select option:hover {
+    background-color: #e0e0e0; 
+}
+
+#item-pokemon-select {
+    cursor: pointer;
+}
+
+#item-pokemon-select option:checked {
+    background-color: #cfcfcf;
+}
+
+.pokemon-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(4px);
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.pokemon-modal.hidden {
+    display: none;
+}
+
+.pokemon-modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; 
+    background: white;
+    padding: 16px;
+    border-radius: 8px;   
+    max-height: 80vh;
+    overflow-y: auto;
+    width: 92%;
+    max-width: 1320px;
+    text-align: center;
+}
+
+.pokemon-modal-content input,
+.pokemon-modal-content select,
+.pokemon-modal-content button, .synergies-order {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.pokemon-modal-content button {
+    padding: 8px;
 }
