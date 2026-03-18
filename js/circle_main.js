@@ -399,9 +399,14 @@ function renderCircleChart(circle_viz_filtered_data) {
 function registerFocusToggle() {
 
     d3.select("#circleThresholdFilter")
-        .on("click", () => {
-
+        .on("click", function() {
             hide_by_threshold = !hide_by_threshold;
+
+            if (hide_by_threshold) {
+                this.innerHTML = 'Filter in all \"meta\" Pokemon';
+            } else {
+                this.innerHTML = 'Filter out all \"meta\" Pokemon';
+            }
 
             renderCircleChart(getFilteredData());
         });
@@ -420,11 +425,15 @@ function buildSidePanel(data) {
     const square_size = 85;
     const padding = 10;
     const columns = Math.floor(panel_width / (square_size + padding));
+    const grid_width = columns * (square_size + padding);
     const rows = Math.ceil(top21.length / columns);
 
-    const side_panel_svg = d3.select("#circle-chart-side-panel")
+    const container = d3.select("#circle-chart-side-panel");
+    container.style("width", `${grid_width}px`);
+
+    const side_panel_svg = container
         .append("svg")
-        .attr("width", panel_width)
+        .attr("width", grid_width)
         .attr("height", rows * (square_size + padding) + 20);
 
     let groups = side_panel_svg.selectAll("g.sprite")
@@ -435,7 +444,7 @@ function buildSidePanel(data) {
         .attr("transform", (d, i) => {
             let col = i % columns;
             let row = Math.floor(i / columns);
-            return `translate(${col * (square_size + padding)},
+            return `translate(${col * (square_size + padding) + padding/2},
                               ${row * (square_size + padding) + 10})`;
         })
         .style("cursor", "pointer");

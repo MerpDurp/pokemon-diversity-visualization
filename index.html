@@ -23,27 +23,35 @@
     </nav>
     <div class="container mt-4 bg-body rounded p-4 shadow-lg">
         <div class="row mb-4 pokemon-font">
-            The Pokemon Video Game Championships (VGC) is an official competitive tournament circuit for the Pokemon
-            video games. Players create a party of 6 Pokemon that can participate in tournament battles, and for each 
-            battle the player chooses 4 of the 6 Pokemon to compete against another player's team of 4 in a double battle
-            format. 
+            <p>
+                The Pokemon Video Game Championships (VGC) is an official competitive tournament circuit for the Pokemon
+                video games. Players create a party of 6 Pokemon that can participate in tournament battles, and for each 
+                battle the player chooses 4 of the 6 Pokemon to compete against another player's team of 4 in a double battle
+                format. 
+            </p>
 
             <br><br>
 
-            With the ever-rising popularity of VGC, there is a constant stream of new players looking to participate, and
-            the first thing those players research is what Pokemon team compositions are used and win the most, referred to
-            as the "meta" team compositions of the tournament.
+            <p>
+                With the ever-rising popularity of VGC, there is a constant stream of new players looking to participate, and
+                the first thing those players research is what Pokemon team compositions are <strong style="color: #e6bf4b">used and win the most</strong>, 
+                referred to as the <strong style="color: #e6bf4b">"meta"</strong> team compositions of the tournament.
+            </p>
 
-            <br>
+            <br><br>
 
-            A simple way of visualizing that meta is to look at the distribution of win rate and usage across the
-            tournament scene:
+            <p>
+                A simple way of visualizing that meta is to look at the distribution of win rate and usage across the
+                tournament scene:
+            </p>
+
+            <br><br>
         </div>
         <div class="row mb-4">
             <!-- just to set the column in the same position as below-->
             <div class="col-3"></div> 
             <div class="col-9 ">
-                <span class="badge rounded-pill text-bg-light border border-dark shadow-sm pokemon-font-small d-inline-flex align-items-center gap-2 px-3 py-2 mb-2 ms-2" aria-label="Pokedex interaction hint">
+                <span class="badge rounded-pill text-bg-light border border-dark shadow-sm pokemon-font-small d-inline-flex align-items-center gap-2 px-3 py-2 mb-2 ms-2 tilt-shaking" aria-label="Pokedex interaction hint">
                     <img src="./img/pokeball_2.png" alt="" aria-hidden="true" width="25" height="25">
                     Click a pokemon to open the pokedex!
                 </span>
@@ -52,19 +60,25 @@
         </div>
         <br>
         <div class="row mb-4 pokemon-font">
-            We can see that a select few Pokemon seem to dominate the tournament, so it seems like those Pokemon are the only choice.
+            <br>
+            <p>
+                We can see that a select few Pokemon seem to <strong style="color: #e6bf4b">dominate</strong> the tournament while we even can't see the comparatively unused Pokemon
+                without zooming in, so it seems like those "meta" Pokemon are the only choice.
+            </p>
+            
             
             <br><br>
             
-            However, a new player will face a difference in experience playing against season competitors with the same team. So they
-            would try to research what other options they might have:
+            <p>
+                However, what if the new player wanted to find a team <i><strong style="color: #e6bf4b">outside</strong></i> of the "meta" 
+                to surprise or counterpick againt their opponents?
+            </p>
 
-            <br><br>
+            <br><br><br>
         </div>
 
         <div class="row mb-4">
             <div class="col col-3 mt-4">
-                <h5 class="text-center pokemon-font-small">Filter in/out Pokemon that appear/are used the most in tournaments</h5>
                 <br>
                 <div id="circle-chart-side-panel">
                     <button
@@ -72,13 +86,15 @@
                         class="btn btn-danger pokemon-font-small"
                         type="button"
                     >
-                        Filter by usage threshold
+                        Filter out all "meta" Pokemon
                     </button>
+                    <br><br>
+                    <p class="pokemon-font-small text-center mt-1 mb-0">Individual filters</p>
                 </div>
             </div>
             <div class="col col-9">
                 <div class="d-flex justify-content-center mb-2">
-                    <span class="badge rounded-pill text-bg-light border border-dark shadow-sm pokemon-font-small d-inline-flex align-items-center gap-2 px-3 py-2">
+                    <span class="badge rounded-pill text-bg-light border border-dark shadow-sm pokemon-font-small d-inline-flex align-items-center gap-2 px-3 py-2 tilt-shaking">
                         <img src="./img/pokeball_2.png" alt="" aria-hidden="true" width="25" height="25">
                         Click a pokemon to open the pokedex!
                     </span>
@@ -88,10 +104,14 @@
         </div>
 
         <div class="row mb-4 pokemon-font">
-            Then, because VGC is a double battle format tourament, a new player would have to consider the synergy between 
-            each of the pokemon they pick. If they pick the most used Pokemon their synergies will similarly be in that small
-            pool of most used Pokemon, but if they choose from the less frequently used, more diverse pool of Pokemon, 
-            the choice of synergies also widens up!
+            <p>
+                Then the new player would have to consider the <strong style="color: #e6bf4b">synergy</strong> between each of the pokemon they pick for their team. 
+
+                <br><br>
+
+                If they pick the most used Pokemon their synergies will similarly be in that small pool of most used Pokemon, 
+                but if they choose from the less frequently used, more <strong style="color: #e6bf4b">diverse</strong> pool of Pokemon, the choice of synergies also <strong style="color: #e6bf4b">widens up!</strong>
+            </p>
 
             <div class="row mb-4">
                 <label id="pokemon-select-label" for="pokemon-select">Select up to 25 Pokémon:</label>
@@ -112,11 +132,19 @@
                 </div>
             </div>
         </div>
+        <br>
         <div class="row mb-4 pokemon-font">
-            Finally, a new player will also need to choose items to give to each of the Pokemon in their team.
+            <p>
+                Finally, part of team-building is giving each of your Pokemon the right <strong style="color: #e6bf4b">items</strong>.
+            </p>
+            
             <br><br>
-            They could look at the synergies between items and Pokemon, as well as what items are the most used
-            overall, to plan for and counteract the Pokemon and item strategies they know their opponents will use!
+            <p>
+                They could look at the synergies between items and Pokemon, as well as what items are the most used
+                overall, to plan for and <strong style="color: #e6bf4b">counteract</strong> the Pokemon and item strategies they know their opponents will use!
+            </p>
+            
+            <br><br><br><br><br><br>
 
             <div class="row mb-4" style="margin-top: 16px;">
                 <div class="col-md-6">
@@ -182,17 +210,25 @@
 
             </div>
         </div>
+        <br><br>
         <div class="row mb-4 pokemon-font">
-            <br><br>
-            To a player new to VGC it may look like the team and item compositions that get wins are all the
-            same, and they might be worried that the difference in skill when facing an opponent with the same
-            strategies will guarantee their loss in the tournament. 
+
+            <p>
+                To a player new to VGC it may look like the team and item compositions that get wins are all the
+                same, and they might be worried that the difference in skill when facing an opponent with the same
+                strategies will guarantee their loss in the tournament. 
+            </p>
+            
             <br>
-            However, it is clear that if you go outside the norm and find a diverse, unique playstyle that is
-            just as capable of winning competitively, even a new player can take their seasoned opponents by 
-            surprise and claim victory.
+
+            <p>
+                However, it is clear that if you go <strong style="color: #e6bf4b">outside the norm</strong> and find a 
+                <strong style="color: #e6bf4b">diverse, unique playstyle</strong> that is just as capable of winning 
+                competitively, even a new player can take their seasoned opponents by surprise and <strong style="color: #e6bf4b">claim victory.</strong>
+            </p>
+            
         </div>
-        <br><br><br>
+        <br><br>
     </div>
 
 
