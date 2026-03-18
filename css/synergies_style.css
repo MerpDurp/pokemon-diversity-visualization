@@ -82,6 +82,18 @@
     background-color: #cfcfcf;
 }
 
+#item-select option:hover {
+    background-color: #e0e0e0; 
+}
+
+#item-select {
+    cursor: pointer;
+}
+
+#item-select option:checked {
+    background-color: #cfcfcf;
+}
+
 .pokemon-modal {
     position: fixed;
     top: 0;
@@ -124,4 +136,27 @@
 
 .pokemon-modal-content button {
     padding: 8px;
+}
+
+.dual-column {
+  display: flex;
+  gap: 16px;
+}
+
+.column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.column input,
+.column select,
+.column button {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.column label {
+  font-weight: 600;
 }

@@ -17,8 +17,8 @@ def clean(value: str | None) -> str:
 
 
 def compute_counts() -> tuple[dict[tuple[str, str], int], list[str], list[str]]:
-    counts: dict[tuple[str, str], int] = defaultdict(int)
-    pokemon_set: set[str] = set()
+    counts: dict[tuple[str, int, str], int] = defaultdict(int)
+    pokemon_set: dict[str, int] = {} 
     item_set: set[str] = set()
 
     with INPUT_PATH.open("r", newline="", encoding="utf-8") as f:
@@ -26,24 +26,25 @@ def compute_counts() -> tuple[dict[tuple[str, str], int], list[str], list[str]]:
         for row in reader:
             pokemon = clean(row.get("pokemon_name"))
             item = clean(row.get("item"))
+            pokemon_id = clean(row.get("pokemon_id"))
 
             if not pokemon or not item or item == "None":
                 continue
 
-            counts[(pokemon, item)] += 1
-            pokemon_set.add(pokemon)
+            counts[(pokemon, int(pokemon_id), item)] += 1
+            pokemon_set[pokemon] = int(pokemon_id)
             item_set.add(item)
 
-    return counts, sorted(pokemon_set), sorted(item_set)
+    return counts, sorted(pokemon_set.items()), sorted(item_set)
 
 
 def write_counts(counts: dict[tuple[str, str], int]) -> None:
     COUNTS_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with COUNTS_OUTPUT_PATH.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["pokemon_name", "item", "co_occurrence"])
-        for (pokemon, item), value in sorted(counts.items()):
-            writer.writerow([pokemon, item, value])
+        writer.writerow(["pokemon_name", "pokemon_id", "item", "co_occurrence"])
+        for (pokemon, pokemon_id, item), value in sorted(counts.items()):
+            writer.writerow([pokemon, pokemon_id, item, value])
 
 
 def write_matrix(
@@ -52,10 +53,10 @@ def write_matrix(
     MATRIX_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with MATRIX_OUTPUT_PATH.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["pokemon_name", *item_names])
-        for pokemon in pokemon_names:
-            row = [pokemon]
-            row.extend(counts.get((pokemon, item), 0) for item in item_names)
+        writer.writerow(["pokemon_name", "pokemon_id", *item_names])
+        for pokemon, pokemon_id in pokemon_names:
+            row = [pokemon, pokemon_id]
+            row.extend(counts.get((pokemon, pokemon_id, item), 0) for item in item_names)
             writer.writerow(row)
 
 

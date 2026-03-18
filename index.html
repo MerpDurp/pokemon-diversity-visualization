@@ -95,7 +95,7 @@
 
             <div class="row mb-4">
                 <button id="open-pokemon-modal" class="btn btn-danger mb-3" style="margin-top: 8px;">
-                    Edit Co-Occurence Map
+                    Edit Pokémon Synergies Map
                 </button>
 
                 <div id="pokemon-modal" class="row mb-4 pokemon-modal hidden">
@@ -134,32 +134,46 @@
             They could look at the synergies between items and Pokemon, as well as what items are the most used
             overall, to plan for and counteract the Pokemon and item strategies they know their opponents will use!
 
-            <div class="row mb-4" style="margin-top: 16px;">
-                <div class="col-md-6">
-                    <h5>Select up to 25 Pokémon</h5>
-                    <input id="item-pokemon-search" class="form-control mb-2" placeholder="Search Pokémon...">
-                    <select id="item-pokemon-select" multiple size="15" class="form-select"></select>
-                    <button id="deselect-all-item-pokemon" class="btn btn-danger btn-sm mt-2" style="margin-bottom: 16px;">
-                        Reset Selected Pokémon
-                    </button>
+        <button id="open-item-modal" class="btn btn-danger mb-3" style="margin-top: 16px;">
+            Edit Item-Pokémon Synergies Map
+        </button>
+        <div id="item-modal" class="pokemon-modal hidden">
+            <div class="pokemon-modal-content">
+                <div class="dual-column">
+                    <div class="column">
+                        <label id="item-pokemon-label" for="item-pokemon-select">
+                            Select up to 25 Pokémon (0/25)
+                        </label>
+                        <input id="item-pokemon-search" class="form-control" placeholder="Search Pokémon...">
+                        <select id="item-pokemon-select" multiple size="15" class="form-select"></select>
+                        <button id="deselect-all-item-pokemon" class="btn btn-danger">
+                            Reset Selected Pokémon
+                        </button>
+                    </div>
+                    <div class="column">
+                        <label id="item-label" for="item-select">
+                            Select up to 25 Items (0/25)
+                        </label>
+                        <input id="item-search" class="form-control" placeholder="Search Items...">
+                        <select id="item-select" multiple size="15" class="form-select"></select>
+                        <button id="deselect-all-items" class="btn btn-danger">
+                            Reset Selected Items
+                        </button>
+                    </div>
                 </div>
-                <div class="col-md-6">
-                    <h5>Select up to 25 Items</h5>
-                    <input id="item-search" class="form-control mb-2" placeholder="Search Items...">
-                    <select id="item-select" multiple size="15" class="form-select"></select>
-                    <button id="deselect-all-items" class="btn btn-danger btn-sm mt-2" style="margin-bottom: 16px;">
-                        Reset Selected Items
-                    </button>
-                </div>
-            </div>
-            <div class="row mb-4">
-                <div class="col-md-12">
+                <div>
                     <select id="matrix-order" class="form-select">
                         <option value="frequency">Order by Frequency</option>
                         <option value="name">Order by Name</option>
                     </select>
                 </div>
+
+                <button id="close-item-modal" class="btn btn-secondary">
+                    Close
+                </button>
             </div>
+            </div>
+
             <div class="row mb-4">
                 <div id="item-synergy-chart-area"></div>
             </div>
