@@ -1,3 +1,4 @@
+import {getLocalItemSpriteUrl, getLocalPokeSpriteUrl} from "./imageLoader.js";
 let margin = {top:200,right:50,bottom:10,left:250};
 let width = 1020;
 let height = 1020;
@@ -9,6 +10,7 @@ let userInteracted = false;
 let orders;
 const ITEM_SYNERGY_REORDER_DURATION_MS = 1000;
 const ITEM_SYNERGY_REORDER_STAGGER_MS = 12;
+const MAX_CELL_SIZE = 100;
 
 let svg = d3.select("#item-synergy-chart-area")
             .append("svg")
@@ -29,7 +31,7 @@ let tooltip = d3.select("body")
                 .style("opacity",0);
 
 d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
-    let items = data.columns.slice(1);
+    let items = data.columns.slice(2);
 
     data.forEach(d => {
         items.forEach(item => {
@@ -37,8 +39,10 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
         });
     });
 
-    // for building nodes
-    let pokemon = data.map(d => d.pokemon_name);
+    let pokemon = data.map(d => ({
+        name: d.pokemon_name,
+        id: +d.pokemon_id
+    }));
     let pokemonCounts = {};
     let itemCounts = {};
 
@@ -53,7 +57,7 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
         pokemonCounts[row.pokemon_name] = total;
     });
 
-    pokemon.sort((a,b) => pokemonCounts[b] - pokemonCounts[a]);
+    pokemon.sort((a,b) => pokemonCounts[b.name] - pokemonCounts[a.name]);
     items.sort((a,b) => itemCounts[b] - itemCounts[a]);
 
     // build up "default" matrix for user to see (before selection)
@@ -61,12 +65,14 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
     let defaultItems = items.slice(0,25);
 
     // pokemon selection list
-    populateSelect("#item-pokemon-select", pokemon);
+    console.log("pokemons", pokemon)
+    populatePokemonSelect("#item-pokemon-select", pokemon);
     setupSearch("#item-pokemon-search","#item-pokemon-select");
     d3.select("#item-pokemon-select").on("mousedown", multiSelect);
 
     // item selection list
-    populateSelect("#item-select",items);
+    console.log("items", items)
+    populateItemSelect("#item-select",items);
     setupSearch("#item-search","#item-select");
     d3.select("#item-select").on("mousedown", multiSelect);
 
@@ -80,29 +86,46 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
     deselectPokemonButton.on("click", function () {
         d3.select("#item-pokemon-select").selectAll("option").property("selected", false);
         updateMatrix(); 
+        updateItemPokemonCounter();
     });
 
     // reset item selection list
     const deselectItemsButton = d3.select("#deselect-all-items");
     deselectItemsButton.on("click", function () {
         d3.select("#item-select").selectAll("option").property("selected", false);
-        updateMatrix(); 
+        updateMatrix();
+        updateItemCounter();
+    });
+
+    const itemModal = d3.select("#item-modal");
+    d3.select("#open-item-modal").on("click", () => {
+        itemModal.classed("hidden", false);
+    });
+
+    d3.select("#close-item-modal").on("click", () => {
+        itemModal.classed("hidden", true);
+    });
+
+    d3.select("#item-modal").on("click", function(event) {
+        if (event.target === this) {
+            itemModal.classed("hidden", true);
+        }
     });
 
     updateMatrix();
 
     function updateMatrix() {
-        let selectedPokemon = getSelected("#item-pokemon-select");
+        let selectedPokemonNames = getSelected("#item-pokemon-select");
         let selectedItems = getSelected("#item-select");
 
         // pre-user clicking anything (matrix should show top 25 by freq)
         if (!userInteracted) {
-            selectedPokemon = defaultPokemon;
+            selectedPokemonNames = defaultPokemon.map(p => p.name);
             selectedItems = defaultItems;
         }
 
         // only pokemon OR items selected, not both
-        if (userInteracted && (selectedPokemon.length === 0 || selectedItems.length === 0)) {
+        if (userInteracted && (selectedPokemonNames.length === 0 || selectedItems.length === 0)) {
             svg.selectAll("*").remove();
             svg.append("text")
                 .attr("x",width/10 - margin.left + 150)
@@ -116,26 +139,39 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
         // sorting stuffs
         let orderType = d3.select("#matrix-order").property("value");
         if (orderType === "frequency") {
-            selectedPokemon.sort((a,b) => pokemonCounts[b] - pokemonCounts[a]);
+            selectedPokemonNames.sort((a,b) => pokemonCounts[b] - pokemonCounts[a]);
             selectedItems.sort((a,b) => itemCounts[b] - itemCounts[a]);
         }
 
         if (orderType === "name") {
-            selectedPokemon.sort(d3.ascending);
+            selectedPokemonNames.sort(d3.ascending);
             selectedItems.sort(d3.ascending);
         }
 
+        let selectedPokemon = selectedPokemonNames.map(name => pokemon.find(p => p.name === name));
+
         drawMatrix(selectedPokemon, selectedItems);
+        updateItemPokemonCounter();
+        updateItemCounter();
     }
 
     function drawMatrix(pokemonList,itemList) {
         svg.selectAll("*").remove(); // clear
+        const numCols = itemList.length;
+        const numRows = pokemonList.length;
+
+        const gridWidth = Math.min(width, numCols * MAX_CELL_SIZE);
+        const gridHeight = Math.min(height, numRows * MAX_CELL_SIZE);
+
+        x = d3.scaleBand().domain(d3.range(numCols)).range([0, gridWidth]);
+
+        y = d3.scaleBand().domain(d3.range(numRows)).range([0, gridHeight]);
 
         let matrix = [];
         pokemonList.forEach((p,i) => {
-            let row = data.find(d => d.pokemon_name===p);
+            let row = data.find(d => d.pokemon_name===p.name);
             matrix[i] = itemList.map((item,j) => {
-                return {pokemon:p, item:item, x:j, y:i, z:row[item]};
+                return {pokemon:p.name, pokemon_id:p.id, item:item, x:j, y:i, z:row[item]};
             });
         });
 
@@ -185,9 +221,28 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
                     d3.selectAll(".item-synergy-row-label").classed("active", (_, i) => i === d.y);
                     d3.selectAll(".item-synergy-col-label").classed("active", (_, i) => i === d.x);
 
-                    tooltip.style("opacity", 1).html(
-                        `<span>${d.pokemon}</span> + <span>${d.item}</span>
-                        <br>Pokémon Equipped with Item: ${d.z} times</br>`);
+                    tooltip.style("opacity", 1).html(`
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="text-align: center;">
+                                <img 
+                                    src="${getLocalPokeSpriteUrl(d.pokemon_id)}" 
+                                    width="50" height="50"
+                                />
+                                <div style="margin-top: 8px;">${d.pokemon}</div>
+                            </div>
+                            <div style="font-weight: bold;">+</div>
+                            <div style="text-align: center;">
+                                <img 
+                                    src="${getLocalItemSpriteUrl(d.item)}" 
+                                    width="50" height="50"
+                                />
+                                <div style="margin-top: 8px;">${d.item}</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 6px;">
+                            Pokémon Equipped with Item: ${d.z} times
+                        </div>
+                    `);
                 }).on("mousemove", (e) => {
                     tooltip.style("left",(e.pageX+10)+"px")
                             .style("top",(e.pageY+10)+"px");
@@ -206,7 +261,7 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
                 .attr("dy",".32em")
                 .attr("text-anchor","end")
                 .attr("class","item-synergy-row-label synergies-text")
-                .text(d => d);
+                .text(d => d.name);
 
         svg.selectAll(".item-synergy-col-label")
             .data(itemList)
@@ -295,17 +350,29 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
 
     }
 
-    function populateSelect(id,data) {
+    function populatePokemonSelect(id,data) {
         let select = d3.select(id);
 
         select.selectAll("option")
             .data(data)
             .enter()
             .append("option")
-            .attr("value",d => d)
-            .text(d => d);
+            .attr("value", d => d.name)
+            .text(d => d.name);
 
     }
+
+    function populateItemSelect(id,data) {
+        let select = d3.select(id);
+
+        select.selectAll("option")
+            .data(data)
+            .enter()
+            .append("option")
+            .attr("value", d => d)
+            .text(d => d);
+    }
+
 
     function getSelected(id) {
         return Array.from(document.querySelector(id).selectedOptions).map(o => o.value);
@@ -355,6 +422,17 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
                 select.scrollTop = scrollTop;
             }, 0);
         }
-
-    }
+        updateItemPokemonCounter();
+        updateItemCounter();
+    }   
 });
+
+function updateItemPokemonCounter() {
+    const selected = document.querySelectorAll("#item-pokemon-select option:checked").length;
+    d3.select("#item-pokemon-label").text(`Select up to 25 Pokémon (${selected}/25)`)
+}
+
+function updateItemCounter() {
+    const selected = document.querySelectorAll("#item-select option:checked").length;
+    d3.select("#item-label").text(`Select up to 25 Items (${selected}/25)`)
+}

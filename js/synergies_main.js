@@ -1,3 +1,4 @@
+import { getLocalPokeSpriteUrl } from "./imageLoader.js";
 let margin = {top: 200, right: 0, bottom: 10, left: 250};
 let width = 1020;
 let height = 1020;
@@ -5,6 +6,7 @@ let x = d3.scaleBand().range([0, width]);
 let opacity = d3.scaleLinear().domain([0, 4]).clamp(true);
 const SYNERGY_REORDER_DURATION_MS = 850;
 const SYNERGY_REORDER_STAGGER_MS = 12;
+const MAX_CELL_SIZE = 100;
 let svg = d3.select("#synergies-chart-area")
             .append("svg")
                 .attr("width", width + margin.left + margin.right)
@@ -69,6 +71,7 @@ function draw_synergies(data) {
         // this forces the list to not move to the top
         setTimeout(() => {
             updateMatrix(selected);
+            updateSelectedPokemonCounter();
             dropdown.scrollTop = scrollPos;
         }, 0);
 
@@ -131,6 +134,8 @@ function draw_synergies(data) {
             }));
 
         let n = nodes.length;
+        const gridSize = Math.min(width, n * MAX_CELL_SIZE);
+        x = d3.scaleBand().domain(d3.range(n)).range([0, gridSize]);
 
         // initialize matrix with nodes
         nodes.forEach((node, i) => {
@@ -174,7 +179,7 @@ function draw_synergies(data) {
 
         svg.append("rect")
             .attr("height", height)
-            .attr("width", width)
+            .attr("width", gridSize)
             .attr("class", "synergies-background");
         
         let synergyCol = svg.selectAll(".synergy-column")
@@ -241,8 +246,22 @@ function draw_synergies(data) {
 
                     if (p.x !== p.y) {
                         synergyTooltip.style("opacity", 1)
-                            .html(`<span>${nodes[p.y].name}</span> + <span>${nodes[p.x].name}</span><br>
-                                Teams Appearances Together: ${p.z} times`);
+                            .html(`
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <div style="text-align: center;">
+                                        <img src="${getLocalPokeSpriteUrl(nodes[p.y].id)}" width="50" height="50"/>
+                                        <div style="margin-top: 4px;">${nodes[p.y].name}</div>
+                                    </div>
+                                    <div style="font-weight: bold;">+</div>
+                                    <div style="text-align: center;">
+                                        <img src="${getLocalPokeSpriteUrl(nodes[p.x].id)}" width="50" height="50"/>
+                                        <div style="margin-top: 4px;">${nodes[p.x].name}</div>
+                                    </div>
+                                </div>
+                                <div style="margin-top: 4px;">
+                                    Teams Appearances Together: ${p.z} times
+                                </div>
+                            `);
                     }
                 })
                 .on("mousemove", (e) => {
@@ -267,6 +286,7 @@ function draw_synergies(data) {
             select.selectAll("option").property("selected", false);
 
             updateMatrix([]); 
+            updateSelectedPokemonCounter();
         });
 
         let legendWidth = margin.left - 50;
@@ -314,7 +334,27 @@ function draw_synergies(data) {
                     return colour(d.z);
                 })
         }
+
+        const modal = d3.select("#pokemon-modal");
+        d3.select("#open-pokemon-modal").on("click", () => {
+            modal.classed("hidden", false);
+        });
+
+        d3.select("#close-pokemon-modal").on("click", () => {
+            modal.classed("hidden", true);
+        });
+
+        d3.select("#pokemon-modal").on("click", function(event) {
+            if (event.target === this) {
+                modal.classed("hidden", true);
+            }
+        });
     }
     updateMatrix([], true);
+    updateSelectedPokemonCounter();
 }
         
+function updateSelectedPokemonCounter() {
+    const selected = Array.from(document.querySelectorAll("#pokemon-select option:checked"));
+    d3.select("#pokemon-select-label").text(`Select up to 25 Pokémon (${selected.length}/25)`);
+}
