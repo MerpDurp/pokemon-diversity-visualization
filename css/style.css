@@ -22,6 +22,10 @@
     background-color: var(--vgc-yellow) !important;
 }
 
+.bg-red {
+    background-color: var(--vgc-red) !important;
+}
+
 #circle-chart-side-panel button {
     width: 100%;
 }
@@ -128,6 +132,7 @@ body::before {
 #navbar-title {
     font-size: 2rem;
     font-weight: 700;
+    color: white;
 }
 
 #pokedex-header-icon {
