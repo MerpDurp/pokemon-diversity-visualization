@@ -64,6 +64,9 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
     let defaultPokemon = pokemon.slice(0,25);
     let defaultItems = items.slice(0,25);
 
+    let previousPokemonSelection = [];
+    let previousItemSelection = [];
+
     // pokemon selection list
     console.log("pokemons", pokemon)
     populatePokemonSelect("#item-pokemon-select", pokemon);
@@ -85,7 +88,9 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
     const deselectPokemonButton = d3.select("#deselect-all-item-pokemon");
     deselectPokemonButton.on("click", function () {
         d3.select("#item-pokemon-select").selectAll("option").property("selected", false);
-        updateMatrix(); 
+        previousPokemonSelection = [];
+        updatePokemonPreview("#item-pokemon-select", pokemon);
+        updateMatrix();
         updateItemPokemonCounter();
     });
 
@@ -375,9 +380,64 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
             .text(d => d);
     }
 
-
     function getSelected(id) {
         return Array.from(document.querySelector(id).selectedOptions).map(o => o.value);
+    }
+
+    function updatePokemonPreview(id, data) {
+        let selectedOptions = getSelected(id);
+        let preview = d3.select("#item-select-pokemon-preview");
+
+        if (selectedOptions.length === 0) {
+            preview.html("<p style='margin:0;'>No Pokémon selected</p>");
+            return;
+        }
+
+        // find the newly selected
+        let newlySelected = selectedOptions.find(p => !previousPokemonSelection.includes(p));
+        let pokemonToDisplay = newlySelected || selectedOptions[selectedOptions.length - 1];
+        
+        // update previous
+        previousPokemonSelection = [...selectedOptions];
+
+        const d = data.find(p => p.name === pokemonToDisplay);
+
+        //console.log("Selected Pokémon:", d, d.id, getLocalPokeSpriteUrl(d.id), d.name);
+
+        preview.html(`
+            <img src="${getLocalPokeSpriteUrl(d.id)}" width="60" height="60"/>
+            <div>
+                <strong>${d.name}</strong>
+            </div>
+        `);
+    }
+
+    function updateItemPreview(id, data) {
+        let selectedOptions = getSelected(id);
+        let preview = d3.select("#item-select-item-preview");
+
+        if (selectedOptions.length === 0) {
+            preview.html("<p style='margin:0;'>No Items selected</p>");
+            return;
+        }
+
+        // find the newly selected item 
+        let newlySelected = selectedOptions.find(p => !previousItemSelection.includes(p));
+        let itemToDisplay = newlySelected || selectedOptions[selectedOptions.length - 1];
+        
+        // update previous
+        previousItemSelection = [...selectedOptions];
+
+        const d = data.find(p => p === itemToDisplay);
+
+        console.log("Selected Item:", d);
+
+        preview.html(`
+            <img src="${getLocalItemSpriteUrl(d)}" width="60" height="60" onerror="this.style.display='none'"/>
+            <div>
+                <strong>${d}</strong>
+            </div>
+        `);
     }
 
     function setupSearch(inputId,selectId){
@@ -426,6 +486,8 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
         }
         updateItemPokemonCounter();
         updateItemCounter();
+        updatePokemonPreview("#item-pokemon-select", pokemon);
+        updateItemPreview("#item-select", items)
     }   
 });
 

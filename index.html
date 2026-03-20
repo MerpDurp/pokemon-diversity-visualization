@@ -127,7 +127,10 @@
                         </label>
                         <input type="text" id="pokemon-search" class="form-control mb-2" placeholder="Search Pokémon...">
                         <select id="pokemon-select" multiple size="15" class="form-select"></select>
-                        <button id="deselect-all-pokemon" class="btn btn-main btn-sm mt-2">
+                        <div id="pokemon-select-pokemon-preview" class="preview-panel">
+                            <p style="margin:0;">No Pokémon selected</p>
+                        </div>
+                        <button id="deselect-all-pokemon" class="btn btn-danger btn-sm mt-2">
                             Reset Selected Pokémon
                         </button>
 
@@ -205,6 +208,9 @@
                         </label>
                         <input id="item-pokemon-search" class="form-control" placeholder="Search Pokémon...">
                         <select id="item-pokemon-select" multiple size="15" class="form-select"></select>
+                        <div id="item-select-pokemon-preview" class="preview-panel">
+                            <p style="margin:0;">No Pokémon selected</p>
+                        </div>
                         <button id="deselect-all-item-pokemon" class="btn btn-danger">
                             Reset Selected Pokémon
                         </button>
@@ -215,6 +221,9 @@
                         </label>
                         <input id="item-search" class="form-control" placeholder="Search Items...">
                         <select id="item-select" multiple size="15" class="form-select"></select>
+                        <div id="item-select-item-preview" class="preview-panel">
+                            <p style="margin:0;">No Items selected</p>
+                        </div>
                         <button id="deselect-all-items" class="btn btn-danger">
                             Reset Selected Items
                         </button>
@@ -231,11 +240,10 @@
                     Close
                 </button>
             </div>
-            </div>
+        </div>
 
-            <div class="row mb-4">
-                <div id="item-synergy-chart-area"></div>
-            </div>
+        <div class="row mb-4">
+            <div id="item-synergy-chart-area"></div>
         </div>
 
 
