@@ -6,7 +6,7 @@ body {
 #bag-viz-bag-layout {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    grid-template-rows: 40vh 15vh;
+    grid-template-rows: 40vh 10vh;
     gap: 15px;
     width: 100%;
     height: 100%;   
@@ -45,14 +45,6 @@ body {
     overflow-y: auto;
 }
 
-#bag-viz-tournament-controls {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-}
-
 .bag-viz-arrow-row {
     display: flex;
     gap: 20px;
@@ -71,11 +63,6 @@ body {
     background: #eee;
 }
 
-.bag-viz-tournament-name {
-    font-size: 15px;
-    font-weight: bold;
-    text-align: center;
-}
 
 #bag-viz-description-text {
     font-size: 12px;
@@ -83,6 +70,7 @@ body {
     overflow: hidden;
     text-overflow: ellipsis;
     font-family: 'Press Start 2P', cursive;
+    padding: 16px;
 }
 
 .bag-viz-item-row {
@@ -161,4 +149,24 @@ body {
 
 .bag-shake {
     animation: bag-shake 0.5s ease;
+}
+
+#bag-viz-item-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#bag-viz-item-name {
+    margin-top: 8px;
+    text-align: center;
+}
+.bag-viz-item-display-sprite {
+    width: 80px; 
+    height: 80px;
+    background-color: #d0d0d0;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
 }
