@@ -146,17 +146,19 @@ function renderWinrateViz() {
         .attr("stroke-dasharray", "5,5");
 
     //vertical line for average usage
+    let avgX = x(avgAppearances);
+
     winrate_viz_svg.append("line")
-        .attr("x1", x(avgAppearances))
-        .attr("x2", x(avgAppearances))
+        .attr("x1", avgX)
+        .attr("x2", avgX)
         .attr("y1", 0)
         .attr("y2", WINRATE_VIZ_HEIGHT + 10)
         .attr("stroke", "#999")
-        .attr("stroke-width", 2)
+        .attr("stroke-width", 3)
         .attr("stroke-dasharray", "5,5");
     
     winrate_viz_svg.append("text")
-        .attr("x", x(avgAppearances))
+        .attr("x", avgX)
         .attr("y", WINRATE_VIZ_HEIGHT + 20)
         .attr("fill", "black")
         .attr("text-anchor", "middle")
@@ -164,13 +166,33 @@ function renderWinrateViz() {
         .style("font-weight", "bold")
         .text(`${avgAppearances.toFixed(0)}`);
 
-    winrate_viz_svg.append("text")
-        .attr("transform", "translate(" + (x(avgAppearances) + 14) + "," + (WINRATE_VIZ_HEIGHT * 0.10) + ") rotate(-90)")
+    const avgLabel = winrate_viz_svg.append("g")
+        .attr("transform", `translate(${avgX}, -20)`);
+
+    const avgLabelText = avgLabel.append("text")
         .attr("fill", "black")
         .attr("text-anchor", "middle")
-        .style("font-size", "11px")
-        .style("font-weight", "bold")
-        .text("Average Appearances");
+        .style("font-size", "9px")
+        .text("Avg. Appearances")
+        .attr("class", "pokemon-font");
+
+    const bbox = avgLabelText.node().getBBox();
+
+    avgLabel.insert("rect", "text")
+        .attr("x", bbox.x - 5)
+        .attr("y", bbox.y - 5)
+        .attr("width", bbox.width + 2 * 5)
+        .attr("height", bbox.height + 2 * 5)
+        .attr("rx", 5)
+        .attr("ry", 5)
+        .style("fill", "#dedede")
+        .style("stroke-width", 3)
+        .style("stroke", "#999");
+
+    avgLabel.append("path")
+        .attr("d", "M -10 1 L 0 15 L 10 1 Z")
+        .style("fill", "#999")
+        .attr("transform", "translate(0, 5)");
 
 
     // Section for the legend of the winrate viz
