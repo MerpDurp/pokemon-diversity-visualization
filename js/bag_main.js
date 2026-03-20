@@ -1,5 +1,7 @@
 import {getLocalItemSpriteUrl, normalizeNameToAsset} from "./imageLoader.js";
 
+const DEFAULT_ITEM_SPRITE = "./img/missing_img.png";
+
 let itemDescriptions = d3.json("processed_data/item_descriptions.json");
 console.log(itemDescriptions);
 
@@ -57,10 +59,7 @@ function drawItemList(items) {
             d3.select("#bag-viz-description-text")
                 .text(`${d.item}: ${itemDescriptions[normalizedItemName] || "Description not available."}`);
 
-            d3.select("#bag-viz-item-sprite")
-                .style("background-image", `url('./${getLocalItemSpriteUrl(d.item)}')`)
-                .style("background-size", "cover")
-                .style("background-position", "center");
+            setBagItemSprite(d.item);
         });
 
     rows.append("div")
@@ -81,4 +80,24 @@ function shakeBag() {
     bag.classed("bag-shake", false); 
     void bag.node().offsetWidth;     
     bag.classed("bag-shake", true);  
+}
+
+function setBagItemSprite(itemName) {
+    const sprite = d3.select("#bag-viz-item-sprite");
+    const spriteUrl = `./${getLocalItemSpriteUrl(itemName)}`;
+    const loader = new Image();
+
+    loader.onload = () => {
+        sprite.style("background-image", `url('${spriteUrl}')`)
+            .style("background-size", "cover")
+            .style("background-position", "center");
+    };
+
+    loader.onerror = () => {
+        sprite.style("background-image", `url('${DEFAULT_ITEM_SPRITE}')`)
+            .style("background-size", "cover")
+            .style("background-position", "center");
+    };
+
+    loader.src = spriteUrl;
 }
