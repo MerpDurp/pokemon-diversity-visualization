@@ -10,6 +10,7 @@ body {
     gap: 15px;
     width: 100%;
     height: 100%;   
+    margin-bottom: 64px;
 }
 
 .bag-viz-panel {
