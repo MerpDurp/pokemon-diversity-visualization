@@ -77,16 +77,18 @@ function renderWinrateViz() {
         .attr("fill", "black")
         .attr("text-anchor", "middle")
         .style("font-size", "14px")
-        .text("Appearances");
+        .text("Appearances")
+        .attr("class", "pokemon-font");
 
     yAxis.append("text")
         .attr("transform", "rotate(-90)")
         .attr("x", -WINRATE_VIZ_HEIGHT / 2)
-        .attr("y", -40)
+        .attr("y", -30)
         .attr("fill", "black")
         .attr("text-anchor", "middle")
         .style("font-size", "14px")
-        .text("Win rate");
+        .text("Win rate")
+        .attr("class", "pokemon-font");
 
    //background labels
    // META STAPLES
@@ -371,6 +373,21 @@ function renderWinrateChart(winrate_viz_data, x, y) {
       const point = event.currentTarget;
        point.__originalNextSibling = point.nextSibling;
        d3.select(point).raise();
+       d3.select(point)
+       .select("circle")
+       .transition()
+       .duration(200)
+       .attr("r", d => d.r*0.65)
+       .style("stroke", "black")
+       .style("stroke-width", d => d.r * 0.08 + "px");
+
+       d3.select(point).select("image")
+        .transition()
+        .duration(200)
+        .attr("x", d=>-d.r * 0.65)
+        .attr("y", d=>-d.r * 0.65)
+        .attr("width", d=>d.r * 1.25)
+        .attr("height", d=>d.r * 1.25);
     })
     .on("mousemove", (event) => {
       winrate_viz_tooltip
@@ -387,6 +404,22 @@ function renderWinrateChart(winrate_viz_data, x, y) {
       } else {
         point.parentNode.appendChild(point);
       }
+        d3.select(point)
+        .select("circle")
+        .transition()
+        .duration(200)
+        .attr("r", d => d.r * 0.5)
+        .style("stroke", "white")
+        .style("stroke-width", "1px");
+
+        d3.select(point)
+        .select("image")
+        .transition()
+        .duration(200)
+        .attr("x", d => -d.r * 0.5)
+        .attr("y", d => -d.r * 0.5)
+        .attr("width", d => d.r * 0.95)
+        .attr("height", d => d.r * 0.95);
     });
 }
 
