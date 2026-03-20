@@ -16,9 +16,9 @@
 </head>
 
 <body>
-    <nav class="navbar bg-body-tertiary shadow-lg">
+    <nav class="navbar bg-red shadow-lg">
         <div class="container-fluid justify-content-center">
-            <span class="navbar-brand mb-0 pokemon-font" id="navbar-title">Pokemon VCG Visualization</span>
+            <span class="navbar-brand mb-0 pokemon-font" id="navbar-title">Pokemon VGC Visualization</span>
         </div>
     </nav>
     <div class="container mt-4 bg-body rounded p-4 shadow-lg">
@@ -34,8 +34,8 @@
 
             <p>
                 With the ever-rising popularity of VGC, there is a constant stream of new players looking to participate, and
-                the first thing those players research is what Pokemon team compositions are <strong style="color: #e6bf4b">used and win the most</strong>, 
-                referred to as the <strong style="color: #e6bf4b">"meta"</strong> team compositions of the tournament.
+                the first thing those players research is what Pokemon team compositions are <strong style="color: var(--vgc-yellow)">used and win the most</strong>, 
+                referred to as the <strong style="color: var(--vgc-yellow)">"meta"</strong> team compositions of the tournament.
             </p>
 
             <br><br>
@@ -62,7 +62,7 @@
         <div class="row mb-4 pokemon-font">
             <br>
             <p>
-                We can see that a select few Pokemon seem to <strong style="color: #e6bf4b">dominate</strong> the tournament while we even can't see the comparatively unused Pokemon
+                We can see that a select few Pokemon seem to <strong style="color: var(--vgc-yellow)">dominate</strong> the tournament while we even can't see the comparatively unused Pokemon
                 without zooming in, so it seems like those "meta" Pokemon are the only choice.
             </p>
             
@@ -70,7 +70,7 @@
             <br><br>
             
             <p>
-                However, what if the new player wanted to find a team <i><strong style="color: #e6bf4b">outside</strong></i> of the "meta" 
+                However, what if the new player wanted to find a team <i><strong style="color: var(--vgc-yellow)">outside</strong></i> of the "meta" 
                 to surprise or counterpick againt their opponents?
             </p>
 
@@ -83,7 +83,7 @@
                 <div id="circle-chart-side-panel">
                     <button
                         id="circleThresholdFilter"
-                        class="btn btn-danger pokemon-font-small"
+                        class="btn btn-main pokemon-font-small"
                         type="button"
                     >
                         Filter out all "meta" Pokemon
@@ -105,18 +105,18 @@
         <br>
         <div class="row mb-4 pokemon-font">
             <p>
-                Then the new player would have to consider the <strong style="color: #e6bf4b">synergy</strong> between each of the pokemon they pick for their team. 
+                Then the new player would have to consider the <strong style="color: var(--vgc-yellow)">synergy</strong> between each of the pokemon they pick for their team. 
 
                 <br><br>
 
                 If they pick the most used Pokemon their synergies will similarly be in that small pool of most used Pokemon, 
-                but if they choose from the less frequently used, more <strong style="color: #e6bf4b">diverse</strong> pool of Pokemon, the choice of synergies also <strong style="color: #e6bf4b">widens up!</strong>
+                but if they choose from the less frequently used, more <strong style="color: var(--vgc-yellow)">diverse</strong> pool of Pokemon, the choice of synergies also <strong style="color: var(--vgc-yellow)">widens up!</strong>
             </p>
 
             <br><br><br><br><br><br><br><br>
 
             <div class="row mb-4">
-                <button id="open-pokemon-modal" class="btn btn-danger mb-3" style="margin-top: 8px;">
+                <button id="open-pokemon-modal" class="btn btn-main mb-3" style="margin-top: 8px;">
                     Edit Pokémon Synergies Map
                 </button>
 
@@ -156,16 +156,45 @@
         <br>
         <div class="row mb-4 pokemon-font">
             <p>
-                Finally, part of team-building is giving each of your Pokemon the right <strong style="color: #e6bf4b">items</strong>.
+                Finally, part of team-building is giving each of your Pokemon the right <strong style="color: var(--vgc-yellow)">items</strong>.
             </p>
             
             <br><br>
             <p>
                 They could look at the synergies between items and Pokemon, as well as what items are the most used
-                overall, to plan for and <strong style="color: #e6bf4b">counteract</strong> the Pokemon and item strategies they know their opponents will use!
+                overall, to plan for and <strong style="color: var(--vgc-yellow)">counteract</strong> the Pokemon and item strategies they know their opponents will use!
             </p>
             
             <br><br><br><br><br><br>
+
+        <div class="row mb-4">
+            <div id="bag-viz-bag-layout">
+
+                <!-- Top left Bag bag-viz-panel -->
+                <div id="bag-viz-bag-icon" class="bag-viz-panel">
+                    <img src="./img/bag.png" id="bag-viz-bag-image" alt="Bag">
+                </div>
+
+                <!-- Top right Item List -->
+                <div id="bag-viz-item-list" class="bag-viz-panel pokemon-font-small">
+                    <div id="bag-viz-chart-area"></div>
+                </div>
+
+                <!-- Bottom left: Description -->
+                <div id="bag-viz-item-description" class="bag-viz-panel">
+                    <div id="bag-viz-description-text" class="pokemon-font-small">
+                        Select an item to see its description.
+                    </div>
+                </div>
+
+                <!-- Bottom right item sprite and name -->
+                <div id="bag-viz-item-display" class="bag-viz-panel">
+                    <div class="bag-viz-item-display-sprite" id="bag-viz-item-sprite"></div>
+                    <div id="bag-viz-item-name" class="pokemon-font-small"></div>
+                </div>
+
+            </div>
+        </div>
 
         <button id="open-item-modal" class="btn btn-danger mb-3" style="margin-top: 16px;">
             Edit Item-Pokémon Synergies Map
@@ -218,38 +247,6 @@
         </div>
 
 
-        <div class="row mb-4">
-            <div id="bag-viz-bag-layout">
-
-                <!-- Top left Bag bag-viz-panel -->
-                <div id="bag-viz-bag-icon" class="bag-viz-panel">
-                    <img src="./img/bag.png" id="bag-viz-bag-image" alt="Bag">
-                </div>
-
-                <!-- Top right Item List -->
-                <div id="bag-viz-item-list" class="bag-viz-panel pokemon-font-small">
-                    <div id="bag-viz-chart-area"></div>
-                </div>
-
-                <!-- Bottom left arrows + tournament name -->
-                <div id="bag-viz-tournament-controls" class="bag-viz-panel">
-                    <div class="bag-viz-arrow-row">
-                        <button id="prev-btn" class="bag-viz-arrow-btn">←</button>
-                        <button id="next-btn" class="bag-viz-arrow-btn">→</button>
-                    </div>
-                    <div id="tournament-title" class="bag-viz-tournament-name pokemon-font-small"></div>
-                </div>
-
-                <!-- Bottom right item description -->
-                <div id="bag-viz-item-description" class="bag-viz-panel">
-                    <div class="bag-viz-item-description-sprite" id="bag-viz-item-sprite"></div>
-                    <div id="bag-viz-description-text">
-                        Select an item to see its description.
-                    </div>
-                </div>
-
-            </div>
-        </div>
         <br><br>
         <div class="row mb-4 pokemon-font">
 
@@ -262,9 +259,9 @@
             <br>
 
             <p>
-                However, it is clear that if you go <strong style="color: #e6bf4b">outside the norm</strong> and find a 
-                <strong style="color: #e6bf4b">diverse, unique playstyle</strong> that is just as capable of winning 
-                competitively, even a new player can take their seasoned opponents by surprise and <strong style="color: #e6bf4b">claim victory.</strong>
+                However, it is clear that if you go <strong style="color: var(--vgc-yellow)">outside the norm</strong> and find a 
+                <strong style="color: var(--vgc-yellow)">diverse, unique playstyle</strong> that is just as capable of winning 
+                competitively, even a new player can take their seasoned opponents by surprise and <strong style="color: var(--vgc-yellow)">claim victory!</strong>
             </p>
             
         </div>
@@ -275,7 +272,7 @@
     <div class="offcanvas offcanvas-end border-0 shadow-lg" tabindex="-1" id="pokedexOffcanvas"
         aria-labelledby="pokedexOffcanvasLabel">
 
-        <div class="offcanvas-header bg-warning text-dark border-bottom-0">
+        <div class="offcanvas-header bg-yellow text-dark border-bottom-0">
             <h5 class="offcanvas-title fw-bold" id="pokedexOffcanvasLabel">
                 <span class="me-1">
                     <img src="./img/pokeball_2.png" alt="pokeball" id="pokedex-header-icon">
@@ -288,7 +285,6 @@
 
         <div class="offcanvas-body p-4">
 
-            <!-- Row 1: identity header -->
             <div class="mb-3">
                 <div class="d-flex align-items-baseline gap-2 mb-1">
                     <h2 id="pokemonName" class="fw-bolder mb-0">Pokémon Name</h2>
@@ -305,7 +301,6 @@
                 </div>
             </div>
 
-            <!-- Row 2: image + description -->
             <div class="d-flex gap-3 mb-4">
                 <div id="pokemonImageBox" class="flex-shrink-0 bg-white rounded-4 shadow d-flex justify-content-center align-items-center">
                     <img src="" id="pokemonImage" alt="Pokemon" class="img-fluid">
@@ -326,11 +321,11 @@
                 </div>
             </div>
 
-            <div class="card border-0 shadow rounded-4 mb-4 bg-white">
+            <div class="card border-0 shadow rounded-4 mb-3 bg-white">
                 <div class="card-body">
-                    <h6 class="card-title fw-bold text-secondary mb-3">Competitive Profile</h6>
+                    <h6 class="card-title fw-bold text-secondary mb-4">Competitive Profile</h6>
 
-                    <div class="mb-3">
+                    <div class="mb-4">
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <span class="d-block text-muted small fw-bold text-uppercase">Tournament Record</span>
                             <span id="pokemonWinrate" class="fw-bold small text-muted">--%</span>

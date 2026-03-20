@@ -232,6 +232,7 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
                                 <img 
                                     src="${getLocalPokeSpriteUrl(d.pokemon_id)}" 
                                     width="50" height="50"
+                                    onerror="this.onerror=null;this.src='./img/missing_img.png';"
                                 />
                                 <div style="margin-top: 8px;">${d.pokemon}</div>
                             </div>
@@ -240,6 +241,7 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
                                 <img 
                                     src="${getLocalItemSpriteUrl(d.item)}" 
                                     width="50" height="50"
+                                    onerror="this.onerror=null;this.src='./img/missing_img.png';"
                                 />
                                 <div style="margin-top: 8px;">${d.item}</div>
                             </div>
