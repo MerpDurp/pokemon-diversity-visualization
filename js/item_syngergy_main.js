@@ -433,7 +433,7 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
         console.log("Selected Item:", d);
 
         preview.html(`
-            <img src="${getLocalItemSpriteUrl(d)}" width="60" height="60"/>
+            <img src="${getLocalItemSpriteUrl(d)}" width="60" height="60" onerror="this.style.display='none'"/>
             <div>
                 <strong>${d}</strong>
             </div>
