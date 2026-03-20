@@ -2,7 +2,7 @@ import { GLOBAL_POKEMON_DATA, MIN_APPEARANCES } from "./circle_main.js";
 import {getLocalPokeSpriteUrl} from "./imageLoader.js";
 
 // set the dimensions and margins of the graph
-const MARGIN = 50
+const MARGIN = 60
 const WINRATE_VIZ_WIDTH = 1000;
 const WINRATE_VIZ_HEIGHT = 500;
 const WINRATE_VIZ_LEGEND_WIDTH = 200;
@@ -60,14 +60,14 @@ function renderWinrateViz() {
     const xAxis = winrate_viz_svg.append("g")
         .attr("class", "winrate-axis")
         .attr("transform", "translate(0," + WINRATE_VIZ_HEIGHT + ")")
-        .call(d3.axisBottom(x).ticks(6))
-        .call(g => g.selectAll("text").style("fill", "black"))
+        .call(d3.axisBottom(x).ticks(10))
+        .call(g => g.selectAll("text").style("fill", "black").style("font-size", "12px"))
         .call(g => g.selectAll("line").style("stroke", "black"));
 
     const yAxis = winrate_viz_svg.append("g")
         .attr("class", "winrate-axis")
-        .call(d3.axisLeft(y).ticks(10))
-        .call(g => g.selectAll("text").style("fill", "black"))
+        .call(d3.axisLeft(y).ticks(10, ".0%"))
+        .call(g => g.selectAll("text").style("fill", "black").style("font-size", "12px"))
         .call(g => g.selectAll("line").style("stroke", "black"));
 
     // add axis labels
@@ -83,7 +83,7 @@ function renderWinrateViz() {
     yAxis.append("text")
         .attr("transform", "rotate(-90)")
         .attr("x", -WINRATE_VIZ_HEIGHT / 2)
-        .attr("y", -30)
+        .attr("y", -40)
         .attr("fill", "black")
         .attr("text-anchor", "middle")
         .style("font-size", "14px")
@@ -160,15 +160,17 @@ function renderWinrateViz() {
         .attr("y", WINRATE_VIZ_HEIGHT + 20)
         .attr("fill", "black")
         .attr("text-anchor", "middle")
-        .style("font-size", "9px")
+        .style("font-size", "14px")
+        .style("font-weight", "bold")
         .text(`${avgAppearances.toFixed(0)}`);
 
     winrate_viz_svg.append("text")
         .attr("x", x(avgAppearances))
-        .attr("y", -10)
+        .attr("y", WINRATE_VIZ_HEIGHT + 35)
         .attr("fill", "black")
         .attr("text-anchor", "middle")
-        .style("font-size", "9px")
+        .style("font-size", "11px")
+        .style("font-weight", "bold")
         .text("Average Appearances");
 
 
