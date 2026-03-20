@@ -1,5 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
+:root {
+    --vgc-red: #dc3545;
+    --vgc-yellow: #e6bf4b;
+}
+
+.btn-main {
+    --bs-btn-bg: var(--vgc-red);
+    --bs-btn-border-color: var(--vgc-red);
+    --bs-btn-hover-bg: #bb2d3b;
+    --bs-btn-hover-border-color: #b02a37;
+    --bs-btn-active-bg: #b02a37;
+    --bs-btn-active-border-color: #a52834;
+    --bs-btn-active-color: white;
+    --bs-btn-hover-color: white;
+    color: white;
+}
+
+
+.bg-yellow {
+    background-color: var(--vgc-yellow) !important;
+}
+
 #circle-chart-side-panel button {
     width: 100%;
 }
@@ -48,6 +70,47 @@ body::before {
     border-bottom-left-radius: 1.5rem; 
     background-color: #f8f9fa; 
     width: 500px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+#pokedexOffcanvas,
+#pokedexOffcanvas * {
+    font-family: 'Press Start 2P', cursive;
+}
+
+/* overwrite specific font sizes for the offcanvas */
+#pokedexOffcanvas .offcanvas-title {
+    font-size: 0.95rem;
+}
+
+#pokedexOffcanvas h2 {
+    font-size: 1.05rem;
+}
+
+#pokedexOffcanvas h6 {
+    font-size: 0.72rem;
+}
+
+#pokedexOffcanvas .small {
+    font-size: 0.62rem !important;
+}
+
+#pokedexOffcanvas .badge {
+    font-size: 0.62rem;
+    line-height: 1.3;
+}
+
+#pokemonName {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+#pokemonId {
+    margin-left: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    text-align: right;
 }
 
 .offcanvas-header {
@@ -83,7 +146,7 @@ body::before {
 }
 
 #radarChartContainer {
-    min-height: 200px;
+    min-height: 170px;
 }
 
 #winLossBar {
