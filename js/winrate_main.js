@@ -165,8 +165,7 @@ function renderWinrateViz() {
         .text(`${avgAppearances.toFixed(0)}`);
 
     winrate_viz_svg.append("text")
-        .attr("x", x(avgAppearances))
-        .attr("y", WINRATE_VIZ_HEIGHT + 35)
+        .attr("transform", "translate(" + (x(avgAppearances) + 14) + "," + (WINRATE_VIZ_HEIGHT * 0.10) + ") rotate(-90)")
         .attr("fill", "black")
         .attr("text-anchor", "middle")
         .style("font-size", "11px")
