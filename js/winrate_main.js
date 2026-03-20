@@ -2,7 +2,7 @@ import { GLOBAL_POKEMON_DATA, MIN_APPEARANCES } from "./circle_main.js";
 import {getLocalPokeSpriteUrl} from "./imageLoader.js";
 
 // set the dimensions and margins of the graph
-const MARGIN = 50
+const MARGIN = 60
 const WINRATE_VIZ_WIDTH = 1000;
 const WINRATE_VIZ_HEIGHT = 500;
 const WINRATE_VIZ_LEGEND_WIDTH = 200;
@@ -60,14 +60,14 @@ function renderWinrateViz() {
     const xAxis = winrate_viz_svg.append("g")
         .attr("class", "winrate-axis")
         .attr("transform", "translate(0," + WINRATE_VIZ_HEIGHT + ")")
-        .call(d3.axisBottom(x).ticks(6))
-        .call(g => g.selectAll("text").style("fill", "black"))
+        .call(d3.axisBottom(x).ticks(10))
+        .call(g => g.selectAll("text").style("fill", "black").style("font-size", "12px"))
         .call(g => g.selectAll("line").style("stroke", "black"));
 
     const yAxis = winrate_viz_svg.append("g")
         .attr("class", "winrate-axis")
-        .call(d3.axisLeft(y).ticks(10))
-        .call(g => g.selectAll("text").style("fill", "black"))
+        .call(d3.axisLeft(y).ticks(10, ".0%"))
+        .call(g => g.selectAll("text").style("fill", "black").style("font-size", "12px"))
         .call(g => g.selectAll("line").style("stroke", "black"));
 
     // add axis labels
@@ -77,7 +77,8 @@ function renderWinrateViz() {
         .attr("fill", "black")
         .attr("text-anchor", "middle")
         .style("font-size", "14px")
-        .text("Appearances");
+        .text("Appearances")
+        .attr("class", "pokemon-font");
 
     yAxis.append("text")
         .attr("transform", "rotate(-90)")
@@ -86,7 +87,8 @@ function renderWinrateViz() {
         .attr("fill", "black")
         .attr("text-anchor", "middle")
         .style("font-size", "14px")
-        .text("Win rate");
+        .text("Win rate")
+        .attr("class", "pokemon-font");
 
    //background labels
    // META STAPLES
@@ -144,30 +146,53 @@ function renderWinrateViz() {
         .attr("stroke-dasharray", "5,5");
 
     //vertical line for average usage
+    let avgX = x(avgAppearances);
+
     winrate_viz_svg.append("line")
-        .attr("x1", x(avgAppearances))
-        .attr("x2", x(avgAppearances))
+        .attr("x1", avgX)
+        .attr("x2", avgX)
         .attr("y1", 0)
         .attr("y2", WINRATE_VIZ_HEIGHT + 10)
         .attr("stroke", "#999")
-        .attr("stroke-width", 2)
+        .attr("stroke-width", 3)
         .attr("stroke-dasharray", "5,5");
     
     winrate_viz_svg.append("text")
-        .attr("x", x(avgAppearances))
+        .attr("x", avgX)
         .attr("y", WINRATE_VIZ_HEIGHT + 20)
         .attr("fill", "black")
         .attr("text-anchor", "middle")
-        .style("font-size", "9px")
+        .style("font-size", "14px")
+        .style("font-weight", "bold")
         .text(`${avgAppearances.toFixed(0)}`);
 
-    winrate_viz_svg.append("text")
-        .attr("x", x(avgAppearances))
-        .attr("y", -10)
+    const avgLabel = winrate_viz_svg.append("g")
+        .attr("transform", `translate(${avgX}, -20)`);
+
+    const avgLabelText = avgLabel.append("text")
         .attr("fill", "black")
         .attr("text-anchor", "middle")
         .style("font-size", "9px")
-        .text("Average Appearances");
+        .text("Avg. Appearances")
+        .attr("class", "pokemon-font");
+
+    const bbox = avgLabelText.node().getBBox();
+
+    avgLabel.insert("rect", "text")
+        .attr("x", bbox.x - 5)
+        .attr("y", bbox.y - 5)
+        .attr("width", bbox.width + 2 * 5)
+        .attr("height", bbox.height + 2 * 5)
+        .attr("rx", 5)
+        .attr("ry", 5)
+        .style("fill", "#dedede")
+        .style("stroke-width", 3)
+        .style("stroke", "#999");
+
+    avgLabel.append("path")
+        .attr("d", "M -10 1 L 0 15 L 10 1 Z")
+        .style("fill", "#999")
+        .attr("transform", "translate(0, 5)");
 
 
     // Section for the legend of the winrate viz
@@ -371,6 +396,21 @@ function renderWinrateChart(winrate_viz_data, x, y) {
       const point = event.currentTarget;
        point.__originalNextSibling = point.nextSibling;
        d3.select(point).raise();
+       d3.select(point)
+       .select("circle")
+       .transition()
+       .duration(200)
+       .attr("r", d => d.r*0.65)
+       .style("stroke", "black")
+       .style("stroke-width", d => d.r * 0.08 + "px");
+
+       d3.select(point).select("image")
+        .transition()
+        .duration(200)
+        .attr("x", d=>-d.r * 0.65)
+        .attr("y", d=>-d.r * 0.65)
+        .attr("width", d=>d.r * 1.25)
+        .attr("height", d=>d.r * 1.25);
     })
     .on("mousemove", (event) => {
       winrate_viz_tooltip
@@ -387,6 +427,22 @@ function renderWinrateChart(winrate_viz_data, x, y) {
       } else {
         point.parentNode.appendChild(point);
       }
+        d3.select(point)
+        .select("circle")
+        .transition()
+        .duration(200)
+        .attr("r", d => d.r * 0.5)
+        .style("stroke", "white")
+        .style("stroke-width", "1px");
+
+        d3.select(point)
+        .select("image")
+        .transition()
+        .duration(200)
+        .attr("x", d => -d.r * 0.5)
+        .attr("y", d => -d.r * 0.5)
+        .attr("width", d => d.r * 0.95)
+        .attr("height", d => d.r * 0.95);
     });
 }
 
