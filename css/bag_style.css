@@ -6,7 +6,7 @@ body {
 #bag-viz-bag-layout {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    grid-template-rows: 40vh 10vh;
+    grid-template-rows: 40vh 120px;
     gap: 15px;
     width: 100%;
     height: 100%;   
@@ -169,4 +169,8 @@ body {
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
+}
+
+#bag-viz-item-sprite image {
+    image-rendering: pixelated;
 }
