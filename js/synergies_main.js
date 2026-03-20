@@ -27,6 +27,7 @@ function draw_synergies(data) {
     }
 
     let counts = new Array(data.nodes.length).fill(0);
+    let previousPokemonSelection = [];
 
     data.links.forEach(link => {
         counts[link.source] += link.value;
@@ -72,6 +73,7 @@ function draw_synergies(data) {
         setTimeout(() => {
             updateMatrix(selected);
             updateSelectedPokemonCounter();
+            updatePokemonPreview("#pokemon-select", data.nodes);
             dropdown.scrollTop = scrollPos;
         }, 0);
 
@@ -284,7 +286,8 @@ function draw_synergies(data) {
         const deselectButton = d3.select("#deselect-all-pokemon");
         deselectButton.on("click", function () {
             select.selectAll("option").property("selected", false);
-
+            previousPokemonSelection = [];
+            updatePokemonPreview("#pokemon-select", data.nodes);
             updateMatrix([]); 
             updateSelectedPokemonCounter();
         });
@@ -352,6 +355,34 @@ function draw_synergies(data) {
     }
     updateMatrix([], true);
     updateSelectedPokemonCounter();
+
+    function updatePokemonPreview(id, data) {
+        let selectedOptions = Array.from(document.querySelector(id).selectedOptions).map(o => o.value);
+        let preview = d3.select("#pokemon-select-pokemon-preview");
+
+        if (selectedOptions.length === 0) {
+            preview.html("<p style='margin:0;'>No Pokémon selected</p>");
+            return;
+        }
+
+        // find the newly selected
+        let newlySelected = selectedOptions.find(p => !previousPokemonSelection.includes(p));
+        let pokemonToDisplay = newlySelected || selectedOptions[selectedOptions.length - 1];
+        
+        // update previous
+        previousPokemonSelection = [...selectedOptions];
+
+        const d = data.find(p => p.name === pokemonToDisplay);
+
+        //console.log("Selected Pokémon:", d);
+
+        preview.html(`
+            <img src="${getLocalPokeSpriteUrl(d.id)}" width="60" height="60"/>
+            <div>
+                <strong>${d.name}</strong>
+            </div>
+        `);
+    }
 }
         
 function updateSelectedPokemonCounter() {
