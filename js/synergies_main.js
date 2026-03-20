@@ -249,12 +249,12 @@ function draw_synergies(data) {
                             .html(`
                                 <div style="display: flex; align-items: center; gap: 8px;">
                                     <div style="text-align: center;">
-                                        <img src="${getLocalPokeSpriteUrl(nodes[p.y].id)}" width="50" height="50"/>
+                                        <img src="${getLocalPokeSpriteUrl(nodes[p.y].id)}" width="50" height="50" onerror="this.onerror=null;this.src='./img/missing_img.png';"/>
                                         <div style="margin-top: 4px;">${nodes[p.y].name}</div>
                                     </div>
                                     <div style="font-weight: bold;">+</div>
                                     <div style="text-align: center;">
-                                        <img src="${getLocalPokeSpriteUrl(nodes[p.x].id)}" width="50" height="50"/>
+                                        <img src="${getLocalPokeSpriteUrl(nodes[p.x].id)}" width="50" height="50" onerror="this.onerror=null;this.src='./img/missing_img.png';"/>
                                         <div style="margin-top: 4px;">${nodes[p.x].name}</div>
                                     </div>
                                 </div>
