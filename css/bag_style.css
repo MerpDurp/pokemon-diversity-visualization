@@ -5,8 +5,8 @@ body {
 
 #bag-viz-bag-layout {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    grid-template-rows: 40vh 120px;
+    grid-template-columns: 2fr 1.5fr;
+    grid-template-rows: 40vh 150px;
     gap: 15px;
     width: 100%;
     height: 100%;   
