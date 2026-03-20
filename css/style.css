@@ -27,8 +27,19 @@
 }
 
 body {
+    position: relative;
+    background: transparent;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
     background-image: url("../img/pokeball.png");
     background-repeat: repeat;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: -1;
 }
 
 
