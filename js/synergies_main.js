@@ -180,7 +180,7 @@ function draw_synergies(data) {
         x.domain(orders.count); // default ordering
 
         svg.append("rect")
-            .attr("height", height)
+            .attr("height", gridSize)
             .attr("width", gridSize)
             .attr("class", "synergies-background");
         
@@ -199,11 +199,11 @@ function draw_synergies(data) {
         
         // lines for grid    
         synergyCol.append("line")
-            .attr("x1", -width)
+            .attr("x1", -gridSize)
             .attr("class", "synergies-line");
         
         synergyRow.append("line")
-            .attr("x2", width)
+            .attr("x2", gridSize)
             .attr("class", "synergies-line");
 
         // labels 
