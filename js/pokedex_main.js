@@ -307,6 +307,10 @@ export function showPokedex(pokemonId, fallbackName = "") {
       .append("img")
       .attr("src", getLocalItemSpriteUrl(competitive.topItem))
       .attr("alt", competitive.topItem)
+      .on('error', function() {
+        this.onerror = null;
+        this.src = './img/missing_img.png';
+      })
       .style("width", "24px")
       .style("height", "24px")
       .style("object-fit", "contain")
