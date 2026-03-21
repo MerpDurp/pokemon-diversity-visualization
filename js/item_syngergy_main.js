@@ -98,6 +98,7 @@ d3.csv("processed_data/pokemon_item_co_occurrence_matrix.csv").then(data => {
     const deselectItemsButton = d3.select("#deselect-all-items");
     deselectItemsButton.on("click", function () {
         d3.select("#item-select").selectAll("option").property("selected", false);
+        updateItemPreview("#item-select", items);
         updateMatrix();
         updateItemCounter();
     });
