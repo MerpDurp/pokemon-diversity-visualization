@@ -117,7 +117,14 @@ function draw_synergies(data) {
         } else if (firstRender) {
             nodes = nodes.sort((a, b) => b.count - a.count).slice(0, 25);
         } else {
-            nodes = []; 
+            svg.append("text")
+                .attr("x", (width + margin.left + margin.right)  / 2 - margin.left)
+                .attr("y", height / 10 - margin.top)
+                .attr("text-anchor", "middle")
+                .attr("class", "synergies-text")
+                .style("font-size", "18px")
+                .text("Please select Pokémon to view their co-occurrence.");
+            return;
         }
 
         let indexMap = new Map();
