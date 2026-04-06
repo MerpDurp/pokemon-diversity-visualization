@@ -112,7 +112,7 @@ Promise.all([
   });
 
   registerCircleVizClickHandler();
-  registerWinrateVizClickHandler();
+  // registerWinrateVizClickHandler();
 });
 
 function registerWinrateVizClickHandler() {
