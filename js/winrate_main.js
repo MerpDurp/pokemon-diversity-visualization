@@ -203,7 +203,7 @@ function renderWinrateViz() {
 
     let resetBtn = winrate_viz_svg.append("g")
         .attr("class", "reset-zoom-btn")
-        .attr("transform", `translate(${WINRATE_VIZ_WIDTH - 140}, -45)`)
+        .attr("transform", `translate(${WINRATE_VIZ_WIDTH - 200}, -15)`)
         .style("cursor", "pointer")
         .style("opacity", 0)
         .style("pointer-events", "none")
