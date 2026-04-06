@@ -91,6 +91,10 @@ function renderWinrateViz() {
 
     brushLayer.call(brush);
 
+    const blackCrosshair = `url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><line x1="8" y1="0" x2="8" y2="16" stroke="black" stroke-width="2"/><line x1="0" y1="8" x2="16" y2="8" stroke="black" stroke-width="2"/></svg>') 8 8, crosshair`;
+    winrate_viz_svg.selectAll(".overlay").style("cursor", blackCrosshair);
+    winrate_viz_svg.selectAll(".selection").style("cursor", blackCrosshair);
+
     xAxis = winrate_viz_svg.append("g")
         .attr("class", "winrate-axis x-axis")
         .attr("transform", "translate(0," + WINRATE_VIZ_HEIGHT + ")")
@@ -116,7 +120,7 @@ function renderWinrateViz() {
     yAxis.append("text")
         .attr("transform", "rotate(-90)")
         .attr("x", -WINRATE_VIZ_HEIGHT / 2)
-        .attr("y", -45)
+        .attr("y", -40)
         .attr("fill", "black")
         .attr("text-anchor", "middle")
         .style("font-size", "14px")
@@ -199,7 +203,7 @@ function renderWinrateViz() {
 
     let resetBtn = winrate_viz_svg.append("g")
         .attr("class", "reset-zoom-btn")
-        .attr("transform", `translate(${WINRATE_VIZ_WIDTH - 90}, -45)`)
+        .attr("transform", `translate(${WINRATE_VIZ_WIDTH - 140}, -45)`)
         .style("cursor", "pointer")
         .style("opacity", 0)
         .style("pointer-events", "none")
@@ -215,23 +219,35 @@ function renderWinrateViz() {
             resetBtn.style("pointer-events", "none").transition().duration(200).style("opacity", 0);
 
             applyZoomTransition();
+        })
+        .on("mouseover", function() {
+            d3.select(this).select("rect")
+                .transition().duration(150)
+                .attr("fill", "#bc4b4b")
+                .attr("stroke", "#9a3d3d");
+        })
+        .on("mouseout", function() {
+            d3.select(this).select("rect")
+                .transition().duration(150)
+                .attr("fill", "#dc3545")
+                .attr("stroke", "#c82333");
         });
 
     resetBtn.append("rect")
-        .attr("width", 90)
+        .attr("width", 140)
         .attr("height", 30)
-        .attr("rx", 5)
-        .attr("fill", "#f8f9fa")
-        .attr("stroke", "#ced4da")
-        .attr("stroke-width", 1);
+        .attr("rx", 8)
+        .attr("fill", "#dc3545")
+        .attr("stroke", "#c82333")
+        .attr("stroke-width", 2);
 
     resetBtn.append("text")
-        .attr("x", 45)
+        .attr("x", 70)
         .attr("y", 19)
         .attr("text-anchor", "middle")
-        .attr("fill", "#495057")
-        .style("font-size", "12px")
-        .style("font-weight", "bold")
+        .attr("fill", "white")
+        .attr("class", "pokemon-font-small")
+        .style("font-size", "10px")
         .style("user-select", "none")
         .text("Reset Zoom");
 
