@@ -17,6 +17,7 @@ let idleTimeout;
 let currentZoomMultiplier = 1;
 let brushLayer;
 let brush;
+let radiusScale;
 
 function idled() {
     idleTimeout = null;
@@ -51,6 +52,11 @@ function renderWinrateViz() {
 
     const maxAppearances = d3.max(winrate_viz_data, d => d.appearances);
     avgAppearancesVal = d3.mean(winrate_viz_data, d => d.appearances) || 0;
+
+    radiusScale = d3.scaleSqrt()
+    .domain([0, maxAppearances])
+    .range([3, 25])
+    .clamp(true);
 
     x = d3.scaleLinear()
         .domain([0, maxAppearances])
@@ -482,19 +488,12 @@ function renderWinrateChart(winrate_viz_data, x, y) {
 }
 
 function getIconRadius(d) {
-    const baseMultiplier = Math.max(1, currentZoomMultiplier);
-    const zoomWeight = Math.max(0, (25 - d.r) / 17);
-    const slightBoost = 1 + (zoomWeight * 0.5);
-    const effectiveMultiplier = baseMultiplier * slightBoost;
-
-    return Math.min((d.r * 0.5) * effectiveMultiplier, 80);
+    return Math.min(
+        radiusScale(d.appearances) * currentZoomMultiplier,
+        50
+    );
 }
 
 function getHoverIconRadius(d) {
-    const baseMultiplier = Math.max(1, currentZoomMultiplier);
-    const zoomWeight = Math.max(0, (25 - d.r) / 17);
-    const slightBoost = 1 + (zoomWeight * 0.5);
-    const effectiveMultiplier = baseMultiplier * slightBoost;
-
-    return Math.min((d.r * 0.65) * effectiveMultiplier, 95);
+    return Math.min(getIconRadius(d) * 1.3, 65);
 }
